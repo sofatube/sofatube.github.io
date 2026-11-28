@@ -4,7 +4,7 @@
  * and makes the page installable. Only this page's own files: the requests
  * to the TV (http://<address>/hello) are left alone.
  */
-const CACHE = 'sofatube-remote-v38';
+const CACHE = 'sofatube-remote-v39';
 const FILES = [
   './',
   'share-link.js',
@@ -18,6 +18,7 @@ const FILES = [
   'tv-voice.js', // ...its buzz and voice through the app (0.9.7)
   'tv-more.js', // ...read aloud, calls and texts, shake (0.9.7)
   'tv-direct.js', // ...a video's bytes from the app to the TV (0.9.7)
+  'tv-convert.js', // ...what the TV can't play, made playable (0.9.7)
   'app-bridge.js', // inside the Sofa Tube app on Android (0.9.7)
   'theme.js', // the light or dark button (0.9.7)
   'away-help.html',
@@ -80,6 +81,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
+  // outside the app's own folder (the Android app's made files,
+  // /__sofa-made/: answered by the app itself): not this worker's
+  if (!url.pathname.startsWith(scope.pathname)) return;
   const rel = url.pathname.slice(scope.pathname.length);
   if (rel === 'tv' || rel.startsWith('tv/')) {
     e.respondWith(GONE());

@@ -190,6 +190,7 @@
   let appShares = false;
   let appSays = false;
   let appUps = false; // sends a video's bytes to the TV itself (tv-direct.js)
+  let appConverts = false; // makes what the TV can't play playable (tv-convert.js)
   let nextId = 1e9;
   const appEv = {};
   window.addEventListener('message', function (e) {
@@ -206,6 +207,7 @@
     appShares = d.can.indexOf('share') >= 0;
     appSays = d.can.indexOf('say') >= 0;
     appUps = d.can.indexOf('serve') >= 0;
+    appConverts = d.can.indexOf('convert') >= 0;
     appPort.addEventListener('message', function (m) {
       let a;
       try {
@@ -447,6 +449,15 @@
         id: () => nextId++
       })
     : null;
+  // tv-convert.js: what this TV can't play, made playable by the app
+  const convert = self.sofaTvConvert
+    ? self.sofaTvConvert({
+        port: () => appPort,
+        converts: () => appConverts,
+        ev: appEv,
+        id: () => nextId++
+      })
+    : null;
   let shareAt = 0;
 
   /** A message from the frame: true when it was one of these. */
@@ -464,6 +475,7 @@
       }
     } else if (more && more.msg(me, f, d, live)) return true;
     else if (direct && direct.msg(me, f, d, live)) return true;
+    else if (convert && convert.msg(me, f, d, live)) return true;
     else if (d.kind === 'closed') {
       // Disconnect is a tap in the page: a page can't send the app back to
       // its start (and keep it off) by itself (review of #417)
@@ -479,7 +491,8 @@
     JSON.stringify({
       listen: !!way(),
       share: !!(appPort && appShares),
-      say: !!(appPort && appSays)
+      say: !!(appPort && appSays),
+      convert: !!(appPort && appConverts)
     });
   // go: the phone's app for the link (tv-voice-ui.mjs watches it)
   const go = (url) => {
@@ -494,6 +507,8 @@
       (more ? more.shim : 'function () {}') +
       ')(cfg, caps);(' +
       (direct ? direct.shim : 'function () {}') +
+      ')(cfg, caps);(' +
+      (convert ? convert.shim : 'function () {}') +
       ')(cfg, caps);}'
   };
   const openKind = more ? more.openKind : () => null; // (tests)
