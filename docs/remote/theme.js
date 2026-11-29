@@ -5,7 +5,7 @@
  * person taps; the choice is kept on this phone (localStorage 'ytx-theme').
  * The page's <head> puts a kept choice on <html> before the first paint;
  * this file draws the button (#theme) and switches. The TV's page in the
- * sandboxed frame (tv-frame.js) keeps its own look.
+ * sandboxed frame (tv-frame.js) follows a choice made here (tv-theme.js).
  */
 (function () {
   const KEY = 'ytx-theme';

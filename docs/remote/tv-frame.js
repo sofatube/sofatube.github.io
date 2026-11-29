@@ -902,7 +902,8 @@
   function storeGet(id) {
     try {
       const v = JSON.parse(localStorage.getItem(storeKey(id)) || '{}');
-      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+      const s = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+      return self.sofaTvTheme ? self.sofaTvTheme.store(s) : s; // tv-theme.js
     } catch {
       return {};
     }
@@ -1395,8 +1396,7 @@
   /* ------------- a QR code for the page, read by the app ------------- */
   // The frame gets no camera. The page asks; this app shows its own camera
   // screen (the phone's owner sees it and can cancel; without a tap just
-  // before, the camera starts only on a tap here) and gives the page the
-  // code's text only, never pictures.
+  // before, the camera starts only on a tap here); the page gets the text.
   const SCAN_MAX = 2048;
   const SCAN_TEXT = {
     en: {
