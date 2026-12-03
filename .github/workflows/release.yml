@@ -56,6 +56,17 @@ jobs:
           n=$(ls | grep -ciE '\.(wgt|tpk)$' || true)
           if [ "$n" -gt 1 ]; then echo "more than one .wgt/.tpk in a release"; exit 1; fi
 
+      - name: Scan assets (no build paths, personal addresses or private words)
+        env:
+          SCAN_WORDS: ${{ secrets.SCAN_WORDS }}
+        run: |
+          set -euo pipefail
+          test -f release/scan-assets.mjs
+          test -f release/zip.mjs
+          # private words only from the secret; none set: stop here
+          test -n "${SCAN_WORDS:-}" || { echo "SCAN_WORDS secret not set"; exit 1; }
+          node release/scan-assets.mjs release/assets release/notes.md
+
       - name: Create or update release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
