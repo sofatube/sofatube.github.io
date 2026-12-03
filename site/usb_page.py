@@ -51,8 +51,8 @@ def usb_page(lang, ver, L, url):
     script = '<script type="module" src="/usb/usb-install.js"></script>'
     if lang == 'ar':
         return f'''{STYLE}
-<h1>التثبيت من هذا الحاسوب عبر USB</h1>
-<p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالحاسوب، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت Chrome أو Edge صوفا تيوب عبر كابل، دون Downloader ودون مفتاح «تثبيت التطبيقات غير المعروفة».</p>
+<h1>التثبيت من هذا الكمبيوتر عبر USB</h1>
+<p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالكمبيوتر، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت Chrome أو Edge صوفا تيوب عبر كابل، دون Downloader ودون مفتاح «تثبيت التطبيقات غير المعروفة».</p>
 <div class="note" role="note"><p><b>طريقة جديدة في الإصدار <bdi>{ver}</bdi>.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">تحتاج هذه الصفحة إلى JavaScript.</p></noscript>
@@ -60,11 +60,11 @@ def usb_page(lang, ver, L, url):
 <h2>الأجهزة والكابل</h2>
 <div class="usb-boxes">
 <div class="card"><h3><bdi>Chromecast with Google TV</bdi> ‏(<bdi>4K</bdi> و<bdi>HD</bdi>)</h3>
-<p>منفذ <bdi>USB-C</bdi> الوحيد فيه (منفذ الكهرباء) إلى الحاسوب، بكابل ينقل البيانات (<bdi>USB-A</bdi> إلى <bdi>USB-C</bdi>، أو <bdi>USB-C</bdi> إلى <bdi>USB-C</bdi>). يأخذ الجهاز الكهرباء من الحاسوب في أثناء ذلك: إن أعاد التشغيل أو لم يعمل، فاستخدم منفذًا آخر في الحاسوب أو موزّع USB بكهرباء.</p></div>
+<p>منفذ <bdi>USB-C</bdi> الوحيد فيه (منفذ الكهرباء) إلى الكمبيوتر، بكابل ينقل البيانات (<bdi>USB-A</bdi> إلى <bdi>USB-C</bdi>، أو <bdi>USB-C</bdi> إلى <bdi>USB-C</bdi>). يأخذ الجهاز الكهرباء من الكمبيوتر في أثناء ذلك: إن أعاد التشغيل أو لم يعمل، فاستخدم منفذًا آخر في الكمبيوتر أو موزّع USB بكهرباء.</p></div>
 <div class="card"><h3><bdi>Nvidia Shield TV Pro</bdi> ‏(2019) و<bdi>Shield TV</bdi> ‏(2017)</h3>
-<p>كابل <bdi>USB-A</bdi> إلى <bdi>USB-A</bdi> بين الحاسوب وأحد منفذي USB في الجهاز (إن لم يظهر، فجرّب المنفذ الآخر). يبقى الجهاز موصولًا بكهربائه. جهاز <bdi>Shield TV</bdi> الأسطواني (2019) لا منفذ USB فيه.</p></div>
+<p>كابل <bdi>USB-A</bdi> إلى <bdi>USB-A</bdi> بين الكمبيوتر وأحد منفذي USB في الجهاز (إن لم يظهر، فجرّب المنفذ الآخر). يبقى الجهاز موصولًا بكهربائه. جهاز <bdi>Shield TV</bdi> الأسطواني (2019) لا منفذ USB فيه.</p></div>
 <div class="card"><h3>التلفزيونات وأغلب الأجهزة الأخرى</h3>
-<p>منافذ USB في التلفزيونات (TCL وسوني وهايسنس وغيرها) وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالحاسوب بهذه الطريقة. استخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">خطوات التثبيت</a>.</p></div>
+<p>منافذ USB في التلفزيونات (TCL وسوني وهايسنس وغيرها) وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالكمبيوتر بهذه الطريقة. استخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">خطوات التثبيت</a>.</p></div>
 </div>
 
 <h2>الخطوات</h2>
@@ -76,7 +76,7 @@ def usb_page(lang, ver, L, url):
 <li><bdi>Shield</bdi>: الإعدادات ← <bdi>Device Preferences</bdi> ← <bdi>About</bdi> ← <b><bdi>Build</bdi></b> سبع مرات، ثم <bdi>Device Preferences</bdi> ← <bdi>Developer options</bdi> ← <bdi>USB debugging</bdi>: مفعّل.</li>
 </ul>
 {pics_debug(lang, L)}</li>
-<li class="usb-step"><b>صِل الكابل</b> كما في الأعلى. أغلق البرامج الأخرى التي تستخدم أجهزة <bdi>Android</bdi> على هذا الحاسوب (<bdi>adb</bdi> و<bdi>Android Studio</bdi> و<bdi>scrcpy</bdi>).</li>
+<li class="usb-step"><b>صِل الكابل</b> كما في الأعلى. أغلق البرامج الأخرى التي تستخدم أجهزة <bdi>Android</bdi> على هذا الكمبيوتر (<bdi>adb</bdi> و<bdi>Android Studio</bdi> و<bdi>scrcpy</bdi>).</li>
 <li class="usb-step"><b>احصل على ملف صوفا تيوب.</b>
 <p id="usb-list-msg" class="usb-msg" hidden></p>
 <div class="row"><button class="btn" id="usb-get" type="button" disabled>تجهيز الملف</button></div>
@@ -89,7 +89,7 @@ def usb_page(lang, ver, L, url):
 <div class="row"><button class="btn" id="usb-go" type="button" disabled>الاتصال بالجهاز والتثبيت</button></div>
 <progress id="usb-bar" max="1" value="0" hidden></progress>
 <p id="usb-msg" class="usb-msg" role="status" aria-live="polite" hidden></p></li>
-<li class="usb-step"><b>على التلفاز:</b> يسأل «<bdi>Allow USB debugging?</bdi>» (السماح بتصحيح أخطاء USB). انتقل إلى <b><bdi>Allow</bdi></b> (سماح) بجهاز التحكم واضغط OK. يُطرح هذا السؤال في كل زيارة، لأن الصفحة لا تحفظ مفتاحًا على هذا الحاسوب، فلا حاجة إلى تفعيل «<bdi>Always allow from this computer</bdi>».
+<li class="usb-step"><b>على التلفاز:</b> يسأل «<bdi>Allow USB debugging?</bdi>» (السماح بتصحيح أخطاء USB). انتقل إلى <b><bdi>Allow</bdi></b> (سماح) بجهاز التحكم واضغط OK. يُطرح هذا السؤال في كل زيارة، لأن الصفحة لا تحفظ مفتاحًا على هذا الكمبيوتر، فلا حاجة إلى تفعيل «<bdi>Always allow from this computer</bdi>».
 {pics_allow(lang, L)}</li>
 <li class="usb-step">بعد «تم» يفتح صوفا تيوب على التلفاز. يمكنك بعدها إيقاف تصحيح أخطاء USB من خيارات المطوّرين.</li>
 </ol>
@@ -97,9 +97,9 @@ def usb_page(lang, ver, L, url):
 
 <h2>الأمان والخصوصية</h2>
 <ul>
-<li>كل شيء يحدث في هذا المتصفح: لا خادم بين الحاسوب والجهاز.</li>
+<li>كل شيء يحدث في هذا المتصفح: لا خادم بين الكمبيوتر والجهاز.</li>
 <li>قبل التثبيت يُتحقَّق من توقيع قائمة الإصدار (<bdi>version.json</bdi>) بمفتاح صوفا تيوب، ومن حجم الملف وبصمته (<bdi>sha256</bdi>).</li>
-<li>يحفظ المتصفح مفتاحًا لهذا الحاسوب ليعرفه الجهاز (كما يفعل <bdi>adb</bdi>). لإلغائه: خيارات المطوّرين ← <bdi>Revoke USB debugging authorizations</bdi>.</li>
+<li>يحفظ المتصفح مفتاحًا لهذا الكمبيوتر ليعرفه الجهاز (كما يفعل <bdi>adb</bdi>). لإلغائه: خيارات المطوّرين ← <bdi>Revoke USB debugging authorizations</bdi>.</li>
 <li>تستخدم الصفحة مكتبة <a href="https://github.com/yume-chan/ya-webadb"><bdi>Tango (ya-webadb)</bdi></a> برخصة <a href="/usb/tango-adb-LICENSE.txt"><bdi>MIT</bdi></a>، منسوخة على هذا الموقع.</li>
 </ul>
 <p class="meta">تعمل في Google Chrome وMicrosoft Edge على <bdi>Windows</bdi> و<bdi>Mac</bdi> ولينكس وكروم بوك. لا تعمل في فايرفوكس وسفاري ولا على آيفون (لا يدعم أيٌّ منها WebUSB).</p>

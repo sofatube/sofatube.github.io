@@ -173,7 +173,7 @@ def download_cards(lang):
 <div class="row"><a class="btn" href="/lg-phone/">تطبيق <bdi>Sofa Tube Phone</bdi> (ipk)</a> <a class="btn ghost" href="/lg/">صوفا تيوب وحده (ipk)</a></div>
 <p class="meta"><a href="{i}#lg">خطوات التثبيت مع فيديو</a></p></div>
 <div class="card"><h3>تلفاز <bdi>Samsung</bdi> ‏(Tizen)</h3>
-<p>نزّل الملف على هاتف <bdi>Android</bdi> (أو حاسوب) وثبّته بـ<bdi>Apps2Samsung</bdi>:</p>
+<p>نزّل الملف على هاتف <bdi>Android</bdi> (أو كمبيوتر) وثبّته بـ<bdi>Apps2Samsung</bdi>:</p>
 <p class="link">sofatube.github.io/samsung</p>
 <div class="row"><a class="btn" href="/samsung/">تنزيل ملف wgt</a></div>
 <p class="meta">تلفاز <bdi>Samsung</bdi> من سنة 2018 أو أحدث · <a href="{i}#samsung">خطوات التثبيت مع فيديو</a></p></div>
@@ -547,14 +547,14 @@ def install_first(lang):
 <div class="spot-txt">
 <p class="kicker">التثبيت · الطريقة المقترحة</p>
 <h2>أسهل طريقة: إعداد صوفا تيوب، دون كتابة شيء على التلفاز</h2>
-<p class="lead">شغّل إعداد صوفا تيوب مرة واحدة على حاسوب <bdi>Windows</bdi> أو <bdi>Mac</bdi>، أو على هاتف <bdi>Android</bdi>، متصل بشبكة الواي فاي نفسها التي يتصل بها التلفاز. يجد الإعداد التلفاز وينفّذ الخطوات عنك، وتُكتب الرموز والروابط وتسجيلات الدخول على الحاسوب أو الهاتف.</p>
+<p class="lead">شغّل إعداد صوفا تيوب مرة واحدة على كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi>، أو على هاتف <bdi>Android</bdi>، متصل بشبكة الواي فاي نفسها التي يتصل بها التلفاز. يجد الإعداد التلفاز وينفّذ الخطوات عنك، وتُكتب الرموز والروابط وتسجيلات الدخول على الكمبيوتر أو الهاتف.</p>
 <ul class="ticks">
 <li><b><bdi>Android TV</bdi> و<bdi>Google TV</bdi>:</b> اكتب في الإعداد الرمز الظاهر على التلفاز، ثم اضغط «تثبيت» على التلفاز مرة واحدة.</li>
 <li><b>LG:</b> اضغط YES على التلفاز، فيفتح الإعداد وضع المطوّر ويثبّت صوفا تيوب و«صوفا تيوب للهاتف» بنفسه (يلزم حساب مطوّر LG مجاني).</li>
-<li><b><bdi>Samsung</bdi>:</b> يفعّل الإعداد وضع المطوّر ويثبّت صوفا تيوب (نسخة الحاسوب). وفي أجهزة التلفاز من سنة 2023 أو أحدث يجهّز التلفاز ثم يرشدك إلى طريقة <bdi>Apps2Samsung</bdi>.</li>
+<li><b><bdi>Samsung</bdi>:</b> يفعّل الإعداد وضع المطوّر ويثبّت صوفا تيوب (نسخة الكمبيوتر). وفي أجهزة التلفاز من سنة 2023 أو أحدث يجهّز التلفاز ثم يرشدك إلى طريقة <bdi>Apps2Samsung</bdi>.</li>
 </ul>
 <div class="row"><a class="btn" href="/ar/setup/">تنزيل إعداد صوفا تيوب</a> <a class="btn ghost" href="/ar/usb/">جهاز <bdi>Android TV</bdi> فيه منفذ USB</a></div>
-<p class="meta">آيفون فقط؟ استخدم حاسوبًا مرة واحدة، ثم يعمل جهاز التحكم من الآيفون عاديًا. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader أدناه.</p>
+<p class="meta">آيفون فقط؟ استخدم جهاز كمبيوتر مرة واحدة، ثم يعمل جهاز التحكم من الآيفون عاديًا. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader أدناه.</p>
 </div>
 </section>
 <h2 id="download">أو ثبّته بنفسك: اختر تلفازك</h2>
@@ -662,11 +662,11 @@ def install(lang):
     if lang == 'ar':
         return f'''<h1>التثبيت</h1>
 <p>اختر تلفازك. لكل تلفاز فيديو قصير، ثم الخطوات مكتوبة.</p>
-<p class="note"><b>جديد:</b> <a href="/ar/setup/">إعداد صوفا تيوب</a> يثبّت صوفا تيوب من حاسوب أو هاتف <bdi>Android</bdi>، دون كتابة شيء على التلفاز.</p>
+<p class="note"><b>جديد:</b> <a href="/ar/setup/">إعداد صوفا تيوب</a> يثبّت صوفا تيوب من كمبيوتر أو هاتف <bdi>Android</bdi>، دون كتابة شيء على التلفاز.</p>
 <nav class="pick" aria-label="اختر تلفازك">
 <a href="#android"><b><bdi>Android TV</bdi> · <bdi>Google TV</bdi> · <bdi>Fire TV</bdi></b><span>جهاز التحكم فقط · نحو 5 دقائق</span></a>
-<a href="#lg"><b>تلفاز LG</b><span>هاتف <bdi>Android</bdi> أو حاسوب · نحو 15 دقيقة</span></a>
-<a href="#samsung"><b>تلفاز <bdi>Samsung</bdi></b><span>هاتف <bdi>Android</bdi> أو حاسوب · نحو 10 دقائق</span></a>
+<a href="#lg"><b>تلفاز LG</b><span>هاتف <bdi>Android</bdi> أو كمبيوتر · نحو 15 دقيقة</span></a>
+<a href="#samsung"><b>تلفاز <bdi>Samsung</bdi></b><span>هاتف <bdi>Android</bdi> أو كمبيوتر · نحو 10 دقائق</span></a>
 </nav>
 <p class="meta">لا تعرف نوع تلفازك؟ <a href="/ar/videos/#v27">أي فيديو يناسبني؟</a> (<bdi>{video_len(lang, '27')}</bdi>)</p>
 
@@ -676,11 +676,11 @@ def install(lang):
 {howto(lang, '28', 'شاهده مرة، ثم اتبع الخطوات المكتوبة أدناه؛ ويمكنك إيقافه مؤقتًا عند كل خطوة.')}
 <h3>ما تحتاج إليه</h3>
 <ul>
-<li>جهاز Android TV أو Google TV أو Fire TV (تلفاز أو عصا أو صندوق) متصل بالإنترنت. دون حاسوب.</li>
+<li>جهاز Android TV أو Google TV أو Fire TV (تلفاز أو عصا أو صندوق) متصل بالإنترنت. دون كمبيوتر.</li>
 <li>مساحة فارغة نحو 200 ميغابايت (حجم التطبيق نحو 95 ميغابايت). يعمل بجانب تطبيق YouTube العادي.</li>
 <li>إذا كان <bdi>TizenTube Cobalt</bdi> مثبّتًا فاحذفه أولًا (يستخدم التطبيقان منفذ الاتصال بالهاتف نفسه).</li>
 </ul>
-<h3>الأسهل: تطبيق Downloader (دون حاسوب)</h3>
+<h3>الأسهل: تطبيق Downloader (دون كمبيوتر)</h3>
 <ol class="steps">
 <li>على التلفاز، افتح متجر التطبيقات (Google Play، أو Appstore في Fire TV)، وابحث عن <b>Downloader</b> (من AFTVnews، أيقونة برتقالية) وثبّته.</li>
 <li>اسمح لـDownloader بتثبيت التطبيقات غير المعروفة:
@@ -694,7 +694,7 @@ def install(lang):
 <li>اختر <b>Install</b> (تثبيت) لصوفا تيوب. فيُفتح صوفا تيوب، ويعرض المثبّت حذف نفسه (لم تعد بحاجة إليه: صوفا تيوب يحدّث نفسه).</li>
 </ol>
 <p class="meta">لماذا مثبّت؟ صار <bdi>Google Play Protect</bdi> يمنع التطبيقات التي فيها خدمة إمكانية الوصول (وجهاز التحكم في التلفاز كله في صوفا تيوب فيه واحدة) حين يثبّتها Downloader («تم حظر التطبيق لحماية جهازك»). والمثبّت يثبّت التطبيق الكامل نفسه، فلا ينقص شيء.</p>
-<h3>البديل: ذاكرة USB (تحتاج إلى حاسوب)</h3>
+<h3>البديل: ذاكرة USB (تحتاج إلى كمبيوتر)</h3>
 <p>نزّل ملف apk من <a href="/tv/">sofatube.github.io/tv</a> وانسخه إلى ذاكرة USB، وافتحه على التلفاز بتطبيق لإدارة الملفات، واسمح له بتثبيت التطبيقات غير المعروفة، ثم تثبيت ففتح.</p>
 <h3>معلومات مفيدة</h3>
 <ul>
@@ -709,7 +709,7 @@ def install(lang):
 <div class="note"><p><b>أولًا:</b> احذف تطبيق YouTube الرسمي من التلفاز؛ فصوفا تيوب يستخدم مُعرّف التطبيق نفسه (<code dir="ltr">youtube.leanback.v4</code>)، ولا يمكن تثبيتهما معًا. <b>منذ <bdi>0.9.4</bdi>:</b> يثبّت <bdi>Sofa Tube Phone</bdi> صوفا تيوب لك. جُرِّب على محاكي LG، ولم يُجرَّب بعد على تلفاز LG حقيقي: <a href="/ar/testers/#report">أخبرنا كيف جرى</a>.</p></div>
 {howto(lang, '29', 'شاهده مرة، ثم اتبع الخطوات المكتوبة أدناه؛ ويمكنك إيقافه مؤقتًا عند كل خطوة.', 'يُظهر الفيديو الطريقة السابقة: تثبيت ملفين. أما الآن فثبّت <bdi>Sofa Tube Phone</bdi> وحده، وهو يثبّت صوفا تيوب لك (الخطوة 8).')}
 <h3>ما تحتاج إليه</h3>
-<p>تلفاز LG بنظام webOS، وهاتف <bdi>Android</bdi> على شبكة الواي فاي نفسها (أو حاسوب). حساب مطوّر مجاني من LG وتطبيق Developer Mode من LG. لا حاجة إلى كسر الحماية (root) ولا إلى Homebrew Channel.</p>
+<p>تلفاز LG بنظام webOS، وهاتف <bdi>Android</bdi> على شبكة الواي فاي نفسها (أو كمبيوتر). حساب مطوّر مجاني من LG وتطبيق Developer Mode من LG. لا حاجة إلى كسر الحماية (root) ولا إلى Homebrew Channel.</p>
 <h3>الأسهل: بهاتف <bdi>Android</bdi></h3>
 <ol class="steps">
 <li>على الهاتف، أنشئ حساب مطوّر من LG في <a href="https://webostv.developer.lge.com/">webostv.developer.lge.com</a>.</li>
@@ -722,7 +722,7 @@ def install(lang):
 <li>على التلفاز، افتح <b><bdi>Sofa Tube Phone</bdi></b> واضغط <b>OK</b> عند «ثبّت صوفا تيوب»: ينزّل أحدث إصدار ويتحقق منه ويثبّته ثم يفتحه (يحتاج التلفاز إلى الإنترنت).</li>
 <li>يسألك الإعداد الأول في صوفا تيوب عن اللغة والرمز السري ووضع الأطفال. الزر الأخضر يفتح الإعدادات.</li>
 </ol>
-<h3>البديل: بحاسوب</h3>
+<h3>البديل: بكمبيوتر</h3>
 <p>الخطوات نفسها، مع <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">webOS Dev Manager</a> لـ<bdi>Windows</bdi> أو <bdi>Mac</bdi> أو لينكس (من الصفحة نفسها) وملف <bdi>Sofa Tube Phone</bdi> من الرابط أعلاه. وإن أردت تثبيت صوفا تيوب بنفسك: <a href="/lg/"><bdi>sofatube.github.io/lg</bdi></a>.</p>
 <h3>معلومات مفيدة</h3>
 <ul>
@@ -738,10 +738,10 @@ def install(lang):
 {howto(lang, '30', 'شاهده مرة، ثم اتبع الخطوات المكتوبة أدناه؛ ويمكنك إيقافه مؤقتًا عند كل خطوة.')}
 <h3>ما تحتاج إليه</h3>
 <ul>
-<li>تلفاز <bdi>Samsung</bdi> من سنة 2018 أو أحدث (Tizen 4.0 أو أحدث)، و<b>هاتف <bdi>Android</bdi></b> على شبكة الواي فاي نفسها. ليس لديك هاتف <bdi>Android</bdi> (آيفون)؟ استخدم حاسوبًا بـ<bdi>Windows</bdi> أو <bdi>Mac</bdi> (أدناه).</li>
-<li>حساب <bdi>Samsung</bdi> (مجاني): يطلب <bdi>Apps2Samsung</bdi> على الهاتف تسجيل الدخول في أول تثبيت، مهما كان طراز التلفاز (وعلى الحاسوب لأجهزة Tizen 7 فما فوق فقط، وأغلبها من 2023). يصنع منه شهادة توقيع خاصة بك ويحتفظ بها، فتسجّل الدخول مرة واحدة.</li>
+<li>تلفاز <bdi>Samsung</bdi> من سنة 2018 أو أحدث (Tizen 4.0 أو أحدث)، و<b>هاتف <bdi>Android</bdi></b> على شبكة الواي فاي نفسها. ليس لديك هاتف <bdi>Android</bdi> (آيفون)؟ استخدم جهاز كمبيوتر بـ<bdi>Windows</bdi> أو <bdi>Mac</bdi> (أدناه).</li>
+<li>حساب <bdi>Samsung</bdi> (مجاني): يطلب <bdi>Apps2Samsung</bdi> على الهاتف تسجيل الدخول في أول تثبيت، مهما كان طراز التلفاز (وعلى الكمبيوتر لأجهزة Tizen 7 فما فوق فقط، وأغلبها من 2023). يصنع منه شهادة توقيع خاصة بك ويحتفظ بها، فتسجّل الدخول مرة واحدة.</li>
 </ul>
-<h3>بهاتف <bdi>Android</bdi> (دون حاسوب): 6 خطوات</h3>
+<h3>بهاتف <bdi>Android</bdi> (دون كمبيوتر): 6 خطوات</h3>
 <ol class="steps">
 <li><b>التلفاز:</b> افتح «<b>التطبيقات</b>» (<bdi>Apps</bdi>) واكتب <bdi>1 2 3 4 5</bdi> (بأزرار الأرقام، أو بزر <bdi>123</bdi> / زر الألوان لإظهار الأرقام على الشاشة). اجعل <bdi>Developer mode</bdi> على <bdi>On</bdi>، واكتب <b>عنوان IP للهاتف</b> في خانة <bdi>Host PC IP</bdi>، واضغط <bdi>OK</bdi>، ثم أعد تشغيل التلفاز: اضغط مطولًا على زر الطاقة حتى ينطفئ ثم يعمل من جديد. (عنوان IP للهاتف: الإعدادات ← الواي فاي ← شبكتك ← عنوان IP.)</li>
 <li><b>الهاتف:</b> ثبّت <b><bdi>Apps2Samsung</bdi></b>: <a href="https://github.com/Apps2Samsung/Apps2Samsung/releases/latest"><bdi>github.com/Apps2Samsung/Apps2Samsung/releases</bdi></a> ← الملف المنتهي بـ<code dir="ltr">-android.apk</code>. يحذّر كروم «<bdi>File might be harmful</bdi>»: اضغط <bdi>Download anyway</bdi> ثم <bdi>Open</bdi>. إن قال الهاتف إنه لا يسمح بتثبيت تطبيقات غير معروفة من هذا المصدر: <bdi>Settings</bdi> ← فعّل <bdi>Allow from this source</bdi> ← رجوع ← <bdi>Install</bdi>. إن عرض <bdi>Apps2Samsung</bdi> عند فتحه تحديثًا (<bdi>Update Available</bdi>) فاختر ما شئت (<bdi>Later</bdi> يكفي). لعرضه بالعربية: ⚙ ← <bdi>Language</bdi> ← العربية.</li>
@@ -751,33 +751,33 @@ def install(lang):
 <li><b>التلفاز:</b> افتح <b>صوفا تيوب</b> من «التطبيقات». إن ظهرت شاشة «خطوة أخيرة على التلفاز» فاتبع ما فيها (تعرض قيمة <bdi>Host PC IP</bdi> التي وجدتها).</li>
 </ol>
 <div class="faq">
-<details><summary>ليس لديك هاتف <bdi>Android</bdi>؟ بحاسوب <bdi>Windows</bdi> أو <bdi>Mac</bdi> (6 خطوات)</summary>
+<details><summary>ليس لديك هاتف <bdi>Android</bdi>؟ بكمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi> (6 خطوات)</summary>
 <ol class="steps">
-<li><b>التلفاز:</b> الخطوة 1 أعلاه، مع <b>عنوان IP للحاسوب</b> في <bdi>Host PC IP</bdi> (<bdi>Windows</bdi>: الإعدادات ← الشبكة والإنترنت ← اتصالك ← عنوان IPv4؛ <bdi>Mac</bdi>: إعدادات النظام ← الواي فاي ← التفاصيل ← عنوان IP).</li>
-<li><b>الحاسوب:</b> ثبّت <b><bdi>Apps2Samsung</bdi></b> من <a href="https://github.com/Apps2Samsung/Apps2Samsung/releases/latest">صفحة إصداراته</a>: <bdi>Windows</bdi> <code dir="ltr">-win-x64.msi</code>، <bdi>Mac</bdi> <code dir="ltr">-macos-arm64.dmg</code> (معالج Apple) أو <code dir="ltr">-macos-x64.dmg</code> (معالج Intel).</li>
-<li><b>الحاسوب:</b> نزّل صوفا تيوب من <a href="/samsung/"><bdi>sofatube.github.io/samsung</bdi></a>.</li>
+<li><b>التلفاز:</b> الخطوة 1 أعلاه، مع <b>عنوان IP للكمبيوتر</b> في <bdi>Host PC IP</bdi> (<bdi>Windows</bdi>: الإعدادات ← الشبكة والإنترنت ← اتصالك ← عنوان IPv4؛ <bdi>Mac</bdi>: إعدادات النظام ← الواي فاي ← التفاصيل ← عنوان IP).</li>
+<li><b>الكمبيوتر:</b> ثبّت <b><bdi>Apps2Samsung</bdi></b> من <a href="https://github.com/Apps2Samsung/Apps2Samsung/releases/latest">صفحة إصداراته</a>: <bdi>Windows</bdi> <code dir="ltr">-win-x64.msi</code>، <bdi>Mac</bdi> <code dir="ltr">-macos-arm64.dmg</code> (معالج Apple) أو <code dir="ltr">-macos-x64.dmg</code> (معالج Intel).</li>
+<li><b>الكمبيوتر:</b> نزّل صوفا تيوب من <a href="/samsung/"><bdi>sofatube.github.io/samsung</bdi></a>.</li>
 <li><b><bdi>Apps2Samsung</bdi>:</b> <bdi>Select TV</bdi> (أو اكتب عنوان IP للتلفاز)، ثم <bdi>Custom WGT / TPK</bdi>، واختر ملف صوفا تيوب، ثم <bdi>Download &amp; Install</bdi>. سجّل الدخول إلى <bdi>Samsung</bdi> إن طُلب منك (مرة واحدة).</li>
 <li><b>التلفاز:</b> <bdi>Host PC IP</bdi> = <code dir="ltr">127.0.0.1</code> (القوائم العربية: <code dir="ltr">1.0.0.127</code>)، ثم أعد تشغيل التلفاز.</li>
 <li><b>التلفاز:</b> افتح <b>صوفا تيوب</b> من «التطبيقات».</li>
 </ol>
-<p>يعمل أيضًا: <a href="https://github.com/reisxd/TizenBrewInstaller/releases/latest"><bdi>TizenBrew Installer</bdi></a> على الحاسوب ← افتح <code dir="ltr">http://localhost:8091/ui/dist/index.html</code> ← عنوان التلفاز ← <bdi>Install from GitHub</bdi> ← <code dir="ltr">sofatube/sofatube.github.io</code>. بالإنجليزية فقط؛ استخدم «<bdi>Install from GitHub</bdi>» لا «<bdi>Select file to install</bdi>» (خيار الملف ينسى شهادة <bdi>Samsung</bdi> بعد تثبيت واحد).</p>
+<p>يعمل أيضًا: <a href="https://github.com/reisxd/TizenBrewInstaller/releases/latest"><bdi>TizenBrew Installer</bdi></a> على الكمبيوتر ← افتح <code dir="ltr">http://localhost:8091/ui/dist/index.html</code> ← عنوان التلفاز ← <bdi>Install from GitHub</bdi> ← <code dir="ltr">sofatube/sofatube.github.io</code>. بالإنجليزية فقط؛ استخدم «<bdi>Install from GitHub</bdi>» لا «<bdi>Select file to install</bdi>» (خيار الملف ينسى شهادة <bdi>Samsung</bdi> بعد تثبيت واحد).</p>
 </details>
 <details><summary>تستخدم TizenBrew؟ وحدة TizenBrew</summary>
 {howto(lang, '31', 'إضافة وحدة <code dir="ltr">sofatube</code> في TizenBrew.')}
-<p>في <b>TizenBrew</b> اضغط <b>الأخضر</b> وأضف وحدة <bdi>NPM</bdi> باسم <code dir="ltr">sofatube</code>. تتحدّث تلقائيًا؛ افتح صوفا تيوب من TizenBrew (ويمكن أن يفتحه TizenBrew مباشرة: <bdi>Settings</bdi> ← <bdi>Autolaunch</bdi>). أما تثبيت TizenBrew نفسه فيحتاج إلى حاسوب و<a href="https://github.com/reisxd/TizenBrewInstaller/releases/latest"><bdi>TizenBrew Installer</bdi></a>.</p>
+<p>في <b>TizenBrew</b> اضغط <b>الأخضر</b> وأضف وحدة <bdi>NPM</bdi> باسم <code dir="ltr">sofatube</code>. تتحدّث تلقائيًا؛ افتح صوفا تيوب من TizenBrew (ويمكن أن يفتحه TizenBrew مباشرة: <bdi>Settings</bdi> ← <bdi>Autolaunch</bdi>). أما تثبيت TizenBrew نفسه فيحتاج إلى كمبيوتر و<a href="https://github.com/reisxd/TizenBrewInstaller/releases/latest"><bdi>TizenBrew Installer</bdi></a>.</p>
 </details>
 <details><summary>إذا حدثت مشكلة</summary>
 {howto(lang, '32', 'أكثر الرسائل شيوعًا، وما تفعله عند كل منها.')}
 <ul>
 <li><b>«تم اكتشاف التلفزيون، ولكن وضع المطور متوقف»</b> (<bdi>TV detected, but Developer Mode is off</bdi>): أعد الخطوة 1 وأعد تشغيل التلفاز.</li>
-<li><b>«… لا يتطابق مع هذا الكمبيوتر»</b> (<bdi>Developer Mode IP doesn't match</bdi>): يجب أن تكون <bdi>Host PC IP</bdi> عنوان هذا الهاتف أو الحاسوب؛ اكتبه مرة أخرى وأعد تشغيل التلفاز.</li>
+<li><b>«… لا يتطابق مع هذا الكمبيوتر»</b> (<bdi>Developer Mode IP doesn't match</bdi>): يجب أن تكون <bdi>Host PC IP</bdi> عنوان هذا الهاتف أو الكمبيوتر؛ اكتبه مرة أخرى وأعد تشغيل التلفاز.</li>
 <li><b>«<bdi>IP is in reversed order on the TV</bdi>»</b> (القوائم العربية): اكتب العنوان معكوسًا، مثلًا <code dir="ltr">192.168.1.5</code> ← <code dir="ltr">5.1.168.192</code>.</li>
 <li><b>«… منفذ التصحيح الخاص به لا يستجيب بعد»</b> (<bdi>debug port isn't responding … power-cycle</bdi>): افصل التلفاز عن الكهرباء 30 ثانية، ثم أعد وصله، ثم اضغط ⟳ (<bdi>Rescan</bdi>).</li>
 <li><b>«<bdi>Could not read a valid TV DUID</bdi>»</b>: اضغط <bdi>Download &amp; Install</bdi> مرة أخرى؛ وإن تكرّر فأعد تشغيل التلفاز.</li>
 <li><b>«<bdi>Install failed: A task was canceled</bdi>»</b>: انقطع الاتصال بالتلفاز أثناء التثبيت. أعد تشغيل التلفاز (اضغط مطولًا على زر الطاقة)، ثم ⟳، واختر الملف مرة أخرى، ثم <bdi>Download &amp; Install</bdi> (لا يُطلب تسجيل الدخول مرة ثانية).</li>
 <li><b>«تم إلغاء تسجيل الدخول»</b> (<bdi>Sign-in cancelled</bdi>): أُغلقت صفحة <bdi>Samsung</bdi> قبل تسجيل الدخول؛ اضغط <bdi>Download &amp; Install</bdi> مرة أخرى وسجّل الدخول.</li>
 <li><b>«… مع شهادة توقيع مختلفة»</b> (<bdi>already installed with a different signing certificate</bdi>) أو <b>«مثبَّت بالفعل، وتلفازك لا يسمح باستبداله»</b>: على التلفاز نسخة أقدم من صوفا تيوب بشهادة أخرى. على التلفاز: «التطبيقات» ← صوفا تيوب ← اضغط مطولًا على <bdi>OK</bdi> ← حذف، ثم ثبّته من جديد (تضيع إعداداته، فاحفظ رمز الإعدادات أولًا).</li>
-<li><b>لا يظهر التلفاز</b> («لم يتم العثور على التلفزيون»): يجب أن يكون التلفاز والهاتف أو الحاسوب على الواي فاي نفسه؛ أوقف أي VPN؛ أو اضغط خانة <bdi>Select TV</bdi> واكتب عنوان التلفاز (التلفاز: <bdi>Settings</bdi> ← <bdi>General</bdi> ← <bdi>Network</bdi> ← <bdi>Network Status</bdi> ← <bdi>IP Settings</bdi>).</li>
+<li><b>لا يظهر التلفاز</b> («لم يتم العثور على التلفزيون»): يجب أن يكون التلفاز والهاتف أو الكمبيوتر على الواي فاي نفسه؛ أوقف أي VPN؛ أو اضغط خانة <bdi>Select TV</bdi> واكتب عنوان التلفاز (التلفاز: <bdi>Settings</bdi> ← <bdi>General</bdi> ← <bdi>Network</bdi> ← <bdi>Network Status</bdi> ← <bdi>IP Settings</bdi>).</li>
 <li><b>يفتح صوفا تيوب على «خطوة أخيرة على التلفاز»</b>: لم تُنفَّذ الخطوة 5 (يجب أن تكون <bdi>Host PC IP</bdi> هي <code dir="ltr">127.0.0.1</code>) أو لم يُعَد تشغيل التلفاز.</li>
 </ul>
 </details>
@@ -985,9 +985,9 @@ VIDEOS = [
     ('28', 'Install-Android-TV', 'Install · Android TV, Google TV, Fire TV', 'التثبيت · Android TV و Google TV و Fire TV',
      'Remote only · about 5 minutes', 'جهاز التحكم فقط · نحو 5 دقائق'),
     ('29', 'Install-LG', 'Install · LG (webOS)', 'التثبيت · LG (webOS)',
-     'Android phone or computer · about 15 minutes', 'هاتف Android أو حاسوب · نحو 15 دقيقة'),
+     'Android phone or computer · about 15 minutes', 'هاتف Android أو كمبيوتر · نحو 15 دقيقة'),
     ('30', 'Install-Samsung', 'Install · Samsung', 'التثبيت · Samsung',
-     'Android phone, or a Windows / Mac computer · about 10 minutes', 'هاتف Android، أو حاسوب Windows / Mac · نحو 10 دقائق'),
+     'Android phone, or a Windows / Mac computer · about 10 minutes', 'هاتف Android، أو كمبيوتر Windows / Mac · نحو 10 دقائق'),
     ('31', 'Install-Samsung-TizenBrew', 'Install · Samsung with TizenBrew', 'التثبيت · Samsung مع TizenBrew',
      'Another way', 'طريق آخر'),
     ('32', 'Install-troubleshooting', 'Install · If something goes wrong', 'التثبيت · إن لم ينجح شيء',
@@ -1166,7 +1166,7 @@ STATUS = [
     ('LG webOS', 'LG emulator (webOS 4), including installing Sofa Tube from the Sofa Tube Phone app; earlier versions on a real LG TV.',
      'LG ‏(webOS)', 'محاكي LG \u200f(webOS 4)، ومنه تثبيت صوفا تيوب من تطبيق <bdi>Sofa Tube Phone</bdi>؛ والإصدارات السابقة على تلفاز LG حقيقي.'),
     ('Samsung app (<code>.wgt</code>)', "Real Samsung TVs in Samsung's Remote Test Lab (2025 QN80F, 2022 QB80, 2020 QT80) and a 2025 Q7F at home, installed with Apps2Samsung from an Android phone. Whole-TV control from the phone: newer Samsung TVs need a TV box, a computer at home or the parent's open phone page as a relay; the relay is not yet confirmed on a home TV.",
-     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'أجهزة تلفاز <bdi>Samsung</bdi> حقيقية في مختبر <bdi>Samsung</bdi> عن بُعد (<bdi>QN80F</bdi> من 2025، و<bdi>QB80</bdi> من 2022، و<bdi>QT80</bdi> من 2020) وجهاز <bdi>Q7F</bdi> من 2025 في المنزل، ثُبّت عليها بـ<bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi>. التحكم في التلفاز كله من الهاتف: أجهزة <bdi>Samsung</bdi> الأحدث تحتاج إلى جهاز Android TV أو حاسوب في المنزل أو صفحة هاتف أحد الوالدين مفتوحة وسيطًا؛ ولم يُتأكَّد من الوسيط بعدُ على تلفاز في المنزل.'),
+     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'أجهزة تلفاز <bdi>Samsung</bdi> حقيقية في مختبر <bdi>Samsung</bdi> عن بُعد (<bdi>QN80F</bdi> من 2025، و<bdi>QB80</bdi> من 2022، و<bdi>QT80</bdi> من 2020) وجهاز <bdi>Q7F</bdi> من 2025 في المنزل، ثُبّت عليها بـ<bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi>. التحكم في التلفاز كله من الهاتف: أجهزة <bdi>Samsung</bdi> الأحدث تحتاج إلى جهاز Android TV أو كمبيوتر في المنزل أو صفحة هاتف أحد الوالدين مفتوحة وسيطًا؛ ولم يُتأكَّد من الوسيط بعدُ على تلفاز في المنزل.'),
     ('Samsung (TizenBrew, npm <code>sofatube</code>)', 'Samsung emulator only. <b>Never tried on a real Samsung TV.</b>',
      '<bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>)', 'محاكي <bdi>Samsung</bdi> فقط. <b>لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.</b>'),
     ('Android TV / Google TV', 'Google TV emulator, and a 0.9.6 build on one real Android TV (TCL). <b>Other brands untested.</b>',
@@ -1458,7 +1458,7 @@ def main():
              setup_page(lang, VER, L, url))
         page(lang, 'usb/', L(lang, 'Install over USB', 'التثبيت عبر USB'),
              L(lang, 'Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.',
-               'ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على حاسوب.'),
+               'ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.'),
              usb_page(lang, VER, L, url))
         page(lang, 'news/', L(lang, "What's new", 'ما الجديد'),
              L(lang, "What's new in each Sofa Tube version, newest first.", 'الجديد في كل إصدار من صوفا تيوب، الأحدث أولًا.'), news(lang))
