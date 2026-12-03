@@ -30,7 +30,7 @@ def what_you_see(lang, L):
     ph = ''.join(_fig(lang, L, *x) for x in PICS['phone'])
     if lang == 'ar':
         return f'''<h2 id="what-you-see">ما الذي تراه</h2>
-<h3>على الحاسوب</h3>
+<h3>على الكمبيوتر</h3>
 <div class="shots free">{pc}</div>
 <h3>على هاتف <bdi>Android</bdi></h3>
 <div class="phones">{ph}</div>
@@ -87,24 +87,24 @@ def setup_page(lang, ver, L, url):
 </style>'''
     if lang == 'ar':
         return f'''<h1>إعداد صوفا تيوب</h1>
-<p class="lead">يثبّت صوفا تيوب على تلفازك من حاسوب أو هاتف <bdi>Android</bdi>. لن تكتب شيئًا على التلفاز: الرموز والروابط وتسجيلات الدخول تُكتب على الحاسوب أو الهاتف، ويرسلها الإعداد إلى التلفاز بطريقة التحكم الخاصة بالشركة المصنّعة للتلفاز.</p>
-<p class="meta">الإصدار <bdi>{ver}</bdi> · يعمل مع <bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi>. التلفاز والحاسوب (أو الهاتف) على شبكة الواي فاي نفسها.</p>
+<p class="lead">يثبّت صوفا تيوب على تلفازك من كمبيوتر أو هاتف <bdi>Android</bdi>. لن تكتب شيئًا على التلفاز: الرموز والروابط وتسجيلات الدخول تُكتب على الكمبيوتر أو الهاتف، ويرسلها الإعداد إلى التلفاز بطريقة التحكم الخاصة بالشركة المصنّعة للتلفاز.</p>
+<p class="meta">الإصدار <bdi>{ver}</bdi> · يعمل مع <bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi>. التلفاز والكمبيوتر (أو الهاتف) على شبكة الواي فاي نفسها.</p>
 
 <div id="setup-ways">
 <div class="card" id="android-phone"><h3>هاتف <bdi>Android</bdi> <span class="tag" id="tag-android-phone" style="display:none">جهازك</span></h3>
-<p>تطبيق إعداد صوفا تيوب للهاتف: لا حاجة إلى حاسوب.</p>
+<p>تطبيق إعداد صوفا تيوب للهاتف: لا حاجة إلى كمبيوتر.</p>
 <div class="row"><a class="btn" href="{apk}">تنزيل التطبيق للهاتف (apk)</a></div>
 <p class="meta">في المرة الأولى يطلب <bdi>Android</bdi> السماح للمتصفح بتثبيت التطبيقات: اضغط <b>«الإعدادات»</b>، وفعّل <b>«السماح من هذا المصدر»</b>، ثم ارجع واضغط <b>«تثبيت»</b>.</p></div>
 
-<div class="card" id="computer"><h3>حاسوب <bdi>Windows</bdi> أو <bdi>Mac</bdi> <span class="tag" id="tag-windows" style="display:none">جهازك</span><span class="tag" id="tag-mac" style="display:none">جهازك</span></h3>
+<div class="card" id="computer"><h3>كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi> <span class="tag" id="tag-windows" style="display:none">جهازك</span><span class="tag" id="tag-mac" style="display:none">جهازك</span></h3>
 <p>ملف واحد، دون تثبيت: افتحه فتُفتح صفحة الإعداد في المتصفح وحدها.</p>
 <div class="row"><a class="btn" id="btn-win" href="{win}"><bdi>Windows 10</bdi> و11 (<bdi>exe</bdi>، نحو <bdi>92 MB</bdi>)</a> <a class="btn ghost" id="btn-mac" href="{mac}"><bdi>Mac</bdi> (zip)</a></div>
 <p class="meta">أبقِ نافذة الإعداد مفتوحة حتى يعمل صوفا تيوب على التلفاز. نسخة <bdi>Mac</bdi> لم تُجرَّب بعد على جهاز <bdi>Mac</bdi> حقيقي.</p></div>
 
 <div class="card" id="iphone"><h3>آيفون أو آيباد فقط؟ <span class="tag" id="tag-iphone" style="display:none">جهازك</span></h3>
-<p>لا يسمح متجر آبل بتطبيق يثبّت تطبيقات على التلفاز. استخدم حاسوبًا (<bdi>Windows</bdi> أو <bdi>Mac</bdi>) على شبكة الواي فاي نفسها مرة واحدة، أو هاتف <bdi>Android</bdi>. بعد التثبيت يعمل جهاز التحكم من الآيفون عاديًا.</p>
-<p class="meta">أرسل رابط هذه الصفحة إلى الحاسوب: <bdi>sofatube.github.io/ar/setup/</bdi></p></div>
-<div class="card" id="usb"><h3>جهاز <bdi>Android TV</bdi> فيه منفذ USB: التثبيت من هذا الحاسوب</h3>
+<p>لا يسمح متجر آبل بتطبيق يثبّت تطبيقات على التلفاز. استخدم جهاز كمبيوتر (<bdi>Windows</bdi> أو <bdi>Mac</bdi>) على شبكة الواي فاي نفسها مرة واحدة، أو هاتف <bdi>Android</bdi>. بعد التثبيت يعمل جهاز التحكم من الآيفون عاديًا.</p>
+<p class="meta">أرسل رابط هذه الصفحة إلى الكمبيوتر: <bdi>sofatube.github.io/ar/setup/</bdi></p></div>
+<div class="card" id="usb"><h3>جهاز <bdi>Android TV</bdi> فيه منفذ USB: التثبيت من هذا الكمبيوتر</h3>
 <p><bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>، وكابل USB، وChrome أو Edge: يثبّت المتصفح صوفا تيوب عبر الكابل. مفيد حين لا يعمل Downloader. طريقة جديدة لم تُجرَّب بعد على جهاز حقيقي.</p>
 <div class="row"><a class="btn ghost" href="{usb}">التثبيت عبر USB</a></div></div>
 </div>
@@ -143,7 +143,7 @@ def setup_page(lang, ver, L, url):
 <h3>تلفاز <bdi>Samsung</bdi> ‏(Tizen)</h3>
 <ol class="steps">
 <li>اختر <b>«سماح»</b> (Allow) على التلفاز حين يسأل عن إعداد صوفا تيوب (مرة واحدة).</li>
-<li>يفتح الإعداد قائمة التطبيقات ويضغط 1 2 3 4 5: في نافذة <b>وضع المطوّر</b> فعّله، واختر مربع <bdi>Host PC IP</bdi> بزر OK فيكتب الإعداد عنوان الحاسوب، ثم OK، ثم أعد تشغيل التلفاز (اضغط مطولًا على زر التشغيل).</li>
+<li>يفتح الإعداد قائمة التطبيقات ويضغط 1 2 3 4 5: في نافذة <b>وضع المطوّر</b> فعّله، واختر مربع <bdi>Host PC IP</bdi> بزر OK فيكتب الإعداد عنوان الكمبيوتر، ثم OK، ثم أعد تشغيل التلفاز (اضغط مطولًا على زر التشغيل).</li>
 <li>يثبّت الإعداد صوفا تيوب، ثم يكرر الخطوة السابقة بالعنوان <bdi>127.0.0.1</bdi> (يحتاج إليه صوفا تيوب ليعمل)، ثم يفتحه.</li>
 <li>تلفزيونات <bdi>Samsung</bdi> من سنة 2023 أو أحدث (<bdi>Tizen 7</bdi> أو أحدث) لا تقبل إلا تطبيقًا موقّعًا لها بشهادة <bdi>Samsung</bdi> الخاصة بمالكها. يجهّز الإعداد وضع المطوّر ثم يرشدك إلى طريقة <a href="{inst}#samsung">Apps2Samsung</a>.</li>
 </ol>
