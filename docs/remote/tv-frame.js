@@ -964,6 +964,13 @@
 
   let live = null; // {frame, n, ...}
 
+  // the page under an open frame stays at its top: a scroll there (the one
+  // a reload restores, late) sent Chromium's taps in the frame off (12-05)
+  function keepTop() {
+    if (live && (window.scrollX || window.scrollY)) window.scrollTo(0, 0);
+  }
+  if (self.addEventListener) self.addEventListener('scroll', keepTop);
+
   /**
    * Shows the TV's page in the frame (id `frameId`):
    *   chan(msg, ms) -> Promise<{code, type, data | b64} | null>: the channel
@@ -984,6 +991,7 @@
       yt: {}
     };
     live = me;
+    keepTop();
     me.onMsg = (e) => onMsg(me, e);
     window.addEventListener('message', me.onMsg);
     return load(me);
@@ -1027,13 +1035,9 @@
     if (live !== me || !f || e.source !== f.contentWindow) return;
     const d = e.data;
     if (!d || typeof d !== 'object' || d.n !== me.n) return;
-    if (d.kind === 'url') {
+    if (d.kind === 'url' || d.kind === 'reload') {
       if (typeof d.url === 'string' && sameApp(d.url)) me.url = d.url;
-      return;
-    }
-    if (d.kind === 'reload') {
-      if (typeof d.url === 'string' && sameApp(d.url)) me.url = d.url;
-      load(me);
+      if (d.kind === 'reload') load(me);
       return;
     }
     if (d.kind === 'sent') {
@@ -1063,16 +1067,11 @@
     }
     const r = await me.chan(msg, 45000);
     if (live !== me) return;
-    const out = { id: d.id };
-    if (!r) {
-      out.code = 504;
-      out.data = { error: 'timeout' };
-    } else {
-      out.code = r.code;
-      out.type = r.type;
-      if (r.b64 !== undefined) out.b64 = r.b64;
-      else out.data = r.data;
-    }
+    const out = r
+      ? { id: d.id, code: r.code, type: r.type }
+      : { id: d.id, code: 504, data: { error: 'timeout' } };
+    if (r && r.b64 !== undefined) out.b64 = r.b64;
+    else if (r) out.data = r.data;
     reply(me, f, out);
   }
   function sameApp(u) {

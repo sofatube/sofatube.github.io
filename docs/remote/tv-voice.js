@@ -19,7 +19,8 @@
  *     platform/share-android Listen.java); in a browser, the browser's.
  *
  * Also (tv-more.js): read aloud with the app's voice, a call, a text or an
- * e-mail from the page, and shake to pause.
+ * e-mail from the page, and shake to pause. And (tv-list.js) the app's one
+ * TV list for the page's My TVs and TV switcher, inside the Android app.
  *
  * Also between the page and the app's start (index.html sets the hooks):
  * Disconnect in the page (`onClosed`: back to the start, staying off), and
@@ -374,8 +375,7 @@
     };
     const how = way();
     if (!how) return no('service-not-allowed');
-    const ua = navigator.userActivation;
-    if (!ua || !ua.isActive) return no('not-allowed'); // only after a tap
+    if (!tappedIn()) return no('not-allowed'); // only after a tap in the page
     if (document.fullscreenElement || Date.now() < quietUntil)
       return no('not-allowed');
     if (listening) end('aborted'); // a new ask wins (one at a time)
@@ -458,7 +458,19 @@
         id: () => nextId++
       })
     : null;
+  // tv-list.js: the app's one TV list for the page (0.9.7 part E)
+  const tvList = self.sofaTvList || null;
   let shareAt = 0;
+  /**
+   * A tap in the page itself, just now (tv-more.js pageTap): this window is
+   * active (a tap in the frame passes it up) and saw no tap of its own in
+   * the last 5 s. A tap on the app's own Open stays active a few seconds
+   * while the new TV page loads, and the page can focus itself: neither
+   * counts (part E review). Without tv-more.js: never.
+   */
+  function tappedIn() {
+    return !!(self.sofaPageTap && self.sofaPageTap());
+  }
 
   /** A message from the frame: true when it was one of these. */
   function msg(me, f, d, live) {
@@ -467,20 +479,19 @@
     else if (d.kind === 'listen-stop') stop(d);
     else if (d.kind === 'share') {
       // only right after a tap in the page, one every 5 s; Android then asks
-      const ua = navigator.userActivation;
       const now = Date.now();
-      if (appPort && appShares && ua && ua.isActive && now - shareAt >= 5000) {
+      if (appPort && appShares && tappedIn() && now - shareAt >= 5000) {
         shareAt = now;
         appPort.postMessage(JSON.stringify({ do: 'share' }));
       }
     } else if (more && more.msg(me, f, d, live)) return true;
     else if (direct && direct.msg(me, f, d, live)) return true;
     else if (convert && convert.msg(me, f, d, live)) return true;
+    else if (tvList && tvList.msg(me, f, d, live)) return true;
     else if (d.kind === 'closed') {
       // Disconnect is a tap in the page: a page can't send the app back to
       // its start (and keep it off) by itself (review of #417)
-      const ua = navigator.userActivation;
-      if (live() && ua && ua.isActive && self.sofaTvVoice.onClosed)
+      if (live() && tappedIn() && self.sofaTvVoice.onClosed)
         self.sofaTvVoice.onClosed();
     } else return false;
     return true;
@@ -492,7 +503,9 @@
       listen: !!way(),
       share: !!(appPort && appShares),
       say: !!(appPort && appSays),
-      convert: !!(appPort && appConverts)
+      convert: !!(appPort && appConverts),
+      // the app's one TV list (tv-list.js; part E): {tvs, setup}
+      ...(tvList ? tvList.caps() : {})
     });
   // go: the phone's app for the link (tv-voice-ui.mjs watches it)
   const go = (url) => {
@@ -509,6 +522,8 @@
       (direct ? direct.shim : 'function () {}') +
       ')(cfg, caps);(' +
       (convert ? convert.shim : 'function () {}') +
+      ')(cfg, caps);(' +
+      (tvList ? tvList.shim : 'function () {}') +
       ')(cfg, caps);}'
   };
   const openKind = more ? more.openKind : () => null; // (tests)

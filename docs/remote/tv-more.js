@@ -203,13 +203,30 @@
   // up), but so does a tap on this window's own controls (a TV, the PIN,
   // Stop): those reach this window's listeners, the frame's don't. So "the
   // person just tapped the TV's page" = active, and no tap here meanwhile.
-  let hereAt = 0;
-  for (const t of ['pointerdown', 'keydown', 'touchstart', 'mousedown'])
-    window.addEventListener(t, () => (hereAt = Date.now()), true);
+  // The start and the end of a tap here both count: on a touch screen
+  // Chromium makes the window active at the touch's end, so a long press
+  // here would otherwise leave "active" without a recent tap of its own
+  // (review of #528). performance.now(): the clock can't be set back.
+  let hereAt = -Infinity;
+  for (const t of [
+    'pointerdown',
+    'pointerup',
+    'keydown',
+    'keyup',
+    'touchstart',
+    'touchend',
+    'mousedown',
+    'mouseup',
+    'click'
+  ])
+    window.addEventListener(t, () => (hereAt = performance.now()), true);
   function pageTap() {
     const ua = navigator.userActivation;
-    return !!(ua && ua.isActive) && Date.now() - hereAt > 5000;
+    return !!(ua && ua.isActive) && performance.now() - hereAt > 5000;
   }
+  // the same rule for tv-voice.js (Share, Disconnect, Listen) and
+  // tv-list.js (the TV list): the frame focusing itself proves nothing
+  self.sofaPageTap = pageTap;
   // a page in fullscreen covers this window's bar and questions: nothing
   // then, and going fullscreen ends the reading and the question
   document.addEventListener('fullscreenchange', () => {

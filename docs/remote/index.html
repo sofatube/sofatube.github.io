@@ -492,7 +492,7 @@
             autocomplete="off"
             autocapitalize="off"
             spellcheck="false"
-            placeholder="192.168.1.20"
+            placeholder="192.168.1.…"
           />
           <button class="btn ghost" type="submit" id="manual-btn"></button>
         </form>
@@ -570,6 +570,7 @@
     <script src="tv-more.js"></script>
     <script src="tv-direct.js"></script>
     <script src="tv-convert.js"></script>
+    <script src="tv-list.js"></script>
     <script src="tv-voice.js"></script>
     <script src="tv-theme.js"></script>
     <script src="tv-frame.js"></script>
@@ -751,6 +752,9 @@
               'The connection to the TV ended. Tap Open next to a TV to connect again.',
             rename: 'Rename',
             renameAsk: 'A name for this TV on this phone (e.g. Living room)',
+            // 0.9.7 part E: asked here when the TV's page removes a TV
+            removeAsk:
+              'Remove «{n}» from your TVs on this phone? Nothing changes on that TV.',
             awayRow: 'Control from away',
             tvsBar: 'Your TVs',
             dhcpTitle: 'Stop the TV’s address from changing',
@@ -915,6 +919,8 @@
               'انقطع الاتصال بالتلفاز. اضغط «فتح» بجانب أحد أجهزة التلفاز للاتصال من جديد.',
             rename: 'إعادة التسمية',
             renameAsk: 'اسم لهذا التلفاز على هذا الهاتف (مثل: الصالة)',
+            removeAsk:
+              'إزالة «{n}» من أجهزة التلفاز على هذا الهاتف؟ لن يتغير شيء على ذلك التلفاز.',
             awayRow: 'التحكم من خارج المنزل',
             tvsBar: 'أجهزة التلفاز',
             dhcpTitle: 'منع تغيّر عنوان التلفاز',
@@ -1041,17 +1047,22 @@
           try {
             localStorage.setItem(KEY, JSON.stringify(list.slice(0, 6)));
           } catch (e) {}
+          // 0.9.7 part E: inside the Android app its Share screen knows them
+          // too (one TV list; nothing is sent in a browser)
+          if (window.sofaTvList) window.sofaTvList.native.put(list);
         }
         function remember(a) {
-          var name = '';
+          var was = null;
           var list = load().filter(function (x) {
-            if (x.a === a && x.n) name = x.n;
+            if (x.a === a) was = x;
             return x.a !== a;
           });
-          list.unshift(
-            name ? { a: a, at: Date.now(), n: name } : { a: a, at: Date.now() }
-          );
+          var me = { a: a, at: Date.now() };
+          if (was && was.n) me.n = was.n;
+          if (was && was.c) me.c = was.c; // (its colour, part E)
+          list.unshift(me);
           save(list);
+          unforget(a); // connected again: the app's list may bring it back
           // the newest address also stays in this page's own address (after
           // #), so a home-screen icon made now carries it (iPhone keeps the
           // icon's storage apart from Safari's)
@@ -1065,6 +1076,7 @@
               return x.a !== a;
             })
           );
+          goneSet(goneList().concat([a])); // (part E: the app's list keeps it out)
           draw();
         }
         // the TV's phone page (http; it moves on to its https page and
@@ -1190,7 +1202,9 @@
           var m = /^([0-9.]+):(\d+)$/.exec(a || '');
           return m ? 'https://' + m[1] + ':' + (Number(m[2]) + 10) + '/' : '';
         }
+        var fullA = ''; // the TV whose page is open (its "This TV", part E)
         function showFull(a) {
+          fullA = a;
           var url =
             'tv/?t=00&app=1&from=app&lang=' +
             lang +
@@ -1247,6 +1261,7 @@
           true
         );
         function hideFull() {
+          fullA = '';
           clearTimeout(fullWait);
           document.documentElement.style.overflow = '';
           $('full').classList.remove('loading');
@@ -2283,15 +2298,7 @@
             ren.addEventListener('click', function () {
               var v = prompt(tr('renameAsk'), x.n || '');
               if (v === null) return;
-              v = v.replace(/[<>]/g, '').trim().slice(0, 40);
-              save(
-                load().map(function (y) {
-                  if (y.a !== x.a) return y;
-                  var z = { a: y.a, at: y.at };
-                  if (v) z.n = v;
-                  return z;
-                })
-              );
+              renameTv(x.a, v, true); // (this app's own list: the Share screen too)
               drawKnown();
             });
             // the name (or address) on its line, the buttons together under it
@@ -2686,6 +2693,178 @@
             searching = false;
             draw();
           });
+        });
+
+        /* ---------- one TV list in the Android app (0.9.7 part E) ---------- */
+        // tv-list.js: this list and the app's own (its Share screen's TVs)
+        // are one list, and the TV's page inside reads and changes it (its
+        // My TVs, its Remote's TV switcher). In a browser none of this runs:
+        // the page keeps its own list.
+        function renameTv(a, v, toApp) {
+          v = String(v || '')
+            .replace(/[<>]/g, '')
+            .trim()
+            .slice(0, 40);
+          save(
+            load().map(function (y) {
+              if (y.a !== a) return y;
+              var z = { a: y.a, at: y.at };
+              if (v) z.n = v;
+              if (y.c) z.c = y.c;
+              return z;
+            })
+          );
+          // only a rename in this app's own list renames the Share screen's
+          // pairing; one from the TV's page stays here
+          if (toApp && v && window.sofaTvList)
+            window.sofaTvList.native.name(a, v);
+        }
+        // removed from the TV's page: the app's next list does not bring
+        // them back (the Share screen still has them while paired) until
+        // this phone connects to that TV again (remember)
+        var GONE_KEY = 'sofatube-tvs-gone';
+        function goneList() {
+          try {
+            var l = JSON.parse(localStorage.getItem(GONE_KEY) || '[]');
+            return Array.isArray(l) ? l.slice(0, 12) : [];
+          } catch (e) {
+            return [];
+          }
+        }
+        function goneSet(l) {
+          // once each, the newest kept (12 at most)
+          var out = l.filter(function (a, i) {
+            return l.lastIndexOf(a) === i;
+          });
+          try {
+            localStorage.setItem(GONE_KEY, JSON.stringify(out.slice(-12)));
+          } catch (e) {}
+        }
+        function unforget(a) {
+          var l = goneList();
+          if (l.indexOf(a) >= 0)
+            goneSet(
+              l.filter(function (x) {
+                return x !== a;
+              })
+            );
+        }
+        /** The app's TVs come into this list (the app's name wins: Rename there). */
+        function nativeMerge() {
+          var api = window.sofaTvList;
+          if (!api || !api.native.ready()) return Promise.resolve();
+          return api.native.list().then(function (tvs) {
+            var list = load();
+            var changed = false;
+            var gone = goneList();
+            tvs.forEach(function (t) {
+              var a = parseAddr(t && t.a);
+              if (!a || gone.indexOf(a) >= 0) return;
+              var n = String(t.n || '')
+                .replace(/[<>]/g, '')
+                .trim()
+                .slice(0, 40);
+              var mine = list.filter(function (x) {
+                return x.a === a;
+              })[0];
+              if (!mine) {
+                list.push(n ? { a: a, at: 0, n: n } : { a: a, at: 0 });
+                changed = true;
+              } else if (n && mine.n !== n) {
+                mine.n = n;
+                changed = true;
+              }
+            });
+            // (saved either way: the app learns of this list's TVs too)
+            save(list);
+            if (changed && $('full').classList.contains('hidden')) draw();
+          });
+        }
+        /**
+         * The list as the TV's page sees it: the home TVs only (name,
+         * address, colour, this one). No keys, and no TV paired for away
+         * (neither its id nor its name): those open from this app's start.
+         */
+        function pageTvs() {
+          return load().map(function (x) {
+            var o = { k: 'h:' + x.a, n: x.n || '', a: x.a, c: x.c || 0 };
+            if (x.a === fullA) o.self = true;
+            return o;
+          });
+        }
+        function homeOf(k) {
+          var a = /^h:(.+)$/.exec(k || '');
+          return a &&
+            load().some(function (x) {
+              return x.a === a[1];
+            })
+            ? a[1]
+            : '';
+        }
+        /** Back from the TV's page to this app's start. */
+        function leaveFull() {
+          hideFull();
+          if (home) home.close();
+          gen++;
+          searching = false;
+        }
+        if (window.sofaTvList) {
+          window.sofaTvList.onApp = function () {
+            nativeMerge();
+          };
+          window.sofaTvList.host = {
+            // (the app's own TVs come in at its hello and whenever this app
+            // is in front again: not at every ask, the page asks often)
+            list: pageTvs,
+            open: function (k, hop) {
+              var a = homeOf(k);
+              if (!a || (a === fullA && !hop)) return;
+              leaveFull();
+              sendHash = hop ? 'hop=' + hop : '';
+              go(a);
+            },
+            name: function (k, n) {
+              var a = homeOf(k);
+              if (a) renameTv(a, n);
+            },
+            colour: function (k) {
+              var a = homeOf(k);
+              if (!a) return;
+              save(
+                load().map(function (y) {
+                  if (y.a === a) y.c = ((Number(y.c) || 0) + 1) % 7;
+                  return y;
+                })
+              );
+            },
+            // only off this list: never the Share screen's pairing, never
+            // an away pairing, and asked here in the app's own words
+            remove: function (k) {
+              var a = homeOf(k);
+              if (!a || a === fullA) return;
+              var x = load().filter(function (y) {
+                return y.a === a;
+              })[0];
+              if (!window.confirm(tr('removeAsk', { n: (x && x.n) || a })))
+                return;
+              save(
+                load().filter(function (y) {
+                  return y.a !== a;
+                })
+              );
+              goneSet(goneList().concat([a]));
+            },
+            // the app's own way to add one: Find my TV, then OK on the TV
+            add: function () {
+              leaveFull();
+              welcome = false;
+              window.scrollTo(0, 0);
+              discover();
+            }
+          };
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) nativeMerge(); // (renamed in Share meanwhile)
         });
 
         if ('serviceWorker' in navigator)

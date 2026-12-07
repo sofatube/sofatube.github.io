@@ -4,7 +4,7 @@
  * and makes the page installable. Only this page's own files: the requests
  * to the TV (http://<address>/hello) are left alone.
  */
-const CACHE = 'sofatube-remote-v40';
+const CACHE = 'sofatube-remote-v42';
 const FILES = [
   './',
   'share-link.js',
@@ -20,6 +20,7 @@ const FILES = [
   'tv-more.js', // ...read aloud, calls and texts, shake (0.9.7)
   'tv-direct.js', // ...a video's bytes from the app to the TV (0.9.7)
   'tv-convert.js', // ...what the TV can't play, made playable (0.9.7)
+  'tv-list.js', // ...the app's one TV list (0.9.7 part E)
   'app-bridge.js', // inside the Sofa Tube app on Android (0.9.7)
   'theme.js', // the light or dark button (0.9.7)
   'away-help.html',
