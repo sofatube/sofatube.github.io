@@ -111,7 +111,8 @@ main { display: block; padding-bottom: 40px; }
   /* phones: logo and language on the first row, the page links in one row that scrolls sideways
      (no hidden menu: every link stays one tap away and in the tab order) */
   .site-head .wrap { gap: 6px 10px; padding-top: 8px; padding-bottom: 6px; }
-  .site-head a.lang { order: 2; margin-inline-start: auto; }
+  .site-head a.head-remote { order: 2; margin-inline-start: auto; }
+  .site-head a.lang { order: 2; }
   .nav { order: 3; margin-inline-start: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
          padding: 3px 2px 5px; -webkit-mask-image: linear-gradient(to var(--fade-to, right), #000 85%, transparent); mask-image: linear-gradient(to var(--fade-to, right), #000 85%, transparent); }
   html[dir="rtl"] .nav { --fade-to: left; }
@@ -284,8 +285,19 @@ th { color: var(--muted); font-weight: 700; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* the phone remote link in the menu (2026-11-14): stands out as an action */
-.nav a.nav-remote { border: 1px solid var(--orange); color: var(--link); }
-.nav a.nav-remote:hover { background: var(--orange); color: var(--on-orange); }
+/* the phone remote: its own header button, always in sight (not the last of the scrolling page links) */
+.site-head a.head-remote { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 6px 12px; min-height: 40px; box-sizing: border-box;
+  border-radius: 999px; background: var(--orange); color: var(--on-orange); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.site-head a.head-remote:hover { filter: brightness(1.06); }
+.site-head a.head-remote:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.site-head a.head-remote .short { display: none; }
+@media (max-width: 700px) {
+  .site-head a.head-remote .long { display: none; }
+  .site-head a.head-remote .short { display: inline; }
+  .site-head a.head-remote { padding: 6px 10px; gap: 5px; font-size: .95rem; }
+  .site-head a.lang { padding: 6px 8px; }
+  .site-head .wrap { gap: 6px 8px; }
+}
 .spot .steps { margin: .4em 0 1em; }
 
 /* Share Sofa Tube (2026-12-07): one button, the share sheet or copy; the status line keeps its height */
@@ -391,7 +403,10 @@ html[lang="ar"] .hero h1.headline { line-height: 1.35; }
   .nav a, .site-head a.lang { padding: 6px 8px; white-space: nowrap; }
 }
 @media (min-width: 701px) and (max-width: 1100px) {
+  /* logo, Phone remote and language on the first row; the page links on the second */
   .site-head .wrap { flex-wrap: wrap; }
-  .nav { flex-wrap: wrap; }
+  .site-head a.head-remote { order: 2; margin-inline-start: auto; }
+  .site-head a.lang { order: 2; }
+  .nav { order: 3; width: 100%; margin-inline-start: 0; flex-wrap: wrap; }
 }
 .logo { flex: none; white-space: nowrap; }

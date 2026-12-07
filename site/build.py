@@ -97,8 +97,14 @@ def page(lang, slug, title, desc, body):
     nav = ''.join(
         f'<a href="{url(lang, s)}"{" aria-current=\"page\"" if s == slug else ""}>{L(lang, en, ar)}</a>'
         for s, en, ar in PAGES)
-    # the phone remote (a static web app at /remote/), always one tap away
-    nav += f'<a class="nav-remote" href="/remote/">{L(lang, "Phone remote", "جهاز التحكم من الهاتف")}</a>'
+    # the phone remote (a static web app at /remote/): its own button in the header, next to the
+    # language switch, never the last item of the page links (on phones that row scrolls sideways
+    # and the last item is out of sight; owner 2026-12-07). Short label on phones, full on wider screens.
+    remote = (f'<a class="head-remote" href="/remote/" aria-label="{L(lang, "Phone remote", "جهاز التحكم من الهاتف")}">'
+              '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+              'stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'
+              f'<span class="long">{L(lang, "Phone remote", "جهاز التحكم من الهاتف")}</span>'
+              f'<span class="short">{L(lang, "Remote", "التحكم")}</span></a>')
     switch = (f'<a class="lang" href="{url(other, slug)}" hreflang="{other}" lang="{other}">'
               f'{"English" if other == "en" else "العربية"}</a>')
     full_title = f'{title} · {L(lang, "Sofa Tube", "صوفا تيوب")}' if slug else HOME_TITLE[lang]
@@ -142,7 +148,7 @@ def page(lang, slug, title, desc, body):
 <a class="skip" href="#main">{L(lang, 'Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="{url(lang, '')}"><img src="/icon.svg" alt="" width="40" height="40"><span class="brand">{L(lang, 'Sofa Tube', 'صوفا تيوب')}</span></a>
-<nav class="nav" aria-label="{L(lang, 'Site', 'الموقع')}">{nav}</nav>{switch}
+<nav class="nav" aria-label="{L(lang, 'Site', 'الموقع')}">{nav}</nav>{remote}{switch}
 </div></header>
 <main id="main"><div class="wrap">
 {body}

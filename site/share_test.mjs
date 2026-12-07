@@ -166,6 +166,33 @@ for (const f of pages) {
 }
 check(`OG tags and share row on all ${made} built pages`, made === 24); // 12 pages in English and Arabic (family, features and sharing added 2026-12-07; try, the demo, 2026-12-07)
 
+// The phone remote is its own header button, in sight without scrolling the page links, on a phone,
+// a tablet and a computer, on every built page (owner 2026-12-07: last in the sideways-scrolling row,
+// nobody saw it).
+{
+  let bad = [];
+  for (const [w, h] of [[375, 700], [900, 600], [1280, 700]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const pg = await ctx.newPage();
+    for (const f of pages) {
+      const t = fs.readFileSync(f, 'utf8');
+      if (!t.includes('/assets/site.css') || !t.includes('class="site-foot"')) continue;
+      const rel = '/' + path.relative(DOCS, f).split(path.sep).join('/').replace(/index\.html$/, '');
+      await pg.goto(BASE + rel, { waitUntil: 'domcontentloaded' });
+      const ok = await pg.evaluate(() => {
+        const a = document.querySelector('.site-head a.head-remote[href="/remote/"]');
+        if (!a || a.closest('nav')) return false;
+        const r = a.getBoundingClientRect();
+        const head = document.querySelector('.site-head').getBoundingClientRect();
+        return r.width >= 40 && r.height >= 40 && r.left >= 0 && r.right <= innerWidth && r.bottom <= head.bottom && !!a.getAttribute('aria-label');
+      });
+      if (!ok) bad.push(`${w}px ${rel}`);
+    }
+    await ctx.close();
+  }
+  check(`Phone remote: own header button, in sight at 375, 900 and 1280 px${bad.length ? ' (' + bad.slice(0, 4).join(', ') + ')' : ''}`, bad.length === 0);
+}
+
 // Every picture on every built page loads and is not black: each <img> is scrolled into view (lazy ones
 // load then), closed <details> are opened, and the picture is sampled on a small canvas.
 {
