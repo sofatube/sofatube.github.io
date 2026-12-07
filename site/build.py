@@ -1962,10 +1962,18 @@ def not_found():
 
 
 def setup_with_story(lang):
-    # /setup/: the full "one app for every brand" story (moved from home) right after the page's lead
+    # /setup/: the full "one app for every brand" story (moved from home) right after the page's lead,
+    # merged with it: the page's lead says what the app does (the story's own lead, "finds the TV on the
+    # same Wi-Fi", is in it now), so the story keeps the per-brand facts, the two app screens and the
+    # Samsung test status
+    import re
     body = setup_page(lang, VER, L, url)
+    story = re.sub(r'<p class="lead">.*?</p>\n', '', install_story(lang), count=1, flags=re.S)
+    story = re.sub(r'<p class="kicker">[^<]*</p>\n<h2>.*?</h2>',
+                   lambda m: L(lang, '<p class="kicker">At a glance</p>\n<h2>What the app does on each brand</h2>',
+                               '<p class="kicker">باختصار</p>\n<h2>ما يفعله التطبيق لكل نوع</h2>'), story, count=1, flags=re.S)
     i = body.index('</p>', body.index('class="lead"')) + 4
-    return body[:i] + '\n' + install_story(lang) + body[i:]
+    return body[:i] + '\n' + story + body[i:]
 
 
 def main():

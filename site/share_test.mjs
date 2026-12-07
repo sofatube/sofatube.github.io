@@ -166,6 +166,50 @@ for (const f of pages) {
 }
 check(`OG tags and share row on all ${made} built pages`, made === 22); // 11 pages in English and Arabic (family, features and sharing added 2026-12-07)
 
+// Every picture on every built page loads and is not black: each <img> is scrolled into view (lazy ones
+// load then), closed <details> are opened, and the picture is sampled on a small canvas.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const pg = await ctx.newPage();
+  let imgs = 0;
+  let broken = 0;
+  for (const f of pages) {
+    const h = fs.readFileSync(f, 'utf8');
+    if (!h.includes('/assets/site.css') || !h.includes('class="site-foot"')) continue;
+    const rel = '/' + path.relative(DOCS, f).split(path.sep).join('/').replace(/index\.html$/, '');
+    await pg.goto(BASE + rel, { waitUntil: 'load' });
+    const res = await pg.evaluate(async () => {
+      for (const d of document.querySelectorAll('details')) d.open = true;
+      const out = [];
+      for (const img of document.querySelectorAll('img')) {
+        img.scrollIntoView({ block: 'center' });
+        if (!img.complete) await new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); setTimeout(r, 5000); });
+        await img.decode().catch(() => {});
+        const box = img.getBoundingClientRect();
+        let bright = -1;
+        if (img.naturalWidth > 0) {
+          const c = document.createElement('canvas');
+          c.width = c.height = 24;
+          const g = c.getContext('2d');
+          g.drawImage(img, 0, 0, 24, 24);
+          const d = g.getImageData(0, 0, 24, 24).data;
+          bright = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0) bright = Math.max(bright, d[i] + d[i + 1] + d[i + 2]);
+        }
+        const why = img.naturalWidth === 0 ? 'not loaded' : box.width < 2 || box.height < 2 ? 'not shown' : bright < 120 ? 'black' : '';
+        out.push([img.getAttribute('src'), why]);
+      }
+      return out;
+    });
+    imgs += res.length;
+    const bad = res.filter((x) => x[1]);
+    broken += bad.length;
+    if (bad.length) check(`pictures on ${rel}`, false, bad);
+  }
+  check(`all ${imgs} pictures on the built pages load, show and are not black`, imgs >= 150 && broken === 0, broken);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(`\nshare_test: ${passed} passed, ${failed} failed`);

@@ -91,7 +91,7 @@ def setup_page(lang, ver, L, url):
 </style>'''
     if lang == 'ar':
         return f'''<h1>ثبّت صوفا تيوب على تلفازك من هاتفك أو الكمبيوتر</h1>
-<p class="lead">نزّل تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi>، وافتحه، واختر <b>«إضافة تلفاز»</b> ثم <b>«صوفا تيوب غير مثبّت عليه بعد»</b>: يثبّت التطبيق صوفا تيوب على التلفاز. لن تكتب شيئًا على التلفاز: الرموز والروابط وتسجيلات الدخول تُكتب على الهاتف أو الكمبيوتر، ويرسلها التطبيق إلى التلفاز بطريقة التحكم الخاصة بالشركة المصنّعة للتلفاز. والتطبيق نفسه هو بعد ذلك جهاز التحكم وأداة مشاركة الشاشة.</p>
+<p class="lead">نزّل تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi>، وافتحه، واختر <b>«إضافة تلفاز»</b> ثم <b>«صوفا تيوب غير مثبّت عليه بعد»</b>: يثبّت التطبيق صوفا تيوب على التلفاز. ويجد التطبيق التلفاز على شبكة الواي فاي نفسها وينفّذ الخطوات عنك. لن تكتب شيئًا على التلفاز: الرموز والروابط وتسجيلات الدخول تُكتب على الهاتف أو الكمبيوتر، ويرسلها التطبيق إلى التلفاز بطريقة التحكم الخاصة بالشركة المصنّعة للتلفاز. والتطبيق نفسه هو بعد ذلك جهاز التحكم وأداة مشاركة الشاشة.</p>
 <p class="meta">الإصدار <bdi>{ver}</bdi> · يعمل مع <bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi>. التلفاز والكمبيوتر (أو الهاتف) على شبكة الواي فاي نفسها.</p>
 
 <div id="setup-ways">
@@ -162,7 +162,7 @@ def setup_page(lang, ver, L, url):
 <p>تفضّل التثبيت بنفسك؟ <a href="{inst}">خطوات التثبيت مع الفيديوهات</a>.</p>
 {script}'''
     return f'''<h1>Install Sofa Tube on your TV from your phone or computer</h1>
-<p class="lead">Get the Sofa Tube app on an Android phone or a Windows computer, open it, choose <b>Add a TV</b>, then <b>It doesn't have Sofa Tube yet</b>: the app installs Sofa Tube on the TV. You never type on the TV: codes, links and logins are typed on the phone or computer, and the app sends them to the TV with the TV maker's own remote protocol. Afterwards the same app is your remote and shares your screen.</p>
+<p class="lead">Get the Sofa Tube app on an Android phone or a Windows computer, open it, choose <b>Add a TV</b>, then <b>It doesn't have Sofa Tube yet</b>: the app installs Sofa Tube on the TV. It finds the TV on the same Wi-Fi and does the steps for you. You never type on the TV: codes, links and logins are typed on the phone or computer, and the app sends them to the TV with the TV maker's own remote protocol. Afterwards the same app is your remote and shares your screen.</p>
 <p class="meta">Version {ver} · for Android TV, Google TV, LG and Samsung. The TV and the computer (or phone) on the same Wi-Fi.</p>
 
 <div id="setup-ways">
