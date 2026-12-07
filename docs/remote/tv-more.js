@@ -17,6 +17,11 @@
  *   - Shake to pause: the frame gets no motion sensors; this window watches
  *     the phone's movement while the page wants it and tells the frame only
  *     "a shake" (event `ytxshake` in the page).
+ *   - The air mouse ("Hold to aim", 2026-12-08: it had done nothing in the
+ *     frame since 0.9.6): only while a real finger holds the page and the
+ *     page listens to the turning, this window passes on how fast the phone
+ *     turns; never while this window is touched or typed in, never hidden,
+ *     at most a minute for one hold.
  */
 'use strict';
 {
@@ -148,6 +153,103 @@
     } catch {
       /* the page goes on without reading aloud */
     }
+  }
+
+  // the air mouse ("Hold to aim" on the page's Pointer screen): the page
+  // listens to the phone's turning (devicemotion and deviceorientation) only
+  // while the thumb holds the area. While that is so and a real finger is on
+  // the page, this window is asked for the turning ("aim"); what it passes
+  // on comes back here as those events. An iPhone's question for the
+  // sensors goes to this window too (the frame may not ask itself).
+  function aimShim(cfg) {
+    var N = cfg.n;
+    var up = window.parent;
+    var add = window.addEventListener;
+    var rem = window.removeEventListener;
+    var want = { devicemotion: 0, deviceorientation: 0 };
+    var fingers = 0;
+    var on = false;
+    var asks = {};
+    var askN = 1;
+    function send(m) {
+      m.n = N;
+      up.postMessage(m, cfg.origin);
+    }
+    function check() {
+      var now =
+        fingers > 0 && want.devicemotion > 0 && want.deviceorientation > 0;
+      if (now === on) return;
+      on = now;
+      send({ kind: 'aim', on: on });
+    }
+    function count(t, d) {
+      if (t !== 'devicemotion' && t !== 'deviceorientation') return;
+      want[t] = Math.max(0, want[t] + d);
+      check();
+    }
+    window.addEventListener = function (t) {
+      var r = add.apply(this, arguments);
+      count(t, 1);
+      return r;
+    };
+    window.removeEventListener = function (t) {
+      var r = rem.apply(this, arguments);
+      count(t, -1);
+      return r;
+    };
+    function touch(e) {
+      if (!e.isTrusted) return; // the person's finger, not the page's
+      fingers = e.touches ? e.touches.length : 0;
+      check();
+    }
+    ['touchstart', 'touchend', 'touchcancel'].forEach(function (t) {
+      add.call(window, t, touch, { capture: true, passive: true });
+    });
+    add.call(window, 'message', function (e) {
+      var m = e.data;
+      if (e.source !== up || !m || m.n !== N) return;
+      if (m.kind === 'motion-asked' && asks[m.id]) {
+        asks[m.id](m.r === 'granted' ? 'granted' : 'denied');
+        delete asks[m.id];
+        return;
+      }
+      if (!on) return;
+      try {
+        if (m.kind === 'aim-m')
+          window.dispatchEvent(
+            new DeviceMotionEvent('devicemotion', {
+              rotationRate: { alpha: m.r[0], beta: m.r[1], gamma: m.r[2] },
+              interval: m.i
+            })
+          );
+        else if (m.kind === 'aim-o')
+          window.dispatchEvent(
+            new DeviceOrientationEvent('deviceorientation', {
+              alpha: m.a,
+              beta: m.b,
+              gamma: m.g
+            })
+          );
+      } catch {
+        /* an engine without these events: no air mouse */
+      }
+    });
+    var D = window.DeviceMotionEvent;
+    if (D && typeof D.requestPermission === 'function')
+      try {
+        Object.defineProperty(D, 'requestPermission', {
+          configurable: true,
+          value: function () {
+            return new Promise(function (ok) {
+              var id = askN++;
+              asks[id] = ok;
+              send({ kind: 'motion-ask', id: id });
+            });
+          }
+        });
+      } catch {
+        /* the page asks itself (and is refused) */
+      }
   }
   /* eslint-enable no-var */
 
@@ -351,6 +453,90 @@
       );
   }
 
+  /* ---------------- the air mouse (Hold to aim) ---------------- */
+  // While the frame says "aim" (a real finger on the page, the page
+  // listening to the turning: aimShim), this window passes on how fast the
+  // phone turns (the gyroscope's rates; the angles where there is none) and
+  // nothing else; never while this window itself was just touched or a box
+  // of its own has the focus (a PIN typed here), never hidden, never before
+  // the person used the page, at most AIM_MAX_MS for one hold.
+  const AIM_MAX_MS = 60000;
+  const AIM_QUIET_MS = 1500;
+  let aim = null; // {f, n, live, timer, watch}
+  function aimOff() {
+    const a = aim;
+    if (!a) return;
+    aim = null;
+    clearTimeout(a.timer);
+    clearInterval(a.watch);
+    window.removeEventListener('devicemotion', aimMotion);
+    window.removeEventListener('deviceorientation', aimOrient);
+  }
+  function aimOk(a) {
+    const el = document.activeElement;
+    const typing =
+      el &&
+      el !== a.f &&
+      (el.isContentEditable || /^(?:INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    return (
+      a === aim &&
+      a.live() &&
+      a.f.isConnected &&
+      document.visibilityState !== 'hidden' &&
+      performance.now() - hereAt > AIM_QUIET_MS &&
+      !typing
+    );
+  }
+  function aimTell(m) {
+    const a = aim;
+    if (!a) return;
+    if (!aimOk(a)) return aimOff();
+    m.n = a.n;
+    a.f.contentWindow.postMessage(m, '*');
+  }
+  function aimMotion(e) {
+    const r = e.rotationRate;
+    if (!r || r.alpha === null || r.alpha === undefined) return;
+    aimTell({ kind: 'aim-m', r: [r.alpha, r.beta, r.gamma], i: e.interval });
+  }
+  function aimOrient(e) {
+    if (e.alpha === null || e.alpha === undefined) return;
+    aimTell({ kind: 'aim-o', a: e.alpha, b: e.beta, g: e.gamma });
+  }
+  function aimSet(me, f, d, live) {
+    if (!d.on) {
+      if (aim && aim.n === me.n) aimOff();
+      return;
+    }
+    aimOff();
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) return;
+    const a = { f, n: me.n, live };
+    aim = a;
+    if (!aimOk(a)) return aimOff();
+    window.addEventListener('devicemotion', aimMotion);
+    window.addEventListener('deviceorientation', aimOrient);
+    a.timer = setTimeout(aimOff, AIM_MAX_MS);
+    a.watch = setInterval(() => aimOk(a) || aimOff(), 300);
+  }
+  // an iPhone: the page's question for the sensors, asked here (only right
+  // after a tap in the page, as the shake above)
+  function motionAsk(me, f, d, live) {
+    const reply = (r) =>
+      live() &&
+      f.contentWindow &&
+      f.contentWindow.postMessage(
+        { kind: 'motion-asked', n: me.n, id: d.id, r },
+        '*'
+      );
+    const D = self.DeviceMotionEvent;
+    if (!D) return reply('denied');
+    if (typeof D.requestPermission !== 'function') return reply('granted');
+    const ua = navigator.userActivation;
+    if (!(ua && ua.isActive)) return reply('denied');
+    D.requestPermission().then(reply, () => reply('denied'));
+  }
+
   /* ---------------- read aloud: the app's voice ---------------- */
   const SAY_GAP_MS = 3000;
   const SAY_PER_MIN = 1500;
@@ -432,12 +618,19 @@
       if (saying && saying.n === me.n) sayEnd(true);
     } else if (d.kind === 'open') open(d);
     else if (d.kind === 'motion') motion(me, f, d, live);
+    else if (d.kind === 'aim') aimSet(me, f, d, live);
+    else if (d.kind === 'motion-ask') motionAsk(me, f, d, live);
     else return false;
     return true;
   }
 
+  // the frame's part: both shims, one after the other
+  const shims = {
+    toString: () =>
+      'function (cfg, caps) {(' + shim + ')(cfg, caps);(' + aimShim + ')(cfg);}'
+  };
   self.sofaTvMore = (a) => {
     api = a;
-    return { shim, msg, openKind, GAP_MS };
+    return { shim: shims, msg, openKind, GAP_MS };
   };
 }
