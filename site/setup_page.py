@@ -59,7 +59,7 @@ def setup_page(lang, ver, L, url):
     # since 0.9.7 Setup for Windows is Sofa Tube for Windows (docs/release.md of the code repo)
     win = rel + f'SofaTube-{ver}-Windows.exe'
     mac = rel + f'SofaTubeSetup-{ver}-Mac.zip'
-    apk = rel + f'SofaTubeSetup-{ver}-Android.apk'
+    apk = rel + f'SofaTube-{ver}-AndroidPhone.apk'
     inst = url(lang, 'install/')
     usb = url(lang, 'usb/')
     script = '''<script>
