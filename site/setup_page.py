@@ -99,7 +99,7 @@ def setup_page(lang, ver, L, url):
 
 <div class="card" id="computer"><h3>كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi> <span class="tag" id="tag-windows" style="display:none">جهازك</span><span class="tag" id="tag-mac" style="display:none">جهازك</span></h3>
 <p><b><bdi>Windows</bdi>:</b> صوفا تيوب لنظام <bdi>Windows</bdi>، ملف واحد دون تثبيت. افتحه، واختر <b>«إضافة تلفاز…»</b> ثم <b>«صوفا تيوب غير مثبّت عليه بعد»</b>. يحتاج إلى <bdi>.NET 8 Desktop Runtime</bdi> المجاني من Microsoft؛ ويعرض Windows تنزيله عند أول تشغيل إن لم يكن موجودًا. <b><bdi>Mac</bdi>:</b> ملف واحد، دون تثبيت: افتحه فتُفتح صفحة الإعداد في المتصفح وحدها.</p>
-<div class="row"><a class="btn" id="btn-win" href="{win}"><bdi>Windows 10</bdi> و11 (<bdi>exe</bdi>، أقل من <bdi>1 MB</bdi>)</a> <a class="btn ghost" id="btn-mac" href="{mac}"><bdi>Mac</bdi> (zip)</a></div>
+<div class="row"><a class="btn" id="btn-win" href="{win}"><bdi>Windows 10</bdi> و11 (<bdi>exe</bdi>، نحو <bdi>1 MB</bdi>)</a> <a class="btn ghost" id="btn-mac" href="{mac}"><bdi>Mac</bdi> (zip)</a></div>
 <p class="meta">قد يقول <bdi>Windows</bdi> إنه حمى الكمبيوتر الخاص بك: انقر <b>«مزيد من المعلومات»</b> (More info) ثم <b>«التشغيل على أي حال»</b> (Run anyway). أبقِ نافذة الإعداد مفتوحة حتى يعمل صوفا تيوب على التلفاز. نسخة <bdi>Mac</bdi> لم تُجرَّب بعد على جهاز <bdi>Mac</bdi> حقيقي.</p></div>
 
 <div class="card" id="iphone"><h3>آيفون أو آيباد فقط؟ <span class="tag" id="tag-iphone" style="display:none">جهازك</span></h3>
@@ -170,7 +170,7 @@ def setup_page(lang, ver, L, url):
 
 <div class="card" id="computer"><h3>Windows or Mac computer <span class="tag" id="tag-windows" style="display:none">Your device</span><span class="tag" id="tag-mac" style="display:none">Your device</span></h3>
 <p><b>Windows:</b> Sofa Tube for Windows, one file, nothing to install. Open it, choose <b>Add a TV…</b>, then <b>It doesn't have Sofa Tube yet</b>. It needs Microsoft's free .NET 8 Desktop Runtime; Windows offers to get it at the first start if it is missing. <b>Mac:</b> one file, nothing to install: open it and the Setup page opens in your browser by itself.</p>
-<div class="row"><a class="btn" id="btn-win" href="{win}">Windows 10 and 11 (.exe, under 1 MB)</a> <a class="btn ghost" id="btn-mac" href="{mac}">Mac (.zip)</a></div>
+<div class="row"><a class="btn" id="btn-win" href="{win}">Windows 10 and 11 (.exe, about 1 MB)</a> <a class="btn ghost" id="btn-mac" href="{mac}">Mac (.zip)</a></div>
 <p class="meta">Windows may say it protected your PC: click <b>More info</b>, then <b>Run anyway</b>. Keep the Setup window open until Sofa Tube runs on the TV. The Mac version is not yet tested on a real Mac.</p></div>
 
 <div class="card" id="iphone"><h3>Only an iPhone or iPad? <span class="tag" id="tag-iphone" style="display:none">Your device</span></h3>

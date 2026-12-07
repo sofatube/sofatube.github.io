@@ -53,7 +53,7 @@ def usb_page(lang, ver, L, url):
         return f'''{STYLE}
 <h1>التثبيت من هذا الكمبيوتر عبر USB</h1>
 <p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالكمبيوتر، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت Chrome أو Edge صوفا تيوب عبر كابل، دون Downloader ودون مفتاح «تثبيت التطبيقات غير المعروفة».</p>
-<div class="note" role="note"><p><b>طريقة جديدة في الإصدار <bdi>{ver}</bdi>.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
+<div class="note" role="note"><p><b>طريقة جديدة في الإصدار <bdi>0.9.6</bdi>.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">تحتاج هذه الصفحة إلى JavaScript.</p></noscript>
 
@@ -107,7 +107,7 @@ def usb_page(lang, ver, L, url):
     return f'''{STYLE}
 <h1>Install from this computer over USB</h1>
 <p class="lead">For Android TV boxes whose USB port can talk to a computer, such as Chromecast with Google TV and Nvidia Shield TV: Chrome or Edge installs Sofa Tube over a cable. No Downloader, no "Install unknown apps" switch.</p>
-<div class="note" role="note"><p><b>New in {ver}.</b> Tested with a simulated USB box and the Android TV emulator, not yet on a real Chromecast or Shield. If it does not work, use <a href="{setup}">Sofa Tube Setup</a> or <a href="{inst}">the Downloader way</a>, and tell us what happened.</p></div>
+<div class="note" role="note"><p><b>New in 0.9.6.</b> Tested with a simulated USB box and the Android TV emulator, not yet on a real Chromecast or Shield. If it does not work, use <a href="{setup}">Sofa Tube Setup</a> or <a href="{inst}">the Downloader way</a>, and tell us what happened.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">This page needs JavaScript.</p></noscript>
 
