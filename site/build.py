@@ -45,7 +45,7 @@ SHARE = {
         'copied': 'Copied. Paste it in a message or anywhere.',
         'nocopy': 'Copying did not work here. Copy the address instead: sofatube.github.io',
         'alt': ('Sofa Tube: everything your family wants from the TV, in one free app. Real screens: '
-                'the phone remote, control from away, game night on the TV and screen sharing.'),
+                'game night on the TV, the phone remote and the help-from-away card.'),
     },
     'ar': {
         'title': 'صوفا تيوب',
@@ -57,7 +57,7 @@ SHARE = {
         'copied': 'تم النسخ. الصقه في رسالة أو في أي مكان.',
         'nocopy': 'لم ينجح النسخ هنا. انسخ العنوان بدلًا من ذلك: sofatube.github.io',
         'alt': ('صوفا تيوب: كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني. لقطات حقيقية: '
-                'جهاز التحكم من الهاتف، والتحكم من خارج المنزل، وليلة الألعاب على التلفاز، ومشاركة الشاشة.'),
+                'وقت الصلاة والرمز السري على التلفاز، وجهاز التحكم من الهاتف، وبطاقة المساعدة من خارج المنزل.'),
     },
 }
 SHARE_IMG_W, SHARE_IMG_H = 1200, 630
