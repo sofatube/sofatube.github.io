@@ -6,6 +6,7 @@ import html
 import pathlib
 import re
 import struct
+from urllib.parse import quote
 
 from setup_page import setup_page
 from usb_page import usb_page
@@ -28,6 +29,61 @@ def L(lang, en, ar):
 
 def url(lang, slug):
     return ('/ar/' if lang == 'ar' else '/') + slug
+
+
+# ------------------------------------------------------------------ share (2026-12-07)
+# "Share Sofa Tube": the phone's share sheet with a ready text, the link and the collage
+# (docs/assets/share-<lang>.png, also the link preview), or copy + WhatsApp elsewhere.
+# docs/assets/share.js does the work; only claims the home page already makes.
+SHARE = {
+    'en': {
+        'title': 'Sofa Tube',
+        'text': ('Try Sofa Tube, a better YouTube app for your TV: no ads, kid mode, PIN locks and prayer times. '
+                 "Your phone becomes the remote, and your phone's or computer's screen can show on the TV.\n"
+                 'Free and open source, for Android TV, Google TV, Fire TV, Samsung and LG.'),
+        'url': SITE + '/',
+        'button': 'Share Sofa Tube',
+        'wa': 'WhatsApp',
+        'wa_label': 'Share Sofa Tube on WhatsApp',
+        'copied': 'Copied. Paste it in WhatsApp or anywhere.',
+        'nocopy': 'Copying did not work here. Use the WhatsApp button, or copy the address: sofatube.github.io',
+        'alt': 'Sofa Tube: a better YouTube app for your TV. Real screens: the TV app, the phone remote, screen sharing and kid mode.',
+    },
+    'ar': {
+        'title': 'صوفا تيوب',
+        'text': ('جرّب صوفا تيوب، تطبيق YouTube أفضل لتلفازك: دون إعلانات، مع وضع للأطفال، وقفل بالرمز السري، وأوقات الصلاة. '
+                 'ويصبح هاتفك جهاز التحكم، وتُعرض شاشة هاتفك أو الكمبيوتر على التلفاز.\n'
+                 'مجاني ومفتوح المصدر، لأجهزة Android TV وGoogle TV وFire TV وتلفازات Samsung وLG.'),
+        'url': SITE + '/ar/',
+        'button': 'شارك صوفا تيوب',
+        'wa': 'WhatsApp',
+        'wa_label': 'شارك صوفا تيوب عبر WhatsApp',
+        'copied': 'تم النسخ. الصقه في WhatsApp أو في أي مكان.',
+        'nocopy': 'لم ينجح النسخ هنا. استخدم زر WhatsApp، أو انسخ العنوان: sofatube.github.io',
+        'alt': 'صوفا تيوب: تطبيق YouTube أفضل لتلفازك. لقطات حقيقية: تطبيق التلفاز، وجهاز التحكم من الهاتف، ومشاركة الشاشة، ووضع الأطفال.',
+    },
+}
+SHARE_IMG_W, SHARE_IMG_H = 1200, 630
+
+
+def share_img(lang):
+    return f'{SITE}/assets/share-{lang}.png'
+
+
+def share_block(lang, where):
+    # One real <button> (share sheet or copy) and a WhatsApp link that works without JavaScript.
+    # The status line keeps its height, so the confirmation moves nothing.
+    s = SHARE[lang]
+    wa = 'https://wa.me/?text=' + quote(s['text'] + '\n' + s['url'], safe='')
+    a = html.escape
+    return (f'<div class="share share-{where}" data-share data-title="{a(s["title"])}" data-text="{a(s["text"])}" '
+            f'data-url="{a(s["url"])}" data-img="/assets/share-{lang}.png" data-img-name="sofa-tube-{lang}.png" '
+            f'data-copied="{a(s["copied"])}" data-nocopy="{a(s["nocopy"])}">'
+            f'<button type="button" class="btn ghost share-btn" data-share-btn><span class="share-ico" aria-hidden="true">'
+            f'<svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+            f'd="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>{s["button"]}</button>'
+            f'<a class="btn ghost share-wa" href="{wa}" aria-label="{a(s["wa_label"])}" rel="noopener noreferrer" target="_blank">{s["wa"]}</a>'
+            f'<p class="share-msg" data-share-msg role="status" aria-live="polite"></p></div>')
 
 
 def page(lang, slug, title, desc, body):
@@ -58,11 +114,25 @@ def page(lang, slug, title, desc, body):
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:site_name" content="{L(lang, 'Sofa Tube', 'صوفا تيوب')}">
 <meta property="og:title" content="{html.escape(full_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{SITE}/assets/shots/settings.jpg">
+<meta property="og:url" content="{SITE}{url(lang, slug)}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="{L(lang, 'en_US', 'ar_AR')}">
+<meta property="og:locale:alternate" content="{L(lang, 'ar_AR', 'en_US')}">
+<meta property="og:image" content="{share_img(lang)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{SHARE_IMG_W}">
+<meta property="og:image:height" content="{SHARE_IMG_H}">
+<meta property="og:image:alt" content="{html.escape(SHARE[lang]['alt'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(full_title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{share_img(lang)}">
+<meta name="twitter:image:alt" content="{html.escape(SHARE[lang]['alt'])}">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/share.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{L(lang, 'Skip to content', 'انتقل إلى المحتوى')}</a>
@@ -85,12 +155,14 @@ def page(lang, slug, title, desc, body):
 def footer(lang):
     if lang == 'ar':
         return f'''<footer class="site-foot"><div class="wrap">
+{share_block(lang, 'foot')}
 <p><b>للتواصل:</b> <a href="mailto:{MAIL}"><bdi>{MAIL}</bdi></a> · <a href="{ISSUES}">افتح بلاغًا (Issue) على GitHub</a></p>
 <p>صوفا تيوب مشروع مجاني برخصة <a href="{REPO}/blob/main/LICENSE"><bdi>GPL-3.0</bdi></a>، مبني على <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a> و<a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> (لمطوّره <bdi>Reis Can</bdi>) و<a href="https://github.com/reisxd/TizenTube">TizenTube</a> و<a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (المبني على <bdi>Cobalt</bdi> من Google برخصة <bdi>Apache-2.0</bdi>)، ويستخدم <a href="https://sponsor.ajay.app/">SponsorBlock</a>. خط العناوين <bdi>Baloo Bhaijaan 2</bdi> برخصة <a href="/assets/fonts/OFL.txt">SIL OFL</a>.</p>
 <p>صوفا تيوب غير تابع لـYouTube أو Google أو LG أو <bdi>Samsung</bdi>. YouTube علامة تجارية لشركة <bdi>Google LLC</bdi>.</p>
 <p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="/ar/news/">سجل الإصدارات</a> · <a href="{RELEASES}">كل الملفات</a></p>
 </div></footer>'''
     return f'''<footer class="site-foot"><div class="wrap">
+{share_block(lang, 'foot')}
 <p><b>Contact:</b> <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{ISSUES}">GitHub Issues</a></p>
 <p>Sofa Tube is a free <a href="{REPO}/blob/main/LICENSE">GPL-3.0</a> project built on <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a>, <a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> by Reis Can, <a href="https://github.com/reisxd/TizenTube">TizenTube</a> and <a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (based on Google's Cobalt, Apache-2.0), and uses <a href="https://sponsor.ajay.app/">SponsorBlock</a>. Headings use Baloo Bhaijaan 2 (<a href="/assets/fonts/OFL.txt">SIL OFL</a>).</p>
 <p>Not affiliated with YouTube, Google, LG or Samsung. YouTube is a trademark of Google LLC; Sofa Tube (صوفا تيوب) is not a Google product.</p>
@@ -716,6 +788,7 @@ def home(lang):
 <p class="pitch">تطبيق YouTube أفضل لتلفازك: دون إعلانات، وبسرعة تشغيل حقيقية، وقفل بالرمز السري، ووضع للأطفال، وأوقات الصلاة. وهاتفك جهاز تحكم في التلفاز كله، وتُعرض شاشة هاتفك أو الكمبيوتر على التلفاز.</p>
 <p class="sub">يعمل على <bdi>Android TV</bdi> و<bdi>Google TV</bdi> و<bdi>Fire TV</bdi>، وتلفاز <bdi>Samsung</bdi> من سنة 2018 أو أحدث، وتلفاز LG ‏(webOS). بالعربية والإنجليزية. مجاني ومفتوح المصدر، ودون حساب.</p>
 <div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="#overview">ماذا يقدّم؟</a></div>
+{share_block(lang, 'hero')}
 <p class="sub"><span class="badge">نسخة تجريبية <bdi>{VER}</bdi></span></p>
 </div>
 {clip}
@@ -743,6 +816,7 @@ def home(lang):
 <p class="pitch">A better YouTube app for your TV: no ads, real playback speed, PIN locks, kid mode and prayer times. Your phone is the remote for the whole TV, and your phone's or computer's screen can show on the TV.</p>
 <p class="sub">Works on Android TV, Google TV and Fire TV, Samsung TVs from 2018 or newer, and LG webOS TVs. English and Arabic. Free and open source, no account.</p>
 <div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="#overview">What it does</a></div>
+{share_block(lang, 'hero')}
 <p class="sub"><span class="badge">Test version {VER}</span></p>
 </div>
 {clip}

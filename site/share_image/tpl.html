@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Baloo Bhaijaan 2';src:url(baloo.woff2) format('woff2');font-weight:800}
+*{box-sizing:border-box}html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,#3A2414 0%,#1F140D 55%,#160E09 100%);color:#FBF4E8;font-family:'Segoe UI',Tahoma,sans-serif;position:relative}
+.bar{position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,#FF8A00,#EF4A04)}
+.text{position:absolute;top:44px;width:360px;inset-inline-start:44px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:76px;height:76px;border-radius:18px}
+.brand h1{font-family:'Baloo Bhaijaan 2','Segoe UI',sans-serif;font-weight:800;font-size:50px;line-height:1.1;margin:0;color:#FFE3BF}
+.tag{font-size:30px;font-weight:700;line-height:1.25;margin:22px 0 18px;color:#fff}
+.tag b{color:#FF8A00}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+li{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:flex-start;line-height:1.3}
+li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:#FF8A00}
+.foot{position:absolute;bottom:34px;inset-inline-start:44px;width:360px;font-size:16px;color:#CDB8A2;line-height:1.45}
+.foot .url{display:block;margin-top:6px;font-size:20px;font-weight:700;color:#FFAA4D;direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .foot .url{text-align:right}
+.shot{position:absolute;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.55);border:2px solid #4A3424;background:#000}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.tv1{top:40px;width:480px;height:218px}
+.tv2{top:455px;width:242px;height:136px}
+.card{top:274px;width:480px;background:#fff;border-color:#E6D3B5}
+.card img{height:auto}
+.phone{top:40px;width:242px;height:397px;border-radius:24px;border:6px solid #0d0805}
+.lbl{position:absolute;font-size:15px;font-weight:700;color:#FFE3BF;background:rgba(31,20,13,.88);border:1px solid #FF8A00;padding:3px 10px;border-radius:999px;white-space:nowrap}
+html[dir=ltr] .tv1,html[dir=ltr] .card{left:420px} html[dir=ltr] .tv2,html[dir=ltr] .phone{left:918px}
+html[dir=rtl] .tv1,html[dir=rtl] .card{right:420px} html[dir=rtl] .tv2,html[dir=rtl] .phone{right:918px}
+</style></head><body>
+<div class="bar"></div>
+<div class="text">
+<div class="brand"><img src="icon.svg" alt=""><h1>{NAME}</h1></div>
+<p class="tag">{TAG}</p>
+<ul>{ITEMS}</ul>
+</div>
+<div class="foot">{FOOT}<span class="url">sofatube.github.io</span></div>
+<div class="shot tv1"><img src="tv1-{L}.jpg"></div>
+<div class="shot tv2"><img src="tv2-{L}.jpg"></div>
+<div class="shot card" style="{CARDCSS}"><img src="card-{L}.png"></div>
+<div class="shot phone"><img src="phone-{L}.png"></div>
+<span class="lbl" style="{P1}">{L1}</span>
+<span class="lbl" style="{P2}">{L2}</span>
+<span class="lbl" style="{P3}">{L3}</span>
+<span class="lbl" style="{P4}">{L4}</span>
+</body></html>
