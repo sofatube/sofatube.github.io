@@ -1,6 +1,7 @@
 # The /setup page: the first install from a phone or computer. Since 0.9.7 there is no separate Setup app on
 # Android or Windows (owner 2026-12-07): the one Sofa Tube app sets up the TV (Add a TV -> It doesn't have Sofa Tube
-# yet) and is the remote and sharing app too. The Mac keeps a setup-only zip. What the person sees the first time
+# yet) and is the remote and sharing app too; on a Mac that is Sofa Tube for Mac (Sofa Tube.app, a test file in
+# 0.9.7; its first-open text is FIRST_OPEN of tools/setup/app/mac.mjs in the code repo). What the person sees the first time
 # (the files are not signed yet) and what the app asks on each TV.
 # Called from build.py (page(lang, 'setup/', ...)). Arabic wording follows docs/ARABIC.md of the
 # code repo and the Setup app's own texts. Layout: the detected device's card comes first and is
@@ -60,7 +61,8 @@ def setup_page(lang, ver, L, url):
     rel = f'https://github.com/sofatube/sofatube.github.io/releases/download/v{ver}/'
     # since 0.9.7 Setup for Windows is Sofa Tube for Windows (docs/release.md of the code repo)
     win = rel + f'SofaTube-{ver}-Windows.exe'
-    mac = rel + f'SofaTubeSetup-{ver}-Mac.zip'
+    # and on a Mac it is Sofa Tube for Mac (Sofa Tube.app, tools/setup/app/build.mjs)
+    mac = rel + f'SofaTube-{ver}-Mac.zip'
     # the Android phone app holds Setup (platform/share-android/build.sh builds platform/setup-android into it)
     apk = rel + f'SofaTube-{ver}-AndroidPhone.apk'
     inst = url(lang, 'install/')
@@ -101,9 +103,9 @@ def setup_page(lang, ver, L, url):
 <p class="meta">في المرة الأولى يطلب <bdi>Android</bdi> السماح للمتصفح بتثبيت التطبيقات: اضغط <b>«الإعدادات»</b>، وفعّل <b>«السماح من هذا المصدر»</b>، ثم ارجع واضغط <b>«تثبيت»</b>.</p></div>
 
 <div class="card" id="computer"><h3>كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi> <span class="tag" id="tag-windows" style="display:none">جهازك</span><span class="tag" id="tag-mac" style="display:none">جهازك</span></h3>
-<p><b><bdi>Windows</bdi>:</b> صوفا تيوب لنظام <bdi>Windows</bdi>، ملف واحد دون تثبيت. افتحه، واختر <b>«إضافة تلفاز…»</b> ثم <b>«صوفا تيوب غير مثبّت عليه بعد»</b>. يحتاج إلى <bdi>.NET 8 Desktop Runtime</bdi> المجاني من Microsoft؛ ويعرض Windows تنزيله عند أول تشغيل إن لم يكن موجودًا. <b><bdi>Mac</bdi>:</b> أداة تثبيت فقط (ليست تطبيق صوفا تيوب الكامل)، ملف واحد دون تثبيت: افتحه فتُفتح صفحة التثبيت في المتصفح وحدها.</p>
+<p><b><bdi>Windows</bdi>:</b> صوفا تيوب لنظام <bdi>Windows</bdi>، ملف واحد دون تثبيت. افتحه، واختر <b>«إضافة تلفاز…»</b> ثم <b>«صوفا تيوب غير مثبّت عليه بعد»</b>. يحتاج إلى <bdi>.NET 8 Desktop Runtime</bdi> المجاني من Microsoft؛ ويعرض Windows تنزيله عند أول تشغيل إن لم يكن موجودًا. <b><bdi>Mac</bdi>:</b> صوفا تيوب لكمبيوتر <bdi>Mac</bdi> (نسخة تجريبية لم تُجرَّب بعد على جهاز <bdi>Mac</bdi> حقيقي، ونبحث عمّن يجرّبها)، <bdi>macOS 11</bdi> أو أحدث: يثبّت صوفا تيوب على التلفاز، ثم يكون التطبيق نفسه: أجهزة التلفاز لديك، وجهاز التحكم لكل تلفاز، ومشاركة الشاشة في <bdi>Chrome</bdi> أو <bdi>Edge</bdi>.</p>
 <div class="row"><a class="btn" id="btn-win" href="{win}"><bdi>Windows 10</bdi> و11 (ملف exe، نحو <bdi>1 MB</bdi>)</a> <a class="btn ghost" id="btn-mac" href="{mac}"><bdi>Mac</bdi> (zip)</a></div>
-<p class="meta">قد يقول <bdi>Windows</bdi> إنه حمى الكمبيوتر الخاص بك: انقر <b>«مزيد من المعلومات»</b> (More info) ثم <b>«التشغيل على أي حال»</b> (Run anyway). أبقِ النافذة مفتوحة حتى يعمل صوفا تيوب على التلفاز. نسخة <bdi>Mac</bdi> لم تُجرَّب بعد على جهاز <bdi>Mac</bdi> حقيقي.</p></div>
+<p class="meta">قد يقول <bdi>Windows</bdi> إنه حمى الكمبيوتر الخاص بك: انقر <b>«مزيد من المعلومات»</b> (More info) ثم <b>«التشغيل على أي حال»</b> (Run anyway). أبقِ النافذة مفتوحة حتى يعمل صوفا تيوب على التلفاز. لفتح نسخة <bdi>Mac</bdi> أول مرة: <a href="#first-open">انظر أدناه</a>.</p></div>
 
 <div class="card" id="iphone"><h3>آيفون أو آيباد فقط؟ <span class="tag" id="tag-iphone" style="display:none">جهازك</span></h3>
 <p>لا يسمح متجر آبل بتطبيق يثبّت تطبيقات على التلفاز. استخدم جهاز كمبيوتر (<bdi>Windows</bdi> أو <bdi>Mac</bdi>) على شبكة الواي فاي نفسها مرة واحدة، أو هاتف <bdi>Android</bdi>. بعد التثبيت يعمل جهاز التحكم من الآيفون في المتصفح (<a href="/remote/"><bdi>sofatube.github.io/remote</bdi></a>)، ويرسل الصور والفيديوهات إلى التلفاز؛ أما مشاركة شاشة الآيفون فلا تعمل من Safari.</p>
@@ -117,7 +119,7 @@ def setup_page(lang, ver, L, url):
 <p>الملفات غير موقّعة بعد (التوقيع يُظهر اسم شخص، وصوفا تيوب ينشر باسمه فقط). لذلك يحذّر النظام مرة واحدة:</p>
 <ul>
 <li><b><bdi>Windows</bdi>:</b> قد يقول المتصفح إن الملف «لا يُنزَّل عادةً»: اختر <b>«الاحتفاظ»</b> (Keep). ثم تقول نافذة <bdi>Microsoft Defender SmartScreen</bdi> «حمى Windows جهاز الكمبيوتر»: انقر <b>«مزيد من المعلومات»</b> (More info) ثم <b>«التشغيل على أي حال»</b> (Run anyway). إذا سأل جدار الحماية، فاسمح بالشبكات <b>الخاصة</b>.</li>
-<li><b><bdi>Mac</bdi>:</b> فك ضغط الملف وانقر نقرًا مزدوجًا على <bdi>Sofa Tube Setup.command</bdi> (هذا اسم الملف). إذا قال <bdi>Mac</bdi> إنه لا يستطيع التحقق منه: أغلق الرسالة، وافتح <b>إعدادات النظام ← الخصوصية والأمن</b>، وانزل إلى «الأمن»، وانقر <b>«الفتح على أي حال»</b> (Open Anyway)، ثم أكّد بكلمة مرور جهاز <bdi>Mac</bdi>. تُفتح نافذة الطرفية (Terminal)، وفي المرة الأولى تنزّل الأداة <bdi>Node.js</bdi> من موقعه الرسمي (نحو <bdi>50 MB</bdi>) إن لم يكن على جهاز <bdi>Mac</bdi>.</li>
+<li><b><bdi>Mac</bdi>:</b> انقر نقرًا مزدوجًا على ملف zip إن لم يُفكّ ضغطه بعد، وانقل <bdi>Sofa Tube</bdi> إلى مجلد التطبيقات (Applications) إن أردت. انقر بزر الفأرة الأيمن (أو مع الضغط على Control) على <bdi>Sofa Tube</bdi> واختر <b>«فتح»</b> (Open)، ثم «فتح» مرة أخرى. في <bdi>macOS 15</bdi> وما بعده: إذا قال إن <bdi>Apple</bdi> لم تستطع التحقق منه، فانقر <b>«تم»</b> (Done)، وافتح <b>إعدادات النظام ← الخصوصية والأمن</b>، وانزل إلى «الأمن»، وانقر <b>«الفتح على أي حال»</b> (Open Anyway) بجانب <bdi>Sofa Tube</bdi>، ثم «فتح»، وأكّد بكلمة مرور جهاز <bdi>Mac</bdi>. إذا لم يكن <bdi>Node.js</bdi> على جهاز <bdi>Mac</bdi>، يطلب صوفا تيوب مرة واحدة، في نافذة، تنزيله من <bdi>nodejs.org</bdi> (نحو <bdi>50 MB</bdi>). وإذا سأل <bdi>macOS</bdi> هل يُسمح لصوفا تيوب بالعثور على الأجهزة في شبكتك المحلية، فانقر <b>«السماح»</b> (Allow). ثم تُفتح صفحته في المتصفح، وبعد ذلك افتح صوفا تيوب مثل أي تطبيق.</li>
 <li><b><bdi>Android</bdi>:</b> السماح بتثبيت التطبيقات للمتصفح مرة واحدة (أعلاه).</li>
 </ul>
 
@@ -172,9 +174,9 @@ def setup_page(lang, ver, L, url):
 <p class="meta">The first time, Android asks to allow your browser to install apps: tap <b>Settings</b>, turn on <b>Allow from this source</b>, go back and tap <b>Install</b>.</p></div>
 
 <div class="card" id="computer"><h3>Windows or Mac computer <span class="tag" id="tag-windows" style="display:none">Your device</span><span class="tag" id="tag-mac" style="display:none">Your device</span></h3>
-<p><b>Windows:</b> Sofa Tube for Windows, one file, nothing to install. Open it, choose <b>Add a TV…</b>, then <b>It doesn't have Sofa Tube yet</b>. It needs Microsoft's free .NET 8 Desktop Runtime; Windows offers to get it at the first start if it is missing. <b>Mac:</b> an install tool only (not the full Sofa Tube app), one file, nothing to install: open it and its install page opens in your browser by itself.</p>
+<p><b>Windows:</b> Sofa Tube for Windows, one file, nothing to install. Open it, choose <b>Add a TV…</b>, then <b>It doesn't have Sofa Tube yet</b>. It needs Microsoft's free .NET 8 Desktop Runtime; Windows offers to get it at the first start if it is missing. <b>Mac:</b> Sofa Tube for Mac (test version, not yet tried on a real Mac; testers wanted), macOS 11 or newer: it sets up Sofa Tube on the TV, then is the app: your TVs, each TV's remote, and Share screen in Chrome or Edge.</p>
 <div class="row"><a class="btn" id="btn-win" href="{win}">Windows 10 and 11 (.exe, about 1 MB)</a> <a class="btn ghost" id="btn-mac" href="{mac}">Mac (.zip)</a></div>
-<p class="meta">Windows may say it protected your PC: click <b>More info</b>, then <b>Run anyway</b>. Keep the window open until Sofa Tube runs on the TV. The Mac version is not yet tested on a real Mac.</p></div>
+<p class="meta">Windows may say it protected your PC: click <b>More info</b>, then <b>Run anyway</b>. Keep the window open until Sofa Tube runs on the TV. Opening the Mac version the first time: <a href="#first-open">see below</a>.</p></div>
 
 <div class="card" id="iphone"><h3>Only an iPhone or iPad? <span class="tag" id="tag-iphone" style="display:none">Your device</span></h3>
 <p>Apple's App Store allows no app that installs apps on a TV. Use a Windows or Mac computer on the same Wi-Fi once, or an Android phone. After the install, the phone remote works on the iPhone in the browser (<a href="/remote/">sofatube.github.io/remote</a>) and sends photos and videos to the TV; sharing the iPhone's screen does not work from Safari.</p>
@@ -188,7 +190,7 @@ def setup_page(lang, ver, L, url):
 <p>The files are not signed yet (a signature would show a person's name; Sofa Tube publishes only as Sofa Tube). So the system warns once:</p>
 <ul>
 <li><b>Windows:</b> the browser may say the file "isn't commonly downloaded": choose <b>Keep</b>. Then Microsoft Defender SmartScreen says "Windows protected your PC": click <b>More info</b>, then <b>Run anyway</b>. If Windows Firewall asks, allow <b>private networks</b>.</li>
-<li><b>Mac:</b> unzip the file and double-click <b>Sofa Tube Setup.command</b> (the file's name). If the Mac says it cannot check it: close the message, open <b>System Settings → Privacy &amp; Security</b>, scroll to Security, click <b>Open Anyway</b> and confirm with your Mac password. A Terminal window opens; the first time, the tool downloads Node.js from nodejs.org (about 50 MB) if the Mac has none.</li>
+<li><b>Mac:</b> double-click the zip if it is not unzipped yet, and move <b>Sofa Tube</b> to Applications if you like. Right-click (or Control-click) <b>Sofa Tube</b> and choose <b>Open</b>, then <b>Open</b> again. On macOS 15 and later, if it says Apple could not check it: click <b>Done</b>, open <b>System Settings → Privacy &amp; Security</b>, scroll down to Security, click <b>Open Anyway</b> next to Sofa Tube, then <b>Open</b>, and confirm with your Mac password. If the Mac has no Node.js, Sofa Tube asks once, in a dialog, to get it from nodejs.org (about 50 MB). If macOS asks whether Sofa Tube may find devices on your local network, click <b>Allow</b>. Its page then opens in your browser; later, open Sofa Tube like any app.</li>
 <li><b>Android:</b> allow the browser to install apps once (above).</li>
 </ul>
 
