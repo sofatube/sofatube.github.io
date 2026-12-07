@@ -45,7 +45,7 @@ SHARE = {
         'copied': 'Copied. Paste it in a message or anywhere.',
         'nocopy': 'Copying did not work here. Copy the address instead: sofatube.github.io',
         'alt': ('Sofa Tube: everything your family wants from the TV, in one free app. Real screens: '
-                'game night on the TV, the phone remote and the help-from-away card.'),
+                'Sofa Tube’s ready-made settings on the TV (kids, elderly viewers, music, night) and the phone remote.'),
     },
     'ar': {
         'title': 'صوفا تيوب',
@@ -54,10 +54,10 @@ SHARE = {
                  'لأجهزة Android TV وتلفازات Samsung وLG. مجاني ومفتوح المصدر.'),
         'url': SITE + '/ar/',
         'button': 'شارك صوفا تيوب',
-        'copied': 'تم النسخ. الصقه في رسالة أو في أي مكان.',
+        'copied': 'نُسخ النص والرابط. الصقهما في رسالة أو في أي مكان.',
         'nocopy': 'لم ينجح النسخ هنا. انسخ العنوان بدلًا من ذلك: sofatube.github.io',
         'alt': ('صوفا تيوب: كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني. لقطات حقيقية: '
-                'وقت الصلاة والرمز السري على التلفاز، وجهاز التحكم من الهاتف، وبطاقة المساعدة من خارج المنزل.'),
+                'وقت الصلاة والرمز السري على التلفاز، وجهاز التحكم من الهاتف.'),
     },
 }
 SHARE_IMG_W, SHARE_IMG_H = 1200, 630
@@ -141,7 +141,7 @@ def page(lang, slug, title, desc, body):
 <a class="skip" href="#main">{L(lang, 'Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="site-head"><div class="wrap">
 <a class="logo" href="{url(lang, '')}"><img src="/icon.svg" alt="" width="40" height="40"><span class="brand">{L(lang, 'Sofa Tube', 'صوفا تيوب')}</span></a>
-<nav class="nav" aria-label="{L(lang, 'Site', 'الموقع')}">{nav}{switch}</nav>
+<nav class="nav" aria-label="{L(lang, 'Site', 'الموقع')}">{nav}</nav>{switch}
 </div></header>
 <main id="main"><div class="wrap">
 {body}
@@ -496,7 +496,7 @@ def whole_tv(lang):
 <li><b>لولي الأمر:</b> غير مفعّل في البداية، ويُفعَّل من إعدادات صوفا تيوب؛ ولا يحصل عليه هاتف الأطفال.</li>
 </ul>
 <div class="row"><a class="btn ghost" href="/ar/videos/#v18">▶ الإعداد · <bdi>{v18}</bdi></a> <a class="btn ghost" href="/ar/videos/#v19">▶ الاستخدام · <bdi>{v19}</bdi></a> <a class="btn ghost" href="/ar/videos/#v46">▶ المؤشر · <bdi>{v46}</bdi></a></div>
-<p class="meta">لأجهزة LG و<bdi>Samsung</bdi> و<bdi>Android TV</bdi>. جُرِّب على محاكيَي LG و<bdi>Google TV</bdi>، وعلى تلفاز <bdi>Android</bdi> حقيقي (TCL)؛ ولم يُتأكَّد منه بعدُ على تلفاز <bdi>Samsung</bdi> حقيقي.</p>
+<p class="meta">لأجهزة LG و<bdi>Samsung</bdi> و<bdi>Android TV</bdi>. جُرِّب على محاكيَي LG و<bdi>Google TV</bdi>، وعلى تلفاز <bdi>Android</bdi> حقيقي (TCL)؛ وعلى <bdi>Samsung</bdi> جُرِّب جهاز التحكم من الهاتف على تلفاز حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد، أما إقران «التلفاز كله» فما زال يحتاج إلى تجربة على تلفاز <bdi>Samsung</bdi> في المنزل (رفضت أجهزة المختبر اتصالات التحكم الجديدة). وعلى أجهزة <bdi>Samsung</bdi> الأحدث، يُبقي برنامج اختياري على كمبيوتر في المنزل (<code dir="ltr">sofatube-relay.cjs</code>) جهاز التحكم في التلفاز كله متصلًا.</p>
 </div>
 <div class="phones spot-phones">{phones}</div>
 <div class="shots two">{tvs}</div>
@@ -514,7 +514,7 @@ def whole_tv(lang):
 <li><b>For parents:</b> off at first and turned on in Sofa Tube's settings; a kids phone never gets it.</li>
 </ul>
 <div class="row"><a class="btn ghost" href="/videos/#v18">▶ Setting it up · {v18}</a> <a class="btn ghost" href="/videos/#v19">▶ Using it · {v19}</a> <a class="btn ghost" href="/videos/#v46">▶ Pointer · {v46}</a></div>
-<p class="meta">LG, Samsung and Android TV. Tried on the LG and Google TV emulators and on a real Android TV (TCL); on Samsung not yet confirmed on a real TV.</p>
+<p class="meta">LG, Samsung and Android TV. Tried on the LG and Google TV emulators and on a real Android TV (TCL); on Samsung, a real 2024 TV (Tizen 8) in Samsung’s Remote Test Lab was checked with the phone remote, but Whole TV pairing still needs a check on a Samsung TV at home (the lab TVs refused new remote connections). On a newer Samsung TV, an optional relay on a computer at home (<code>sofatube-relay.cjs</code>) keeps the Whole TV remote connected.</p>
 </div>
 <div class="phones spot-phones">{phones}</div>
 <div class="shots two">{tvs}</div>
@@ -820,7 +820,7 @@ def install_story(lang):
 <li><b>التحديثات:</b> لمسة واحدة على «تحديث التلفاز» في الهاتف.</li>
 </ul>
 <div class="row"><a class="btn" href="/ar/setup/">احصل على تطبيق صوفا تيوب</a> <a class="btn ghost" href="#download">ثبّته بنفسك</a></div>
-<p class="meta">جُرِّبت طريقة شهادة <bdi>Samsung</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها. ولم تُجرَّب بعد من تطبيقَي الهاتف و<bdi>Windows</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي؛ وإن تعذّر شيء، يعرض التطبيق طريقة <bdi>Apps2Samsung</bdi>. آيفون فقط؟ استخدم كمبيوترًا مرة واحدة. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader أدناه.</p>
+<p class="meta">جُرِّبت طريقة شهادة <bdi>Samsung</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها، وفحص التلفاز. ولم تُجرَّب بعد من تطبيقَي الهاتف و<bdi>Windows</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي؛ وإن تعذّر شيء، يعرض التطبيق طريقة <bdi>Apps2Samsung</bdi>. آيفون فقط؟ استخدم كمبيوترًا مرة واحدة. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader أدناه.</p>
 </div>
 {pics}
 </section>
@@ -837,7 +837,7 @@ def install_story(lang):
 <li><b>Updates:</b> one tap on <b>Update the TV</b> on the phone.</li>
 </ul>
 <div class="row"><a class="btn" href="/setup/">Get the Sofa Tube app</a> <a class="btn ghost" href="#download">Install it yourself</a></div>
-<p class="meta">The Samsung certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung’s Remote Test Lab: install, the phone remote, a 1080p share and whole-screen live view. From the phone and Windows apps it is not yet tried on a real Samsung TV; if a step fails, the app shows the Apps2Samsung route. Only an iPhone? Use a computer once. Fire TV: the Downloader app below.</p>
+<p class="meta">The Samsung certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung’s Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. From the phone and Windows apps it is not yet tried on a real Samsung TV; if a step fails, the app shows the Apps2Samsung route. Only an iPhone? Use a computer once. Fire TV: the Downloader app below.</p>
 </div>
 {pics}
 </section>
@@ -931,14 +931,14 @@ def home(lang):
     tour_t = L(lang, VNAME['26'][1], VNAME['26'][2])
     # hero picture: a real TV screen and the 0.9.7 phone remote over it (Arabic: prayer time first)
     tv = ('prayer_lock', 'Prayer time on the TV: the video pauses at the adhan', 'وقت الصلاة على التلفاز: يتوقف الفيديو عند الأذان') if lang == 'ar' \
-        else ('n97_game', 'Game night on the TV, with the QR code to join', 'ليلة الألعاب على التلفاز، مع رمز QR للانضمام')
-    tv_img = fig(lang, tv[0], tv[1], tv[2], 1280, 720, ' class="tv"')
+        else ('n97_ready', 'Sofa Tube on the TV: ready-made settings for kids, elderly viewers, music or night', 'صوفا تيوب على التلفاز: إعدادات جاهزة للأطفال وكبار السن والموسيقى والليل')
+    tv_img = fig(lang, tv[0], tv[1], tv[2], *((1280, 720) if lang == 'ar' else (832, 468)), ' class="tv"')
     ph_img = fig(lang, 'n97_remote', 'The phone remote with its five tabs', 'جهاز التحكم من الهاتف بتبويباته الخمسة', 390, 774, ' class="ph"')
     media = f'<figure class="hero-media">{tv_img}{ph_img}</figure>'
     if lang == 'ar':
         hero = f'''<section class="hero split">
 <div>
-<p class="eyebrow"><span>صوفا تيوب <span class="alt" lang="en" dir="ltr">Sofa Tube</span></span></p>
+<p class="eyebrow">تطبيق تلفاز العائلة</p>
 <h1 class="headline">كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني</h1>
 <p class="pitch">YouTube دون إعلانات، والهاتف جهاز تحكم، ومشاركة الشاشة، وقواعد للأطفال، ومساعدة من خارج المنزل. لأجهزة <bdi>Android TV</bdi> وتلفازات <bdi>Samsung</bdi> و<bdi>LG</bdi>.</p>
 <div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="#everyone">لمن هو؟</a></div>
@@ -973,7 +973,7 @@ def home(lang):
     else:
         hero = f'''<section class="hero split">
 <div>
-<p class="eyebrow"><span>Sofa Tube <span class="alt" lang="ar" dir="rtl">صوفا تيوب</span></span></p>
+<p class="eyebrow">The family TV app</p>
 <h1 class="headline">Everything your family wants from the TV, in one free app</h1>
 <p class="pitch">YouTube without ads, your phone as the remote, screen sharing, rules for the kids and help from away. For Android TV, Samsung and LG TVs.</p>
 <div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="#everyone">Who it’s for</a></div>

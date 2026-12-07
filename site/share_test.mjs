@@ -89,7 +89,7 @@ for (const lang of ['en', 'ar']) {
   // 1. share sheet with the picture
   let r = await run(lang, { files: true });
   const sh = r.log.find((x) => x[0] === 'share');
-  check(`${lang} file: shared with the picture`, r.last === 'file' && sh && sh[1].files && sh[1].files[0][0] === `sofa-tube-${lang}.png` && sh[1].files[0][1] === 'image/png' && sh[1].files[0][2] > 100000, r.log);
+  check(`${lang} file: shared with the picture`, r.last === 'file' && sh && sh[1].files && sh[1].files[0][0] === `sofa-tube-${lang}.png` && sh[1].files[0][1] === 'image/png' && sh[1].files[0][2] > 50000, r.log); // the real picture (about 100 KB), not a stub
   check(`${lang} file: text carries the link`, sh && sh[1].text.endsWith('\n' + url), sh);
   check(`${lang} file: no message, no layout shift, no outside request, no error`, r.msg.trim() === '' && r.shift === 0 && r.outside.length === 0 && r.errors.length === 0, [r.msg, r.shift, r.outside, r.errors]);
   await r.ctx.close();

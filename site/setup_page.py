@@ -151,7 +151,7 @@ def setup_page(lang, ver, L, url):
 <li>يثبّت التطبيق صوفا تيوب، ثم يكرر الخطوة السابقة بالعنوان <bdi>127.0.0.1</bdi> (يحتاج إليه صوفا تيوب ليعمل)، ثم يفتحه.</li>
 <li>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها (<bdi>Tizen 8</bdi> وأحدث) لا تقبل إلا تطبيقًا موقَّعًا لذلك التلفاز. يحصل التطبيق على شهادته من <bdi>Samsung</bdi>: اضغط <b>«تسجيل الدخول بحساب <bdi>Samsung</bdi>»</b> وسجّل الدخول مرة واحدة بحساب <bdi>Samsung</bdi> مجاني على صفحة <bdi>Samsung</bdi> نفسها (لا يرى صوفا تيوب كلمة المرور)، ثم أكّد أن الحساب حسابك. يوقّع التطبيق صوفا تيوب لهذا التلفاز ويثبّته. تبقى الشهادة على هاتفك أو الكمبيوتر، فلا تحتاج التحديثات إلى تسجيل الدخول مدة سنة؛ واحفظ «نسخة <bdi>Samsung</bdi> الاحتياطية» من «خيارات أخرى». وإن تعذّر شيء، يعرض التطبيق طريقة <a href="{inst}#samsung"><bdi>Apps2Samsung</bdi></a>.</li>
 </ol>
-<p class="meta">جُرِّبت طريقة الشهادة على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها. وجُرِّبت طريقة التثبيت حتى 2023 من الكمبيوتر على أجهزة المختبر. ومن تطبيقَي الهاتف و<bdi>Windows</bdi> لم تُجرَّب بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</p></section>
+<p class="meta">جُرِّبت طريقة الشهادة على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها، وفحص التلفاز. وجُرِّبت طريقة التثبيت حتى 2023 من الكمبيوتر على أجهزة المختبر. ومن تطبيقَي الهاتف و<bdi>Windows</bdi> لم تُجرَّب بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</p></section>
 
 <h2>الخصوصية</h2>
 <ul>
@@ -222,7 +222,7 @@ def setup_page(lang, ver, L, url):
 <li>The app installs Sofa Tube, repeats the step above with <b>127.0.0.1</b> (Sofa Tube needs it to start) and opens it.</li>
 <li>Samsung TVs from 2024 on (Tizen 8 and newer) take only an app signed for that TV. The app gets that certificate from Samsung: tap <b>Sign in with Samsung</b> and sign in once with a free Samsung account on Samsung's own page (Sofa Tube never sees the password), then confirm it is your account. The app signs Sofa Tube for this TV and installs it. The certificate stays on your phone or computer, so updates need no sign-in for a year; save a <b>Samsung backup</b> from More options. If a step fails, the app shows the <a href="{inst}#samsung">Apps2Samsung route</a>.</li>
 </ol>
-<p class="meta">The certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung's Remote Test Lab: install, the phone remote, a 1080p share and whole-screen live view. The route up to 2023 was tried from a computer on the lab's TVs. From the phone and Windows apps it is not yet tried on a real Samsung TV.</p></section>
+<p class="meta">The certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung's Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. The route up to 2023 was tried from a computer on the lab's TVs. From the phone and Windows apps it is not yet tried on a real Samsung TV.</p></section>
 
 <h2>Privacy</h2>
 <ul>
