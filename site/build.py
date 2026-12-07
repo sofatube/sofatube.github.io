@@ -18,7 +18,8 @@ RELEASES = REPO + '/releases/latest'
 MAIL = 'sofatube.app@proton.me'
 VER = '0.9.7'
 
-PAGES = [('', 'Home', 'الرئيسية'), ('install/', 'Install', 'التثبيت'), ('videos/', 'Videos', 'الفيديوهات'),
+PAGES = [('', 'Home', 'الرئيسية'), ('family/', 'Family', 'العائلة'), ('features/', 'Features', 'الميزات'),
+         ('sharing/', 'Sharing', 'المشاركة'), ('install/', 'Install', 'التثبيت'), ('videos/', 'Videos', 'الفيديوهات'),
          ('testers/', 'Testers', 'للمجرّبين'), ('faq/', 'FAQ', 'الأسئلة الشائعة')]
 
 
@@ -162,6 +163,7 @@ def footer(lang):
 <p><b>للتواصل:</b> <a href="mailto:{MAIL}"><bdi>{MAIL}</bdi></a> · <a href="{ISSUES}">افتح بلاغًا (Issue) على GitHub</a></p>
 <p>صوفا تيوب مشروع مجاني برخصة <a href="{REPO}/blob/main/LICENSE"><bdi>GPL-3.0</bdi></a>، مبني على <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a> و<a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> (لمطوّره <bdi>Reis Can</bdi>) و<a href="https://github.com/reisxd/TizenTube">TizenTube</a> و<a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (المبني على <bdi>Cobalt</bdi> من Google برخصة <bdi>Apache-2.0</bdi>)، ويستخدم <a href="https://sponsor.ajay.app/">SponsorBlock</a>. خط العناوين <bdi>Baloo Bhaijaan 2</bdi> برخصة <a href="/assets/fonts/OFL.txt">SIL OFL</a>.</p>
 <p>صوفا تيوب غير تابع لـYouTube أو Google أو LG أو <bdi>Samsung</bdi>. YouTube علامة تجارية لشركة <bdi>Google LLC</bdi>.</p>
+<p><a href="/ar/family/">العائلة</a> · <a href="/ar/features/">الميزات</a> · <a href="/ar/sharing/">المشاركة</a> · <a href="/ar/setup/">تطبيق صوفا تيوب</a> · <a href="/ar/faq/">الأسئلة الشائعة</a></p>
 <p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="/ar/news/">سجل الإصدارات</a> · <a href="{RELEASES}">كل الملفات</a></p>
 </div></footer>'''
     return f'''<footer class="site-foot"><div class="wrap">
@@ -169,6 +171,7 @@ def footer(lang):
 <p><b>Contact:</b> <a href="mailto:{MAIL}">{MAIL}</a> · <a href="{ISSUES}">GitHub Issues</a></p>
 <p>Sofa Tube is a free <a href="{REPO}/blob/main/LICENSE">GPL-3.0</a> project built on <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a>, <a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> by Reis Can, <a href="https://github.com/reisxd/TizenTube">TizenTube</a> and <a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (based on Google's Cobalt, Apache-2.0), and uses <a href="https://sponsor.ajay.app/">SponsorBlock</a>. Headings use Baloo Bhaijaan 2 (<a href="/assets/fonts/OFL.txt">SIL OFL</a>).</p>
 <p>Not affiliated with YouTube, Google, LG or Samsung. YouTube is a trademark of Google LLC; Sofa Tube (صوفا تيوب) is not a Google product.</p>
+<p><a href="/family/">Family</a> · <a href="/features/">Features</a> · <a href="/sharing/">Sharing</a> · <a href="/setup/">The Sofa Tube app</a> · <a href="/faq/">FAQ</a></p>
 <p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="/news/">Version history</a> · <a href="{RELEASES}">All files (releases)</a></p>
 </div></footer>'''
 
@@ -635,7 +638,7 @@ def news(lang):
         return f'''<h1>سجل إصدارات صوفا تيوب</h1>
 <p class="lead">ما أضافه كل إصدار، الأحدث أولًا. جديد هنا؟ ابدأ من <a href="/ar/">الصفحة الرئيسية</a>، أو ثبّته بـ<a href="/ar/setup/">تطبيق صوفا تيوب</a>.</p>
 <h2 id="v097">الإصدار <bdi>0.9.7</bdi> «المشاركة»</h2>
-<p>أضاف إصدار <bdi>0.9.7</bdi> <a href="/ar/#share">مشاركة الشاشة</a>: شاشة هاتف <bdi>Android</bdi> (تطبيق صوفا تيوب الجديد للهاتف)، أو نافذة أو شاشة من صوفا تيوب لنظام <bdi>Windows</bdi> (ويثبّت أيضًا صوفا تيوب على التلفاز، ويجعل التلفاز شاشة إضافية)، أو علامة تبويب في Chrome أو Edge، والصور والفيديوهات من الهاتف، ويسأل التلفاز أولًا والمشاركة مشفّرة؛ وجهاز التحكم من الهاتف بخمسة تبويبات (المشاهدة · جهاز التحكم · العرض · العائلة · الإعدادات)؛ و«ليلة الألعاب»؛ والتحكم بالصوت؛ و«وضع رمضان» و«وضع القرآن الكريم»؛ وعدة أجهزة تلفاز من خارج المنزل؛ والعرض المباشر للشاشة كلها على <bdi>Samsung</bdi> (<bdi>Tizen 6.5</bdi> وأحدث)؛ وتثبيت صوفا تيوب على أجهزة <bdi>Samsung</bdi> من تطبيقَي الهاتف و<bdi>Windows</bdi>، ومنها طرازات 2024، بشهادة <bdi>Samsung</bdi> الخاصة بالتلفاز. وصار الإعداد جزءًا من تطبيق صوفا تيوب على <bdi>Android</bdi> و<bdi>Windows</bdi> («إضافة تلفاز»). وأصلح ظهور بطاقة «إعلان» في أول صفحة رئيسية بعد التشغيل. على LG تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز LG حقيقي.</p>
+<p>أضاف إصدار <bdi>0.9.7</bdi> <a href="/ar/sharing/#share">مشاركة الشاشة</a>: شاشة هاتف <bdi>Android</bdi> (تطبيق صوفا تيوب الجديد للهاتف)، أو نافذة أو شاشة من صوفا تيوب لنظام <bdi>Windows</bdi> (ويثبّت أيضًا صوفا تيوب على التلفاز، ويجعل التلفاز شاشة إضافية)، أو علامة تبويب في Chrome أو Edge، والصور والفيديوهات من الهاتف، ويسأل التلفاز أولًا والمشاركة مشفّرة؛ وجهاز التحكم من الهاتف بخمسة تبويبات (المشاهدة · جهاز التحكم · العرض · العائلة · الإعدادات)؛ و«ليلة الألعاب»؛ والتحكم بالصوت؛ و«وضع رمضان» و«وضع القرآن الكريم»؛ وعدة أجهزة تلفاز من خارج المنزل؛ والعرض المباشر للشاشة كلها على <bdi>Samsung</bdi> (<bdi>Tizen 6.5</bdi> وأحدث)؛ وتثبيت صوفا تيوب على أجهزة <bdi>Samsung</bdi> من تطبيقَي الهاتف و<bdi>Windows</bdi>، ومنها طرازات 2024، بشهادة <bdi>Samsung</bdi> الخاصة بالتلفاز. وصار الإعداد جزءًا من تطبيق صوفا تيوب على <bdi>Android</bdi> و<bdi>Windows</bdi> («إضافة تلفاز»). وأصلح ظهور بطاقة «إعلان» في أول صفحة رئيسية بعد التشغيل. على LG تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز LG حقيقي.</p>
 <p class="meta">على LG حدّث «صوفا تيوب للهاتف» إلى <bdi>1.1.8</bdi> أيضًا: <a href="/ar/install/#lg-update">كيف</a>. الملاحظات كاملة في <a href="{rel}/tag/v0.9.7">صفحة الإصدار</a>.</p>
 <h2 id="new">الإصدار <bdi>0.9.6</bdi></h2>
 <p>أضاف إصدار <bdi>0.9.6</bdi> <a href="/ar/setup/">تطبيقًا للإعداد</a> للتثبيت الأول دون كتابة شيء على التلفاز، و<a href="/ar/usb/">التثبيت عبر USB</a>، و«ابحث عن التلفاز» ثم OK على التلفاز (دون رمز QR)، وصفحة الهاتف كاملة داخل تطبيق صوفا تيوب دون شريط المتصفح، في المنزل ومن خارجه (بالرمز السري لولي الأمر)، والعرض المباشر للتلفاز مثبّتًا أثناء استخدام بقية الصفحة، وثلاث قنوات للتحديثات مع التحديث بلمسة من الهاتف (<a href="#updates">كيف</a>)، وشريط الموضع في «العرض على التلفاز»، وشاشة واحدة للمؤشر.</p>
@@ -652,7 +655,7 @@ def news(lang):
     return f'''<h1>Sofa Tube version history</h1>
 <p class="lead">What each version added, newest first. New here? Start at the <a href="/">home page</a>, or install it with <a href="/setup/">the Sofa Tube app</a>.</p>
 <h2 id="v097">Version 0.9.7 "Share"</h2>
-<p>0.9.7 added <a href="/#share">screen sharing</a>: an Android phone's screen (the new Sofa Tube app for phones), a window or a screen from Sofa Tube for Windows (it also installs Sofa Tube on the TV, and can make the TV an extra screen), or a tab in Chrome or Edge, plus photos and videos from the phone; the TV asks first and every share is encrypted. It also added the phone remote's five tabs (Watch · Remote · Show · Family · Settings), Game night, voice control, Ramadan mode and Quran mode, several TVs from away, whole-screen live view on Samsung (Tizen 6.5 and newer), and installing on Samsung TVs from the phone and Windows apps, 2024 models too, with the TV’s own Samsung certificate. Setup became part of the Sofa Tube app on Android and Windows (Add a TV). It fixed a "Sponsored" tile that could show on the first Home after a start. On LG, screen sharing stays off until it is checked on a real LG TV.</p>
+<p>0.9.7 added <a href="/sharing/#share">screen sharing</a>: an Android phone's screen (the new Sofa Tube app for phones), a window or a screen from Sofa Tube for Windows (it also installs Sofa Tube on the TV, and can make the TV an extra screen), or a tab in Chrome or Edge, plus photos and videos from the phone; the TV asks first and every share is encrypted. It also added the phone remote's five tabs (Watch · Remote · Show · Family · Settings), Game night, voice control, Ramadan mode and Quran mode, several TVs from away, whole-screen live view on Samsung (Tizen 6.5 and newer), and installing on Samsung TVs from the phone and Windows apps, 2024 models too, with the TV’s own Samsung certificate. Setup became part of the Sofa Tube app on Android and Windows (Add a TV). It fixed a "Sponsored" tile that could show on the first Home after a start. On LG, screen sharing stays off until it is checked on a real LG TV.</p>
 <p class="meta">On LG, update Sofa Tube Phone to 1.1.8 too: <a href="/install/#lg-update">how</a>. The full notes are on the <a href="{rel}/tag/v0.9.7">release page</a>.</p>
 <h2 id="new">Version 0.9.6</h2>
 <p>0.9.6 added <a href="/setup/">a setup app</a> for the first install with nothing typed on the TV, <a href="/usb/">install over USB</a>, Find my TV with OK on the TV (no QR code), the TV's whole phone page inside the Sofa Tube app with no browser bar, at home and from away (parent PIN first), a live view of the TV pinned while you use the rest, three update channels with one-tap updates from the phone (<a href="#updates">how</a>), a seek bar for Show on the TV, and one Pointer screen.</p>
@@ -695,7 +698,7 @@ WHO = {
               ['<bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi>، ومنها أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها: يحصل التطبيق لك على شهادة <bdi>Samsung</bdi> الخاصة بالتلفاز',
                'لا تكتب شيئًا على التلفاز: الرموز وتسجيلات الدخول على الهاتف أو الكمبيوتر',
                'التحديث بلمسة واحدة من الهاتف'], '',
-              ('#install', 'How it installs', 'كيف يُثبَّت')),
+              ('/setup/#one-app', 'How it installs', 'كيف يُثبَّت')),
     'parents': (False, ('p_kids_on', 1280, 720, 'Sofa Tube on the TV: kid mode and its options', 'صوفا تيوب على التلفاز: وضع الأطفال وخياراته'),
                 'Parents', 'Rules for the whole TV, not just YouTube',
                 ['Daily TV time across every app, bedtime, allowed apps and a maximum volume',
@@ -739,7 +742,7 @@ WHO = {
                   'سرعة حقيقية من <bdi>0.25×</bdi> إلى <bdi>3×</bdi>، و«قنواتي» دون حساب',
                   'الهاتف جهاز تحكم في التلفاز كله: التطبيقات ومصادر الإدخال والكتابة والمؤشر',
                   'التحكم بالصوت بالعربية والإنجليزية'], '',
-                 ('#watch', 'What it adds to YouTube', 'ما يضيفه إلى YouTube')),
+                 ('/features/#watch', 'What it adds to YouTube', 'ما يضيفه إلى YouTube')),
     'guests': (False, ('n97_game', 1280, 720, 'Game night on the TV: a round, with the QR code to join in the corner', 'ليلة الألعاب على التلفاز: جولة، ورمز QR للانضمام في الزاوية'),
                'Guests and friends', 'Game night, and their screen on the TV',
                ['Join a game from the TV’s QR code: no app, no PIN',
@@ -747,7 +750,7 @@ WHO = {
                'الضيوف والأصدقاء', 'ليلة الألعاب، وشاشاتهم على التلفاز',
                ['ينضمون إلى اللعبة من رمز QR على التلفاز: دون تطبيق ودون رمز سري',
                 'يشاركون شاشة الهاتف أو الكمبيوتر، ويسأل التلفاز أولًا'], NO_LG_SHARE[1],
-               ('#share', 'Screen sharing', 'مشاركة الشاشة')),
+               ('/sharing/#share', 'Screen sharing', 'مشاركة الشاشة')),
     'faith': (False, ('prayer_lock', 1280, 720, 'Prayer time on the TV: the video pauses at the adhan', 'وقت الصلاة على التلفاز: يتوقف الفيديو عند الأذان'),
               'Muslim homes', 'Prayer times, Ramadan and the Quran',
               ['Prayer times worked out on the TV; the video can pause at the adhan',
@@ -769,7 +772,7 @@ WHO = {
                  ['شارك نافذة أو شاشة، حتى دقة <bdi>4K</bdi> حيث يستطيع التلفاز',
                   'أو اجعل التلفاز شاشة إضافية',
                   'بتطبيق صوفا تيوب لنظام <bdi>Windows</bdi>، أو من <bdi>Chrome</bdi> أو <bdi>Edge</bdi>'], NO_LG_SHARE[1],
-                 ('#share', 'Screen sharing', 'مشاركة الشاشة')),
+                 ('/sharing/#share', 'Screen sharing', 'مشاركة الشاشة')),
 }
 # Arabic: the faith features come first among the family features (owner 2026-12-07)
 WHO_ORDER = {'en': ['setup', 'parents', 'away', 'grand', 'everyone', 'guests', 'faith', 'computer'],
@@ -800,15 +803,17 @@ def everyone(lang):
     return f'<section class="everyone">{head}\n{nav}\n<div class="who-grid">{cards}</div></section>\n'
 
 
-def install_story(lang):
+def install_story(lang, full=True):
     # The one app that installs on every brand, near the top (owner: nobody else does it).
     # the Sofa Tube app's own screens (Windows app, light look, 0.9.7; the TV's address blurred)
     h2 = 581 if lang == 'en' else 240
+    if not full:
+        return install_short(lang)
     pics = ('<div class="phones app-shots">'
             f'<figure>{fig(lang, "n97_add", "Add a TV: does it have Sofa Tube yet?", "إضافة تلفاز: هل صوفا تيوب مثبّت عليه؟", 424, 320)}<figcaption>{L(lang, "1. Add a TV", "1. إضافة تلفاز")}</figcaption></figure>'
             f'<figure>{fig(lang, "n97_installing", "Installing on the living room TV, step by step", "التثبيت على تلفاز غرفة الجلوس، خطوة خطوة", 424, h2)}<figcaption>{L(lang, "2. The app does the steps", "2. التطبيق ينفّذ الخطوات")}</figcaption></figure></div>')
     if lang == 'ar':
-        return f'''<section class="spot" id="install">
+        return f'''<section class="spot" id="one-app">
 <div class="spot-txt">
 <p class="kicker">التثبيت · تطبيق واحد لكل الأنواع</p>
 <h2>تطبيق واحد يثبّته على <bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi></h2>
@@ -819,13 +824,13 @@ def install_story(lang):
 <li><b><bdi>Samsung</bdi>، من 2018 إلى اليوم:</b> يفعّل التطبيق وضع المطوّر ويثبّت صوفا تيوب. وأجهزة <bdi>Samsung</bdi> من 2024 وما بعدها لا تقبل إلا تطبيقًا موقَّعًا لذلك التلفاز: يحصل التطبيق على شهادة التلفاز من <bdi>Samsung</bdi> بعد أن تسجّل الدخول مرة واحدة بحساب <bdi>Samsung</bdi> مجاني، على صفحة <bdi>Samsung</bdi> نفسها.</li>
 <li><b>التحديثات:</b> لمسة واحدة على «تحديث التلفاز» في الهاتف.</li>
 </ul>
-<div class="row"><a class="btn" href="/ar/setup/">احصل على تطبيق صوفا تيوب</a> <a class="btn ghost" href="#download">ثبّته بنفسك</a></div>
-<p class="meta">جُرِّبت طريقة شهادة <bdi>Samsung</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها، وفحص التلفاز. ولم تُجرَّب بعد من تطبيقَي الهاتف و<bdi>Windows</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي؛ وإن تعذّر شيء، يعرض التطبيق طريقة <bdi>Apps2Samsung</bdi>. آيفون فقط؟ استخدم كمبيوترًا مرة واحدة. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader أدناه.</p>
+<div class="row"><a class="btn" href="#setup-ways">احصل على تطبيق صوفا تيوب</a> <a class="btn ghost" href="/ar/install/">ثبّته بنفسك</a></div>
+<p class="meta">جُرِّبت طريقة شهادة <bdi>Samsung</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها، وفحص التلفاز. ولم تُجرَّب بعد من تطبيقَي الهاتف و<bdi>Windows</bdi> على تلفاز <bdi>Samsung</bdi> حقيقي؛ وإن تعذّر شيء، يعرض التطبيق طريقة <bdi>Apps2Samsung</bdi>. آيفون فقط؟ استخدم كمبيوترًا مرة واحدة. ولـ<bdi>Fire TV</bdi>: تطبيق Downloader (<a href="/ar/install/#android">خطوات التثبيت</a>).</p>
 </div>
 {pics}
 </section>
 '''
-    return f'''<section class="spot" id="install">
+    return f'''<section class="spot" id="one-app">
 <div class="spot-txt">
 <p class="kicker">Install · one app for every brand</p>
 <h2>One app installs it on Android TV, LG and Samsung</h2>
@@ -836,8 +841,8 @@ def install_story(lang):
 <li><b>Samsung, 2018 to today:</b> the app turns on Developer mode and installs Sofa Tube. Samsung TVs from 2024 on accept only an app signed for that TV: the app gets the TV’s certificate from Samsung after you sign in once with a free Samsung account, on Samsung’s own page.</li>
 <li><b>Updates:</b> one tap on <b>Update the TV</b> on the phone.</li>
 </ul>
-<div class="row"><a class="btn" href="/setup/">Get the Sofa Tube app</a> <a class="btn ghost" href="#download">Install it yourself</a></div>
-<p class="meta">The Samsung certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung’s Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. From the phone and Windows apps it is not yet tried on a real Samsung TV; if a step fails, the app shows the Apps2Samsung route. Only an iPhone? Use a computer once. Fire TV: the Downloader app below.</p>
+<div class="row"><a class="btn" href="#setup-ways">Get the Sofa Tube app</a> <a class="btn ghost" href="/install/">Install it yourself</a></div>
+<p class="meta">The Samsung certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung’s Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. From the phone and Windows apps it is not yet tried on a real Samsung TV; if a step fails, the app shows the Apps2Samsung route. Only an iPhone? Use a computer once. Fire TV: the Downloader app (<a href="/install/#android">install steps</a>).</p>
 </div>
 {pics}
 </section>
@@ -915,7 +920,187 @@ def trust(lang):
 '''
 
 
+def install_short(lang):
+    # home: 3 lines, one picture, the details on /setup/#one-app
+    pic = f'<div class="spot-pic">{fig(lang, "n97_add", "Add a TV: does it have Sofa Tube yet?", "إضافة تلفاز: هل صوفا تيوب مثبّت عليه؟", 424, 320)}</div>'
+    if lang == 'ar':
+        return f"""<section class="spot short" id="install">
+<div class="spot-txt">
+<p class="kicker">التثبيت · تطبيق واحد لكل الأنواع</p>
+<h2>تطبيق واحد يثبّته على <bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi></h2>
+<p>ثبّت تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> أو كمبيوتر، واختر <b>«إضافة تلفاز»</b>: يجد التلفاز وينفّذ الخطوات، ولا تكتب شيئًا على التلفاز. ومنها أجهزة <bdi>Samsung</bdi> من 2018 إلى اليوم، وأجهزة 2024 وما بعدها أيضًا.</p>
+<div class="row"><a class="btn" href="/ar/setup/">احصل على تطبيق صوفا تيوب</a> <a class="btn ghost" href="#download">ثبّته بنفسك</a></div>
+<p class="more"><a href="/ar/setup/#one-app">كيف يثبّته لكل نوع ←</a></p>
+</div>
+{pic}
+</section>
+"""
+    return f"""<section class="spot short" id="install">
+<div class="spot-txt">
+<p class="kicker">Install · one app for every brand</p>
+<h2>One app installs it on Android TV, LG and Samsung</h2>
+<p>Get the Sofa Tube app on an Android phone or a computer and choose <b>Add a TV</b>: it finds the TV and does the steps, with nothing typed on the TV. Samsung from 2018 to today, 2024 models too.</p>
+<div class="row"><a class="btn" href="/setup/">Get the Sofa Tube app</a> <a class="btn ghost" href="#download">Install it yourself</a></div>
+<p class="more"><a href="/setup/#one-app">How it installs on each brand →</a></p>
+</div>
+{pic}
+</section>
+"""
+
+
+def everyone_short(lang):
+    # home: one compact card per person (who + what they get), each linking to its full card on /family/
+    fam = url(lang, 'family/')
+    ar = lang == 'ar'
+    cards = ''.join(
+        f'<li class="who-s" id="for-{k}"><a href="{fam}#for-{k}"><span class="kicker">{WHO[k][6] if ar else WHO[k][2]}</span>'
+        f'<span class="t">{WHO[k][7] if ar else WHO[k][3]}</span></a></li>' for k in WHO_ORDER[lang])
+    head = L(lang, '<h2 id="everyone">One TV, everyone in the house</h2>\n<p>Each person gets what they need from the same TV, and nobody needs an account.</p>',
+             '<h2 id="everyone">تلفاز واحد، لكل من في البيت</h2>\n<p>كل فرد يجد ما يحتاج إليه في التلفاز نفسه، ودون حساب لأحد.</p>')
+    more = L(lang, f'<p class="more"><a href="{fam}">Everyone, in detail →</a></p>', f'<p class="more"><a href="{fam}">الجميع، بالتفصيل ←</a></p>')
+    return f'<section class="everyone">{head}\n<ul class="who-list">{cards}</ul>\n{more}</section>\n'
+
+
+def away_short(lang):
+    fam = url(lang, 'family/')
+    pic = f'<div class="spot-pic phone">{fig(lang, "n97_away", "From away: what is on now, more time, lock or a message", "من خارج المنزل: ما يُعرض الآن، ووقت إضافي، والقفل أو رسالة", 390, 630 if lang == "en" else 678)}</div>'
+    if lang == 'ar':
+        return f"""<section class="spot short" id="away">
+<div class="spot-txt">
+<p class="kicker">من خارج المنزل</p>
+<h2>خارج البيت، وما زلتَ وليّ الأمر</h2>
+<p>من العمل: ما يُعرض الآن، ووقت إضافي، والقفل، ورسالة على التلفاز. وساعد والديك في تلفازهما من أي مكان. غير مفعّل حتى يفعّله أحد الوالدين بالرمز السري، وتظهر علامة على التلفاز، وتسأل المساعدة أولًا.</p>
+<p class="more"><a href="{fam}#away">كيف يعمل، وكيف يبقى ذلك بإذن ←</a></p>
+</div>
+{pic}
+</section>
+"""
+    return f"""<section class="spot short" id="away">
+<div class="spot-txt">
+<p class="kicker">From away</p>
+<h2>Away from home, still the parent</h2>
+<p>From work: what is on now, more time, lock, a message on the TV. And help your parents with their TV from anywhere. Off until a parent turns it on with the PIN; a sign shows on the TV; remote help asks first.</p>
+<p class="more"><a href="{fam}#away">How it works and stays fair →</a></p>
+</div>
+{pic}
+</section>
+"""
+
+
+def strip(lang):
+    # one line each for the big features; the old home anchors (#share, #whole-tv, #phone-remote, #watch) land here
+    sh, fe = url(lang, 'sharing/'), url(lang, 'features/')
+    if lang == 'ar':
+        items = [
+            ('share', 'مشاركة الشاشة', 'شاشة الهاتف أو الكمبيوتر، أو الصور والفيديوهات، على التلفاز، ويسأل التلفاز أولًا. على <bdi>Android TV</bdi> و<bdi>Samsung</bdi> (شاشة الهاتف: <bdi>Android TV</bdi> حاليًا)؛ وغير مفعّلة على LG حتى تُجرَّب على تلفاز حقيقي.', f'{sh}#share', 'المشاركة ←'),
+            ('whole-tv', 'التلفاز كله من الهاتف', 'الأزرار والتطبيقات ومصادر الإدخال والكتابة والمؤشر، حتى وصوفا تيوب في الخلفية. لأحد الوالدين، وغير مفعّل في البداية.', f'{fe}#whole-tv', 'التلفاز كله ←'),
+            ('phone-remote', 'جهاز التحكم على هاتفك', 'تطبيق ويب دون متجر تطبيقات، بتبويباته الخمسة: المشاهدة وجهاز التحكم والعرض والعائلة والإعدادات.', f'{sh}#phone-remote', 'جهاز التحكم ←'),
+            ('watch', 'YouTube: ما يضيفه', 'يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها: دون إعلانات، وSponsorBlock، والسرعة الحقيقية، و«قنواتي» دون حساب.', f'{fe}#watch', 'كل الميزات ←'),
+        ]
+        h = '<h2 id="more-things">وأيضًا</h2>'
+    else:
+        items = [
+            ('share', 'Screen sharing', 'A phone’s or computer’s screen, photos and videos on the TV; the TV asks first. Android TV and Samsung (a phone’s screen: Android TV for now); off on LG until checked on a real LG TV.', f'{sh}#share', 'Sharing →'),
+            ('whole-tv', 'The whole TV from the phone', 'Keys, apps, inputs, typing and a pointer, even with Sofa Tube in the background. For parents, off at first.', f'{fe}#whole-tv', 'Whole TV →'),
+            ('phone-remote', 'The remote on your phone', 'A web app, no app store, with five tabs: Watch, Remote, Show, Family and Settings.', f'{sh}#phone-remote', 'Phone remote →'),
+            ('watch', 'YouTube: what it adds', 'It opens YouTube’s own TV page and adds: no ads, SponsorBlock, real speed, My channels without an account.', f'{fe}#watch', 'All features →'),
+        ]
+        h = '<h2 id="more-things">And also</h2>'
+    cards = ''.join(f'<div class="card" id="{i}"><h3>{t}</h3><p>{d}</p><p class="more"><a href="{href}">{lk}</a></p></div>' for i, t, d, href, lk in items)
+    return f'<section class="strip">{h}\n<div class="grid strip-grid">{cards}</div>\n</section>\n'
+
+
 def home(lang):
+    # hero picture: a real TV screen and the 0.9.7 phone remote over it (Arabic: prayer time first)
+    tv = ('prayer_lock', 'Prayer time on the TV: the video pauses at the adhan', 'وقت الصلاة على التلفاز: يتوقف الفيديو عند الأذان') if lang == 'ar' \
+        else ('n97_ready', 'Sofa Tube on the TV: ready-made settings for kids, elderly viewers, music or night', 'صوفا تيوب على التلفاز: إعدادات جاهزة للأطفال وكبار السن والموسيقى والليل')
+    tv_img = fig(lang, tv[0], tv[1], tv[2], *((1280, 720) if lang == 'ar' else (832, 468)), ' class="tv"').replace(' loading="lazy"', ' fetchpriority="high"')
+    ph_img = fig(lang, 'n97_remote', 'The phone remote with its five tabs', 'جهاز التحكم من الهاتف بتبويباته الخمسة', 390, 774, ' class="ph"')
+    media = f'<figure class="hero-media">{tv_img}{ph_img}</figure>'
+    tour = f'{url(lang, "videos/")}#v26'
+    if lang == 'ar':
+        hero = f"""<section class="hero split">
+<div>
+<p class="eyebrow">تطبيق تلفاز العائلة</p>
+<h1 class="headline">كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني</h1>
+<p class="pitch">YouTube دون إعلانات، والهاتف جهاز تحكم، ومشاركة الشاشة، وقواعد للأطفال، ومساعدة من خارج المنزل. لأجهزة <bdi>Android TV</bdi> وتلفازات <bdi>Samsung</bdi> و<bdi>LG</bdi>.</p>
+<div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="#everyone">لمن هو؟</a></div>
+<p class="tour"><a href="{tour}">▶ {VNAME['26'][2]} · <bdi>{video_len(lang, '26')}</bdi></a></p>
+<ul class="pills" aria-label="باختصار"><li>مجاني</li><li>مفتوح المصدر</li><li>دون حساب</li><li>التلفاز يسأل أولًا</li><li>بالعربية والإنجليزية</li><li>نسخة تجريبية <bdi>{VER}</bdi></li></ul>
+{share_block(lang, 'hero')}
+</div>
+{media}
+</section>
+"""
+        tail = f"""
+<h2 id="download">أو ثبّته بنفسك: اختر تلفازك</h2>
+<p>روابط قصيرة (اكتبها في تطبيق <b>Downloader</b> على التلفاز أو في هاتفك):</p>
+{download_cards(lang)}
+{test_note(lang)}
+<p class="meta ver-line">هذا صوفا تيوب <bdi>{VER}</bdi>، نسخة تجريبية. <a href="/ar/news/">سجل الإصدارات</a> · <a href="/ar/testers/#status">ما الذي جُرِّب</a> · <a href="/ar/videos/">كل الفيديوهات ({len(VIDEOS)})</a></p>
+"""
+    else:
+        hero = f"""<section class="hero split">
+<div>
+<p class="eyebrow">The family TV app</p>
+<h1 class="headline">Everything your family wants from the TV, in one free app</h1>
+<p class="pitch">YouTube without ads, your phone as the remote, screen sharing, rules for the kids and help from away. For Android TV, Samsung and LG TVs.</p>
+<div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="#everyone">Who it’s for</a></div>
+<p class="tour"><a href="{tour}">▶ {VNAME['26'][1]} · {video_len(lang, '26')}</a></p>
+<ul class="pills" aria-label="In short"><li>Free</li><li>Open source</li><li>No account</li><li>The TV asks first</li><li>English and Arabic</li><li>Test version {VER}</li></ul>
+{share_block(lang, 'hero')}
+</div>
+{media}
+</section>
+"""
+        tail = f"""
+<h2 id="download">Or install it yourself: pick your TV</h2>
+<p>Short links (type them in the TV’s <b>Downloader</b> app or on your phone):</p>
+{download_cards(lang)}
+{test_note(lang)}
+<p class="meta ver-line">This is Sofa Tube {VER}, a test version. <a href="/news/">Version history</a> · <a href="/testers/#status">What has been tested</a> · <a href="/videos/">All {len(VIDEOS)} videos</a></p>
+"""
+    return (hero + install_short(lang) + everyone_short(lang) + away_short(lang) + strip(lang)
+            + trust_short(lang) + tail)
+
+
+def trust_short(lang):
+    # home: one line per promise; the full four cards are on the FAQ page (#trust)
+    rel = REPO + '/releases/latest'
+    f = url(lang, 'faq/')
+    if lang == 'ar':
+        items = [('مجاني ومفتوح المصدر', 'برخصة <bdi>GPL-3.0</bdi>، ودون حساب: تبقى الإعدادات على التلفاز.'),
+                 ('التلفاز يسأل أولًا', 'تنضم الهواتف عبر التلفاز أو بدعوة من أحد الوالدين، ولا تبدأ مشاركة أو مساعدة قبل أن يسأل التلفاز.'),
+                 ('نزّله من هنا فقط', f'من هذا الموقع أو <a href="{rel}">صفحة الإصدار</a>، مع بصمة <bdi>SHA-256</bdi> لكل ملف. <a href="{f}#verify">تحقّق بنفسك</a>.'),
+                 ('نسخة تجريبية، بصراحة', '<a href="/ar/testers/#status">ما الذي جُرِّب</a> · <a href="/ar/faq/#limits">الحدود المعروفة</a>.')]
+        h, more = 'مفتوح، ومجاني، ويسأل أولًا', f'<p class="more"><a href="{f}#trust">بالتفصيل ←</a></p>'
+    else:
+        items = [('Free and open source', 'GPL-3.0, and no account: your settings stay on the TV.'),
+                 ('The TV asks first', 'Phones join through the TV or a parent’s invitation; no share or remote help starts before the TV asks.'),
+                 ('Download only from here', f'This site or the <a href="{rel}">release page</a>, with a SHA-256 checksum per file. <a href="{f}#verify">Check it yourself</a>.'),
+                 ('An honest test version', '<a href="/testers/#status">What has been tested</a> · <a href="/faq/#limits">Known limits</a>.')]
+        h, more = 'Open, free, and it asks first', f'<p class="more"><a href="{f}#trust">In detail →</a></p>'
+    lis = ''.join(f'<li><b>{t}:</b> {d}</li>' for t, d in items)
+    return f'<section id="trust" class="trust-short">\n<h2>{h}</h2>\n<ul class="ticks">{lis}</ul>\n{more}</section>\n'
+
+
+def family_page(lang):
+    # everything about the people in the house: the full person cards and the from-away spotlight (moved from home)
+    intro = L(lang, '<h1>One TV, everyone in the house</h1>', '<h1>تلفاز واحد، لكل من في البيت</h1>')
+    import re
+    h2 = L(lang, '<h2 id="everyone">Each person, one card</h2>\n', '<h2 id="everyone">لكل فرد بطاقته</h2>\n')
+    return intro + re.sub(r'<h2 id="everyone">[^<]*</h2>\n', lambda m: h2, everyone(lang)) + away_spot(lang)
+
+
+def sharing_page(lang):
+    # screen sharing and the phone remote, in full (moved from home)
+    intro = L(lang, '<h1>Sharing and the phone remote</h1>\n<p class="lead">Your phone’s or computer’s screen on the TV, and the remote on your phone.</p>',
+              '<h1>المشاركة وجهاز التحكم من الهاتف</h1>\n<p class="lead">شاشة هاتفك أو الكمبيوتر على التلفاز، وجهاز التحكم على هاتفك.</p>')
+    return intro + share_screen(lang) + phone_app(lang)
+
+
+def features_page(lang):
+    # what Sofa Tube adds to YouTube, the whole TV from the phone, more features, remote keys and all screenshots (moved from home)
     top, rest = FEATURES[:6], FEATURES[6:]
     feats = ''.join(
         f'<div class="card feature"><span class="ico" aria-hidden="true">{ico}</span><h3>{L(lang, te, ta)}</h3><p>{L(lang, de, da)}</p></div>'
@@ -927,39 +1112,17 @@ def home(lang):
     later = SHOTS_TV[6:]
     shots_more = ''.join(shot(lang, *x) for x in later)
     phones = ''.join(shot(lang, *x, phone=True) for x in SHOTS_PHONE)
-    tour = f'{L(lang, "/", "/ar/")}videos/#v26'
+    tour = f'{url(lang, "videos/")}#v26'
     tour_t = L(lang, VNAME['26'][1], VNAME['26'][2])
-    # hero picture: a real TV screen and the 0.9.7 phone remote over it (Arabic: prayer time first)
-    tv = ('prayer_lock', 'Prayer time on the TV: the video pauses at the adhan', 'وقت الصلاة على التلفاز: يتوقف الفيديو عند الأذان') if lang == 'ar' \
-        else ('n97_ready', 'Sofa Tube on the TV: ready-made settings for kids, elderly viewers, music or night', 'صوفا تيوب على التلفاز: إعدادات جاهزة للأطفال وكبار السن والموسيقى والليل')
-    tv_img = fig(lang, tv[0], tv[1], tv[2], *((1280, 720) if lang == 'ar' else (832, 468)), ' class="tv"')
-    ph_img = fig(lang, 'n97_remote', 'The phone remote with its five tabs', 'جهاز التحكم من الهاتف بتبويباته الخمسة', 390, 774, ' class="ph"')
-    media = f'<figure class="hero-media">{tv_img}{ph_img}</figure>'
     if lang == 'ar':
-        hero = f'''<section class="hero split">
-<div>
-<p class="eyebrow">تطبيق تلفاز العائلة</p>
-<h1 class="headline">كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني</h1>
-<p class="pitch">YouTube دون إعلانات، والهاتف جهاز تحكم، ومشاركة الشاشة، وقواعد للأطفال، ومساعدة من خارج المنزل. لأجهزة <bdi>Android TV</bdi> وتلفازات <bdi>Samsung</bdi> و<bdi>LG</bdi>.</p>
-<div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="#everyone">لمن هو؟</a></div>
-<ul class="pills" aria-label="باختصار"><li>مجاني</li><li>مفتوح المصدر</li><li>دون حساب</li><li>التلفاز يسأل أولًا</li><li>بالعربية والإنجليزية</li><li>نسخة تجريبية <bdi>{VER}</bdi></li></ul>
-{share_block(lang, 'hero')}
-</div>
-{media}
-</section>
-'''
-        watch = f'''<h2 id="watch">YouTube: ما يضيفه صوفا تيوب</h2>
+        return f"""<h1>الميزات</h1>
+<p class="lead">ما يضيفه صوفا تيوب إلى YouTube، والتلفاز كله من الهاتف، وأزرار جهاز التحكم، وكل اللقطات.</p>
+<h2 id="watch">YouTube: ما يضيفه صوفا تيوب</h2>
 <p>يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها هذه الميزات. <a href="{tour}">▶ {tour_t} · <bdi>{video_len(lang, '26')}</bdi></a></p>
 <div class="grid">{feats}</div>
 <div class="shots" id="screens">{shots}</div>
 <p class="meta">من فيديوهات الشرح لإصدار <bdi>0.9.4</bdi>، على محاكي تلفاز <bdi>LG</bdi> ‏(webOS)؛ وصفحة الهاتف واحدة على كل أجهزة التلفاز.</p>
-'''
-        tail = f'''
-<h2 id="download">أو ثبّته بنفسك: اختر تلفازك</h2>
-<p>روابط قصيرة (اكتبها في تطبيق <b>Downloader</b> على التلفاز أو في هاتفك):</p>
-{download_cards(lang)}
-{test_note(lang)}
-{trust(lang)}{watch}
+{whole_tv(lang)}
 <h2 id="more">ميزات أخرى</h2>
 <ul class="feat-list">{more}</ul>
 <h2 id="remote">أزرار جهاز التحكم</h2>
@@ -967,34 +1130,16 @@ def home(lang):
 <h2 id="more-screens">لقطات أخرى</h2>
 <div class="phones">{phones}</div>
 <details class="more-shots"><summary>لقطات التلفاز ({len(later)})</summary><div class="shots">{shots_more}</div></details>
-<div class="cta end"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="/ar/videos/">كل الفيديوهات ({len(VIDEOS)})</a></div>
-<p class="meta ver-line">هذا صوفا تيوب <bdi>{VER}</bdi>، نسخة تجريبية. <a href="/ar/news/">سجل الإصدارات</a> · <a href="/ar/testers/#status">ما الذي جُرِّب</a></p>
-'''
-    else:
-        hero = f'''<section class="hero split">
-<div>
-<p class="eyebrow">The family TV app</p>
-<h1 class="headline">Everything your family wants from the TV, in one free app</h1>
-<p class="pitch">YouTube without ads, your phone as the remote, screen sharing, rules for the kids and help from away. For Android TV, Samsung and LG TVs.</p>
-<div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="#everyone">Who it’s for</a></div>
-<ul class="pills" aria-label="In short"><li>Free</li><li>Open source</li><li>No account</li><li>The TV asks first</li><li>English and Arabic</li><li>Test version {VER}</li></ul>
-{share_block(lang, 'hero')}
-</div>
-{media}
-</section>
-'''
-        watch = f'''<h2 id="watch">YouTube: what Sofa Tube adds</h2>
+<div class="cta end"><a class="btn" href="/ar/#install">التثبيت على تلفازك</a><a class="btn ghost" href="/ar/videos/">كل الفيديوهات ({len(VIDEOS)})</a></div>
+"""
+    return f"""<h1>Features</h1>
+<p class="lead">What Sofa Tube adds to YouTube, the whole TV from the phone, the remote buttons and all the screenshots.</p>
+<h2 id="watch">YouTube: what Sofa Tube adds</h2>
 <p>It opens YouTube’s own TV page and adds these features on top. <a href="{tour}">▶ {tour_t} · {video_len(lang, '26')}</a></p>
 <div class="grid">{feats}</div>
 <div class="shots" id="screens">{shots}</div>
 <p class="meta">From the 0.9.4 how-to videos, on LG’s webOS TV Emulator; the phone page is the same on every TV.</p>
-'''
-        tail = f'''
-<h2 id="download">Or install it yourself: pick your TV</h2>
-<p>Short links (type them in the TV’s <b>Downloader</b> app or on your phone):</p>
-{download_cards(lang)}
-{test_note(lang)}
-{trust(lang)}{watch}
+{whole_tv(lang)}
 <h2 id="more">More features</h2>
 <ul class="feat-list">{more}</ul>
 <h2 id="remote">Remote buttons</h2>
@@ -1002,11 +1147,8 @@ def home(lang):
 <h2 id="more-screens">More screenshots</h2>
 <div class="phones">{phones}</div>
 <details class="more-shots"><summary>TV screenshots ({len(later)})</summary><div class="shots">{shots_more}</div></details>
-<div class="cta end"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="/videos/">All {len(VIDEOS)} videos</a></div>
-<p class="meta ver-line">This is Sofa Tube {VER}, a test version. <a href="/news/">Version history</a> · <a href="/testers/#status">What has been tested</a></p>
-'''
-    return (hero + install_story(lang) + everyone(lang) + away_spot(lang) + share_screen(lang)
-            + whole_tv(lang) + phone_app(lang) + tail)
+<div class="cta end"><a class="btn" href="/#install">Install on your TV</a><a class="btn ghost" href="/videos/">All {len(VIDEOS)} videos</a></div>
+"""
 
 
 # ------------------------------------------------------------------ install
@@ -1819,9 +1961,25 @@ def not_found():
     (DOCS / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8', newline='\n')
 
 
+def setup_with_story(lang):
+    # /setup/: the full "one app for every brand" story (moved from home) right after the page's lead
+    body = setup_page(lang, VER, L, url)
+    i = body.index('</p>', body.index('class="lead"')) + 4
+    return body[:i] + '\n' + install_story(lang) + body[i:]
+
+
 def main():
     for lang in ('en', 'ar'):
         page(lang, '', L(lang, 'Sofa Tube', 'صوفا تيوب'), HOME_DESC[lang], home(lang))
+        page(lang, 'family/', L(lang, 'Family', 'العائلة'),
+             L(lang, 'One TV, everyone in the house: parents, kids, grandparents, guests, Muslim homes, the computer, and control from away with consent.',
+               'تلفاز واحد لكل من في البيت: الوالدان والأطفال والأجداد والضيوف والبيوت المسلمة والكمبيوتر، والتحكم من خارج المنزل بإذن.'), family_page(lang))
+        page(lang, 'features/', L(lang, 'Features', 'الميزات'),
+             L(lang, 'What Sofa Tube adds to YouTube on the TV, the whole TV from the phone, remote buttons and screenshots.',
+               'ما يضيفه صوفا تيوب إلى YouTube على التلفاز، والتلفاز كله من الهاتف، وأزرار جهاز التحكم، واللقطات.'), features_page(lang))
+        page(lang, 'sharing/', L(lang, 'Sharing', 'المشاركة'),
+             L(lang, 'Share a phone’s or a computer’s screen, photos and videos on the TV, and use your phone as the remote.',
+               'شارك شاشة الهاتف أو الكمبيوتر والصور والفيديوهات على التلفاز، واستخدم هاتفك جهاز تحكم.'), sharing_page(lang))
         page(lang, 'install/', L(lang, 'Install', 'التثبيت'),
              L(lang, 'Install Sofa Tube on Android TV, Google TV, Fire TV, LG (webOS) and Samsung (Tizen), step by step.',
                'خطوات تثبيت صوفا تيوب على <bdi>Android TV</bdi> و<bdi>Google TV</bdi> و<bdi>Fire TV</bdi> وLG و<bdi>Samsung</bdi>.'), install(lang) + phone_app(lang, short=True))
@@ -1832,7 +1990,7 @@ def main():
         page(lang, 'setup/', L(lang, 'Install from your phone or computer', 'التثبيت من الهاتف أو الكمبيوتر'),
              L(lang, 'The Sofa Tube app on an Android phone or a Windows computer installs Sofa Tube on Android TV, LG and Samsung TVs, with nothing typed on the TV.',
                'تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi> يثبّت صوفا تيوب على أجهزة <bdi>Android TV</bdi> وLG و<bdi>Samsung</bdi>، دون كتابة شيء على التلفاز.'),
-             setup_page(lang, VER, L, url))
+             setup_with_story(lang))
         page(lang, 'usb/', L(lang, 'Install over USB', 'التثبيت عبر USB'),
              L(lang, 'Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.',
                'ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.'),
@@ -1840,7 +1998,7 @@ def main():
         page(lang, 'news/', L(lang, 'Version history', 'سجل الإصدارات'),
              L(lang, 'What each Sofa Tube version added, newest first.', 'ما أضافه كل إصدار من صوفا تيوب، الأحدث أولًا.'), news(lang))
         page(lang, 'faq/', L(lang, 'FAQ', 'الأسئلة الشائعة'),
-             L(lang, 'Sofa Tube questions: which TVs, cost, updates, privacy, troubleshooting.', 'أسئلة شائعة عن صوفا تيوب: الأجهزة المدعومة، والتكلفة، والتحديث، والخصوصية، وحل المشكلات.'), faq(lang))
+             L(lang, 'Sofa Tube questions: which TVs, cost, updates, privacy, troubleshooting.', 'أسئلة شائعة عن صوفا تيوب: الأجهزة المدعومة، والتكلفة، والتحديث، والخصوصية، وحل المشكلات.'), faq(lang) + trust(lang))
     not_found()
 
 

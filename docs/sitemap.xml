@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sofatube.github.io/</loc></url>
   <url><loc>https://sofatube.github.io/ar/</loc></url>
+  <url><loc>https://sofatube.github.io/family/</loc></url>
+  <url><loc>https://sofatube.github.io/ar/family/</loc></url>
+  <url><loc>https://sofatube.github.io/features/</loc></url>
+  <url><loc>https://sofatube.github.io/ar/features/</loc></url>
+  <url><loc>https://sofatube.github.io/sharing/</loc></url>
+  <url><loc>https://sofatube.github.io/ar/sharing/</loc></url>
   <url><loc>https://sofatube.github.io/install/</loc></url>
   <url><loc>https://sofatube.github.io/ar/install/</loc></url>
   <url><loc>https://sofatube.github.io/videos/</loc></url>
