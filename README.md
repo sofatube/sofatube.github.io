@@ -3,14 +3,19 @@
   Sofa Tube · صوفا تيوب
 </h1>
 
+<p align="center"><b>Everything your family wants from the TV, in one free app.</b><br>
+YouTube without ads, your phone as the remote, screen sharing, rules for the kids and help from away. For Android TV, Samsung and LG TVs.</p>
+
 <p align="center">
-  A better YouTube app for your TV: no ads, real playback speed, PIN locks, kid mode and prayer times. Your phone is the remote for the whole TV, and your phone's or computer's screen can show on the TV.<br>
-  Android TV · Google TV · Fire TV · Samsung (2018 or newer) · LG webOS. English and Arabic. Free, no account.<br>
-  <b>Website: <a href="https://sofatube.github.io/">sofatube.github.io</a></b> · <a href="https://sofatube.github.io/setup/">Install from your phone or computer</a> · <a href="https://sofatube.github.io/remote/">Phone remote</a> · <a href="https://sofatube.github.io/news/">Version history</a>
+  <a href="https://sofatube.github.io/"><img src="docs/assets/social-preview.png" width="760" alt="Sofa Tube: the family TV, the phone remote and real screens of control from away, game night and screen sharing"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://sofatube.github.io/">sofatube.github.io</a></b> · <a href="https://sofatube.github.io/setup/">Get the Sofa Tube app</a> · <a href="https://sofatube.github.io/install/">Install steps</a> · <a href="https://sofatube.github.io/remote/">Phone remote</a> · <a href="https://sofatube.github.io/ar/">العربية</a>
 </p>
 
 > [!NOTE]
-> **0.9.7 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested).
+> **0.9.7 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested) and [Known limits](#known-limits).
 
 **[English](#english) · [العربية](#العربية)**
 
@@ -18,20 +23,31 @@
 
 ## English
 
-### What is Sofa Tube?
+### One TV, everyone in the house
 
-- **Watch YouTube your way:** Sofa Tube opens YouTube's own TV page and adds ad blocking and [SponsorBlock](https://sponsor.ajay.app/), playback speed 0.25×–3× with normal pitch, feed filters, My channels without an account, prayer times, night dim and screen off. English and Arabic.
-- **Your phone is the remote:** open [sofatube.github.io/remote](https://sofatube.github.io/remote/) (a web app, no app store), tap **Find my TV** and press OK on the TV. Five tabs: Watch · Remote · Show · Family · Settings. Parents can turn on control of the **whole TV**: other apps, inputs, volume, typing and a pointer.
-- **Show your screen on the TV:** an Android phone's screen (the Sofa Tube app for Android phones), a window or a screen from **Sofa Tube for Windows** (or the TV as an extra screen), or a tab in Chrome or Edge, plus photos and videos from the phone. The TV asks first and every share is encrypted. On Android TV and Samsung; off on LG until it is checked on a real LG TV.
-- **Family:** a PIN, app and video locks, kid mode (allowed hours, family-safe videos, break reminders), a daily TV time across every app, bedtime, and control from away on a parent's phone.
+- **The one who sets it up:** one app on an Android phone or a computer installs Sofa Tube on Android TV, LG and Samsung, including Samsung TVs from 2024 on (the app gets the TV's own Samsung certificate after one sign-in). Nothing is typed on the TV, and updates take one tap on the phone.
+- **Parents:** rules for the whole TV, not just YouTube: daily TV time across every app, bedtime, allowed apps, a maximum volume, earn time, learning breaks, topic limits and "Explain this". A PIN protects them. (Rules for other apps need "Control the whole TV from the phone", turned on in Sofa Tube's settings.)
+- **Parents away from home:** see what's on now, send more time, a lock or a message; the kids' requests arrive on your phone. Off until a parent turns it on at the TV with the PIN, and the TV shows a sign while a parent's phone is connected.
+- **Grandparents:** Simple mode with larger text, and remote help from someone they trust (the TV asks first and shows a banner the whole time).
+- **Everyone:** YouTube without ads, with [SponsorBlock](https://sponsor.ajay.app/), real speed from 0.25× to 3× and My channels without an account; the phone as the remote for the whole TV (apps, inputs, typing, a pointer); voice control in English and Arabic.
+- **Guests and friends:** game night (join from the TV's QR code, no app), and screen sharing where the TV asks first.
+- **Muslim homes:** prayer times with the video able to pause at the adhan, Ramadan mode, Quran mode, and the whole app in Arabic.
+- **The computer:** share a window or a screen up to 4K where the TV can take it, or use the TV as an extra screen (Sofa Tube for Windows).
 
-Screenshots and videos: [sofatube.github.io](https://sofatube.github.io/).
+Sofa Tube opens YouTube's own TV page and adds its features on top. Screen sharing works on Android TV and Samsung (a phone's screen from the Android app: Android TV for now) and stays off on LG until it is checked on a real LG TV.
 
-Remote: 🟩 **Green** opens the settings. No colour buttons? Use **★ Sofa Tube** in YouTube's sidebar or the ★ button in the player bar.
+### Supported TVs
+
+| TV | How Sofa Tube runs | Install |
+| --- | --- | --- |
+| Android TV, Google TV | Its own app (`.apk`, ARM; 32- and 64-bit devices) | The Sofa Tube app, or Downloader + `sofatube.github.io/tv`, or [USB](https://sofatube.github.io/usb/) |
+| Fire TV | Same app (untested) | Downloader + `sofatube.github.io/tv` |
+| Samsung (Tizen 4.0+, 2018 or newer) | Its own app (`.wgt`); 2024+ need an app signed for that TV | The Sofa Tube app (2024+ too), or Apps2Samsung, or the TizenBrew module `sofatube` |
+| LG (webOS) | Developer Mode app (`.ipk`) plus _Sofa Tube Phone_ | The Sofa Tube app, or webOS Dev Manager + `sofatube.github.io/lg-phone` |
 
 ### Install: the easy way
 
-**[The Sofa Tube app](https://sofatube.github.io/setup/)** on an Android phone (`SofaTube-<ver>-AndroidPhone.apk`) or a Windows computer (`SofaTube-<ver>-Windows.exe`) installs Sofa Tube on the TV over the same Wi-Fi, with nothing typed on the TV (Add a TV → It doesn't have Sofa Tube yet; on a Mac, the install tool `SofaTubeSetup-<ver>-Mac.zip`): it finds the TV and drives it with the TV maker's own remote protocol (Android TV / Google TV, LG, and Samsung up to the 2023 models; on Samsung TVs from 2024 on it prepares the TV and points to Apps2Samsung). Android TV box with a USB port (Chromecast with Google TV, Nvidia Shield TV)? [Install over USB](https://sofatube.github.io/usb/) from Chrome or Edge.
+**[The Sofa Tube app](https://sofatube.github.io/setup/)** on an Android phone (`SofaTube-<ver>-AndroidPhone.apk`) or a computer (Windows: `SofaTube-<ver>-Windows.exe`; Mac: see the setup page) installs Sofa Tube on the TV over the same Wi-Fi, with nothing typed on the TV: **Add a TV** → **It doesn't have Sofa Tube yet**. It finds the TV and drives it with the TV maker's own remote protocol. On Samsung TVs from 2024 on, it gets the TV's certificate from Samsung after you sign in once with a free Samsung account on Samsung's own page; if a step fails, it shows the Apps2Samsung route. Android TV box with a USB port (Chromecast with Google TV, Nvidia Shield TV)? [Install over USB](https://sofatube.github.io/usb/) from Chrome or Edge.
 
 ### Or install it yourself: pick your TV
 
@@ -42,7 +58,7 @@ Short links (type them in the TV's **Downloader** app or on your phone):
 | `sofatube.github.io/tv`       | Sofa Tube Installer for Android TV / Google TV / Fire TV (`.apk`, small; it downloads the ~95 MB app and installs it) |
 | `sofatube.github.io/lg`       | LG main app (`.ipk`)                                  |
 | `sofatube.github.io/lg-phone` | LG _Sofa Tube Phone_ app (`.ipk`): install this one, it installs Sofa Tube |
-| `sofatube.github.io/samsung`  | Samsung app (`.wgt`, install with Apps2Samsung)      |
+| `sofatube.github.io/samsung`  | Samsung app (`.wgt`, install with Apps2Samsung; from 2024 on the Sofa Tube app is easier) |
 
 #### Android TV · Google TV · Fire TV (no computer)
 
@@ -95,26 +111,46 @@ Already use TizenBrew? Add the NPM module **`sofatube`** instead (Green → NPM)
 
 Please report what works and what does not: [open an issue](https://github.com/sofatube/sofatube.github.io/issues) or write to **sofatube.app@proton.me**.
 
+### Verify your download
+
+Download Sofa Tube only from [sofatube.github.io](https://sofatube.github.io/) (its short links lead to the GitHub release) or the [GitHub release page](https://github.com/sofatube/sofatube.github.io/releases/latest). The release page shows each file's SHA-256 checksum. Compare it with your file:
+
+- Windows: `certutil -hashfile <file> SHA256`
+- Mac or Linux: `shasum -a 256 <file>`
+
+The Sofa Tube app checks the signed release list and each file's checksum before anything reaches the TV, and Sofa Tube Installer on Android TV checks the app it downloads.
+
+### Known limits
+
+- LG: screen sharing stays off until it is checked on a real LG TV. After a TV restart, open _Sofa Tube Phone_ once for the phone, Control from away and the family plan's bedtime and allowed apps. Developer Mode sessions expire.
+- The Android phone app shares its screen to Android TV only for now; a computer's browser and Sofa Tube for Windows share to Android TV and Samsung.
+- An iPhone or iPad can't share its screen from a browser; its photos and videos still go to the TV.
+- Samsung's whole-TV features have limits (allowed apps for the common apps only, no rules for HDMI inputs).
+- Sofa Tube for Windows is not signed, so Windows SmartScreen warns once (More info → Run anyway); Android asks once to allow installing apps from your browser.
+- More: [Known limits in the FAQ](https://sofatube.github.io/faq/#limits).
+
 ---
 
 <div dir="rtl" lang="ar">
 
 ## العربية
 
-### ما صوفا تيوب؟
+### تلفاز واحد، لكل من في البيت
 
-- **شاهد YouTube كما تريد:** يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها حجب الإعلانات و<a href="https://sponsor.ajay.app/">SponsorBlock</a>، وسرعة تشغيل من ‎0.25×‎ إلى ‎3×‎ بطبقة صوت طبيعية، وتصفية المحتوى، و«قنواتي» دون حساب، وأوقات الصلاة، والتعتيم الليلي وإطفاء الشاشة. بالعربية والإنجليزية.
-- **هاتفك جهاز التحكم:** افتح <a href="https://sofatube.github.io/remote/"><bdi>sofatube.github.io/remote</bdi></a> (تطبيق ويب، دون متجر تطبيقات)، واضغط **«ابحث عن التلفاز»**، ثم OK على التلفاز. خمسة تبويبات: المشاهدة · جهاز التحكم · العرض · العائلة · الإعدادات. ويمكن لأحد الوالدين تفعيل التحكم في **التلفاز كله**: التطبيقات الأخرى ومصادر الإدخال والصوت والكتابة والمؤشر.
-- **اعرض شاشتك على التلفاز:** شاشة هاتف <bdi>Android</bdi> (تطبيق صوفا تيوب لهواتف <bdi>Android</bdi>)، أو نافذة أو شاشة من **صوفا تيوب لنظام <bdi>Windows</bdi>** (أو التلفاز شاشةً إضافية)، أو علامة تبويب في Chrome أو Edge، والصور والفيديوهات من الهاتف. يسألك التلفاز أولًا، وكل مشاركة مشفّرة. على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>؛ ومتوقفة على LG إلى أن تُجرَّب على تلفاز LG حقيقي.
-- **العائلة:** الرمز السري، وقفل التطبيق والفيديو، ووضع الأطفال (الساعات المسموح بها، والفيديوهات الآمنة للعائلة، والتذكير بالاستراحة)، ووقت التلفاز اليومي في كل التطبيقات، ووقت النوم، والتحكم من خارج المنزل من هاتف أحد الوالدين.
+- **من يُعِدّ التلفاز:** تطبيق واحد على هاتف <bdi>Android</bdi> أو كمبيوتر يثبّت صوفا تيوب على <bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi>، ومنها أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها (يحصل التطبيق على شهادة <bdi>Samsung</bdi> الخاصة بالتلفاز بعد تسجيل الدخول مرة واحدة). لا تكتب شيئًا على التلفاز، والتحديث بلمسة واحدة من الهاتف.
+- **البيت المسلم:** أوقات الصلاة، ويمكن أن يتوقف الفيديو عند الأذان، ووضع رمضان، ووضع القرآن الكريم، والتطبيق كله بالعربية.
+- **الوالدان:** قواعد للتلفاز كله، لا لـYouTube وحده: وقت التلفاز اليومي في كل التطبيقات، ووقت النوم، والتطبيقات المسموح بها، وأقصى مستوى للصوت، وكسب الوقت، واستراحات التعلّم، وحدود المواضيع، و«سبب المنع أو التخطي أو الإخفاء». ويحميها الرمز السري. (قواعد التطبيقات الأخرى تحتاج إلى «التحكم في التلفاز كله من الهاتف»، ويُفعَّل من إعدادات صوفا تيوب.)
+- **الوالدان خارج المنزل:** ترى ما يُعرض الآن، وترسل وقتًا إضافيًا أو القفل أو رسالة، وتصل طلبات الأطفال إلى هاتفك. غير مفعّل حتى يفعّله أحد الوالدين على التلفاز بالرمز السري، ويُظهر التلفاز علامة ما دام هاتف ولي الأمر متصلًا.
+- **الأجداد:** الوضع المبسّط بنص أكبر، والمساعدة عن بُعد من شخص يثقون به (يسأل التلفاز أولًا، ويُظهر شريطًا طوال المساعدة).
+- **الجميع:** YouTube دون إعلانات، مع <a href="https://sponsor.ajay.app/">SponsorBlock</a>، وسرعة حقيقية من <bdi>0.25×</bdi> إلى <bdi>3×</bdi>، و«قنواتي» دون حساب؛ والهاتف جهاز تحكم في التلفاز كله (التطبيقات ومصادر الإدخال والكتابة والمؤشر)؛ والتحكم بالصوت بالعربية والإنجليزية.
+- **الضيوف والأصدقاء:** ليلة الألعاب (الانضمام من رمز QR على التلفاز، دون تطبيق)، ومشاركة الشاشة بعد أن يسأل التلفاز.
+- **الكمبيوتر:** شارك نافذة أو شاشة حتى دقة <bdi>4K</bdi> حيث يستطيع التلفاز، أو اجعل التلفاز شاشة إضافية (صوفا تيوب لنظام <bdi>Windows</bdi>).
 
-لقطات الشاشة والفيديوهات: <a href="https://sofatube.github.io/ar/"><bdi>sofatube.github.io/ar</bdi></a>.
-
-جهاز التحكم: الزر 🟩 **الأخضر** يفتح الإعدادات. لا توجد أزرار ملونة؟ استخدم **★ صوفا تيوب** في القائمة الجانبية لـYouTube أو زر ★ في شريط المشغل.
+يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها ميزاته. ومشاركة الشاشة تعمل على <bdi>Android TV</bdi> و<bdi>Samsung</bdi> (وشاشة الهاتف من تطبيق <bdi>Android</bdi> على <bdi>Android TV</bdi> فقط حاليًا)، وتبقى متوقفة على <bdi>LG</bdi> إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي.
 
 ### التثبيت: أسهل طريقة
 
-**<a href="https://sofatube.github.io/ar/setup/">تطبيق صوفا تيوب</a>** على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi> يثبّت صوفا تيوب على التلفاز عبر شبكة الواي فاي نفسها، دون كتابة شيء على التلفاز («إضافة تلفاز» ← «صوفا تيوب غير مثبّت عليه بعد»؛ وعلى <bdi>Mac</bdi> أداة التثبيت): يجد التلفاز ويتحكم فيه بطريقة التحكم الخاصة بالشركة المصنّعة (<bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi> حتى طرازات 2023؛ وفي أجهزة <bdi>Samsung</bdi> من 2024 فما بعد يجهّز التلفاز ويرشدك إلى <bdi>Apps2Samsung</bdi>). جهاز <bdi>Android TV</bdi> فيه منفذ USB (<bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>)؟ <a href="https://sofatube.github.io/ar/usb/">التثبيت عبر USB</a> من Chrome أو Edge.
+**<a href="https://sofatube.github.io/ar/setup/">تطبيق صوفا تيوب</a>** على هاتف <bdi>Android</bdi> أو كمبيوتر يثبّت صوفا تيوب على التلفاز عبر شبكة الواي فاي نفسها، دون كتابة شيء على التلفاز: «إضافة تلفاز» ← «صوفا تيوب غير مثبّت عليه بعد». يجد التطبيق التلفاز ويتحكم فيه بطريقة التحكم الخاصة بالشركة المصنّعة. وفي أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها يحصل على شهادة التلفاز من <bdi>Samsung</bdi> بعد أن تسجّل الدخول مرة واحدة بحساب <bdi>Samsung</bdi> مجاني على صفحة <bdi>Samsung</bdi> نفسها؛ وإن تعذّر شيء، يعرض طريقة <bdi>Apps2Samsung</bdi>. جهاز <bdi>Android TV</bdi> فيه منفذ USB (<bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>)؟ <a href="https://sofatube.github.io/ar/usb/">التثبيت عبر USB</a> من Chrome أو Edge.
 
 ### أو ثبّته بنفسك: اختر تلفازك
 
@@ -125,7 +161,7 @@ Please report what works and what does not: [open an issue](https://github.com/s
 | <code dir="ltr">sofatube.github.io/tv</code> | مثبّت صوفا تيوب لـAndroid TV وGoogle TV وFire TV (ملف apk صغير، ينزّل التطبيق بحجم نحو 95 ميغابايت ويثبّته) |
 | <code dir="ltr">sofatube.github.io/lg</code> | تطبيق LG الرئيسي (ملف ipk) |
 | <code dir="ltr">sofatube.github.io/lg-phone</code> | تطبيق <bdi>Sofa Tube Phone</bdi> لـLG (ملف ipk): ثبّته وحده، وهو يثبّت صوفا تيوب |
-| <code dir="ltr">sofatube.github.io/samsung</code> | تطبيق <bdi>Samsung</bdi> (ملف wgt، يُثبَّت بـ<bdi>Apps2Samsung</bdi>) |
+| <code dir="ltr">sofatube.github.io/samsung</code> | تطبيق <bdi>Samsung</bdi> (ملف wgt، يُثبَّت بـ<bdi>Apps2Samsung</bdi>؛ ومن 2024 وما بعدها تطبيق صوفا تيوب أسهل) |
 
 #### <bdi>Android TV</bdi> · <bdi>Google TV</bdi> · <bdi>Fire TV</bdi> (دون كمبيوتر)
 
@@ -178,11 +214,24 @@ Please report what works and what does not: [open an issue](https://github.com/s
 
 أخبرنا بما نجح وما لم ينجح: <a href="https://github.com/sofatube/sofatube.github.io/issues">افتح بلاغًا (Issue)</a> أو راسلنا على <bdi>sofatube.app@proton.me</bdi>.
 
+### تحقّق من الملف الذي نزّلته
+
+نزّل صوفا تيوب من <a href="https://sofatube.github.io/ar/"><bdi>sofatube.github.io</bdi></a> فقط (روابطه القصيرة تؤدي إلى صفحة الإصدار على GitHub) أو من <a href="https://github.com/sofatube/sofatube.github.io/releases/latest">صفحة الإصدار على GitHub</a>. تُظهر صفحة الإصدار بصمة <bdi>SHA-256</bdi> لكل ملف؛ قارنها بملفك: في <bdi>Windows</bdi> <code dir="ltr">certutil -hashfile &lt;file&gt; SHA256</code>، وفي <bdi>Mac</bdi> أو لينكس <code dir="ltr">shasum -a 256 &lt;file&gt;</code>. ويتحقّق تطبيق صوفا تيوب من قائمة الإصدار الموقَّعة ومن بصمة كل ملف قبل أن يصل شيء إلى التلفاز.
+
+### الحدود المعروفة
+
+- <bdi>LG</bdi>: تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي. وبعد إعادة تشغيل التلفاز افتح <bdi>Sofa Tube Phone</bdi> مرة واحدة. ولجلسة وضع المطوّر مدة تنتهي.
+- تطبيق <bdi>Android</bdi> على الهاتف يشارك شاشته مع <bdi>Android TV</bdi> فقط حاليًا؛ ومتصفح الكمبيوتر وصوفا تيوب لنظام <bdi>Windows</bdi> يشاركان مع <bdi>Android TV</bdi> و<bdi>Samsung</bdi>.
+- لا يستطيع آيفون أو آيباد مشاركة شاشته من المتصفح؛ لكن صوره وفيديوهاته تصل إلى التلفاز.
+- لميزات التلفاز كله على <bdi>Samsung</bdi> حدود (التطبيقات المسموح بها للتطبيقات الشائعة فقط، ولا قواعد لمصادر HDMI).
+- صوفا تيوب لنظام <bdi>Windows</bdi> غير موقَّع، فيحذّر <bdi>Windows SmartScreen</bdi> مرة واحدة («مزيد من المعلومات» ثم «التشغيل على أي حال»)؛ ويطلب <bdi>Android</bdi> مرة واحدة السماح للمتصفح بتثبيت التطبيقات.
+- المزيد: <a href="https://sofatube.github.io/ar/faq/#limits">الحدود المعروفة في الأسئلة الشائعة</a>.
+
 </div>
 
 ---
 
-## Source, credits and licence
+## Source, credits, disclaimer and licence
 
 Each release carries a `SofaTube-<version>-source.zip`: the readable userscript build with source maps, and the patches that turn TizenTube Cobalt into the Android app. The full source is available on request from the Sofa Tube team ([open an issue](https://github.com/sofatube/sofatube.github.io/issues) or sofatube.app@proton.me).
 

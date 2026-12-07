@@ -1,7 +1,7 @@
 /* Sofa Tube website: the "Share Sofa Tube" button (home page hero and every footer).
- * Phone: the system share sheet (Web Share API), with the collage picture when the
- * browser can share files, else text and link. Elsewhere: copies text and link, and
- * the WhatsApp link next to the button always works (also without JavaScript).
+ * Phone: the system share sheet (Web Share API), so every app on the phone is offered,
+ * with the picture when the browser can share files, else text and link. Elsewhere
+ * (no Web Share): copies text and link and says so.
  * Same-origin only: no third-party script, no tracker; the picture is fetched from
  * this site, and only once the button is about to be used. */
 (function () {

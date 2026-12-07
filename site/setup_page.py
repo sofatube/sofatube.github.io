@@ -136,7 +136,7 @@ def setup_page(lang, ver, L, url):
 <section class="tv-section" id="setup-lg">
 <h3>تلفاز LG ‏(webOS)</h3>
 <ol class="steps">
-<li>اضغط <b>YES</b> على التلفاز حين يسأل عن السماح لصوفا تيوب (مرة واحدة؛ قد يسمّيه التلفاز <bdi>Sofa Tube Setup</bdi>).</li>
+<li>اضغط <b>YES</b> على التلفاز حين يسأل عن السماح لصوفا تيوب (مرة واحدة).</li>
 <li>يفتح التطبيق تطبيق <b>Developer Mode</b> (أو صفحته في متجر LG ليُثبَّت). سجّل الدخول بحساب مطوّر LG المجاني (يُنشأ في المتصفح على <a href="https://webostv.developer.lge.com/">webostv.developer.lge.com</a>): اختر المربع على التلفاز بزر OK، واكتب في التطبيق.</li>
 <li>فعّل <b>Dev Mode Status</b> (يُعاد تشغيل التلفاز)، ثم <b>Key Server</b>.</li>
 <li>اكتب في التطبيق عبارة المرور (Passphrase) الظاهرة على التلفاز: يثبّت التطبيق صوفا تيوب و«صوفا تيوب للهاتف» بنفسه ثم يفتحه.</li>
@@ -146,12 +146,12 @@ def setup_page(lang, ver, L, url):
 <section class="tv-section" id="setup-samsung">
 <h3>تلفاز <bdi>Samsung</bdi> ‏(Tizen)</h3>
 <ol class="steps">
-<li>اختر <b>«سماح»</b> (Allow) على التلفاز حين يسأل عن صوفا تيوب (مرة واحدة؛ قد يسمّيه التلفاز <bdi>Sofa Tube Setup</bdi>).</li>
+<li>اختر <b>«سماح»</b> (Allow) على التلفاز حين يسأل عن صوفا تيوب (مرة واحدة).</li>
 <li>يفتح التطبيق قائمة التطبيقات ويضغط 1 2 3 4 5: في نافذة <b>وضع المطوّر</b> فعّله، واختر مربع <bdi>Host PC IP</bdi> بزر OK فيكتب التطبيق عنوان الهاتف أو الكمبيوتر، ثم OK، ثم أعد تشغيل التلفاز (اضغط مطولًا على زر التشغيل).</li>
 <li>يثبّت التطبيق صوفا تيوب، ثم يكرر الخطوة السابقة بالعنوان <bdi>127.0.0.1</bdi> (يحتاج إليه صوفا تيوب ليعمل)، ثم يفتحه.</li>
-<li>يثبّت التطبيق بنفسه حتى طرازات 2023 (<bdi>Tizen 7</bdi>). أما أجهزة <bdi>Samsung</bdi> من 2024 أو أحدث (<bdi>Tizen 8</bdi> أو أحدث) فلا تقبل إلا تطبيقًا موقّعًا لها بشهادة <bdi>Samsung</bdi> الخاصة بمالكها: يجهّز التطبيق وضع المطوّر ثم يرشدك إلى طريقة <a href="{inst}#samsung">Apps2Samsung</a>.</li>
+<li>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها (<bdi>Tizen 8</bdi> وأحدث) لا تقبل إلا تطبيقًا موقَّعًا لذلك التلفاز. يحصل التطبيق على شهادته من <bdi>Samsung</bdi>: اضغط <b>«تسجيل الدخول بحساب <bdi>Samsung</bdi>»</b> وسجّل الدخول مرة واحدة بحساب <bdi>Samsung</bdi> مجاني على صفحة <bdi>Samsung</bdi> نفسها (لا يرى صوفا تيوب كلمة المرور)، ثم أكّد أن الحساب حسابك. يوقّع التطبيق صوفا تيوب لهذا التلفاز ويثبّته. تبقى الشهادة على هاتفك أو الكمبيوتر، فلا تحتاج التحديثات إلى تسجيل الدخول مدة سنة؛ واحفظ «نسخة <bdi>Samsung</bdi> الاحتياطية» من «خيارات أخرى». وإن تعذّر شيء، يعرض التطبيق طريقة <a href="{inst}#samsung"><bdi>Apps2Samsung</bdi></a>.</li>
 </ol>
-<p class="meta">جُرِّبت هذه الطريقة من الكمبيوتر على أجهزة <bdi>Samsung</bdi> في مختبر <bdi>Samsung</bdi> للاختبار؛ ومن هاتف <bdi>Android</bdi> لم تُجرَّب بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</p></section>
+<p class="meta">جُرِّبت طريقة الشهادة على تلفاز <bdi>Samsung</bdi> حقيقي من 2024 (<bdi>Tizen 8</bdi>) في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: التثبيت، وجهاز التحكم من الهاتف، ومشاركة بدقة <bdi>1080p</bdi>، والعرض المباشر للشاشة كلها. وجُرِّبت طريقة التثبيت حتى 2023 من الكمبيوتر على أجهزة المختبر. ومن تطبيقَي الهاتف و<bdi>Windows</bdi> لم تُجرَّب بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</p></section>
 
 <h2>الخصوصية</h2>
 <ul>
@@ -207,7 +207,7 @@ def setup_page(lang, ver, L, url):
 <section class="tv-section" id="setup-lg">
 <h3>LG TV (webOS)</h3>
 <ol class="steps">
-<li>Press <b>YES</b> on the TV when it asks to allow Sofa Tube (once; the TV may call it Sofa Tube Setup).</li>
+<li>Press <b>YES</b> on the TV when it asks to allow Sofa Tube (once).</li>
 <li>The app opens the <b>Developer Mode</b> app (or its LG Content Store page, to install it). Sign in with your free LG developer account (made in a browser at <a href="https://webostv.developer.lge.com/">webostv.developer.lge.com</a>): select the field on the TV with OK and type in the app.</li>
 <li>Turn on <b>Dev Mode Status</b> (the TV restarts), then <b>Key Server</b>.</li>
 <li>Type the Passphrase the TV shows in the app: it installs Sofa Tube and Sofa Tube Phone itself and opens Sofa Tube.</li>
@@ -217,12 +217,12 @@ def setup_page(lang, ver, L, url):
 <section class="tv-section" id="setup-samsung">
 <h3>Samsung TV (Tizen)</h3>
 <ol class="steps">
-<li>Choose <b>Allow</b> on the TV when it asks about Sofa Tube (once; the TV may call it Sofa Tube Setup).</li>
+<li>Choose <b>Allow</b> on the TV when it asks about Sofa Tube (once).</li>
 <li>The app opens Apps and presses 1 2 3 4 5. In the <b>Developer mode</b> window switch it on, select the <b>Host PC IP</b> field with OK (the app types the phone's or computer's address), press OK and restart the TV (hold the Power button).</li>
 <li>The app installs Sofa Tube, repeats the step above with <b>127.0.0.1</b> (Sofa Tube needs it to start) and opens it.</li>
-<li>The app installs by itself up to the 2023 models (Tizen 7). Samsung TVs from 2024 on (Tizen 8 and newer) take only an app signed for them with the owner's Samsung certificate: the app prepares Developer mode, then points to the <a href="{inst}#samsung">Apps2Samsung route</a>.</li>
+<li>Samsung TVs from 2024 on (Tizen 8 and newer) take only an app signed for that TV. The app gets that certificate from Samsung: tap <b>Sign in with Samsung</b> and sign in once with a free Samsung account on Samsung's own page (Sofa Tube never sees the password), then confirm it is your account. The app signs Sofa Tube for this TV and installs it. The certificate stays on your phone or computer, so updates need no sign-in for a year; save a <b>Samsung backup</b> from More options. If a step fails, the app shows the <a href="{inst}#samsung">Apps2Samsung route</a>.</li>
 </ol>
-<p class="meta">This route was tried from a computer on Samsung TVs in Samsung's test lab; from an Android phone it is not yet tried on a real Samsung TV.</p></section>
+<p class="meta">The certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung's Remote Test Lab: install, the phone remote, a 1080p share and whole-screen live view. The route up to 2023 was tried from a computer on the lab's TVs. From the phone and Windows apps it is not yet tried on a real Samsung TV.</p></section>
 
 <h2>Privacy</h2>
 <ul>

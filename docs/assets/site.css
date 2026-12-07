@@ -153,7 +153,6 @@ main { display: block; padding-bottom: 40px; }
   .spot { grid-template-columns: 1fr; padding: 16px; }
   .phones.spot-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; margin: 0 auto; }
 }
-}
 .badge { display: inline-block; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: .9rem; font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 6px; }
 .btn {
@@ -276,11 +275,11 @@ th { color: var(--muted); font-weight: 700; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* the phone remote link in the menu (2026-11-14): stands out as an action */
-.nav a.nav-remote { border: 1px solid var(--orange); color: var(--orange); }
+.nav a.nav-remote { border: 1px solid var(--orange); color: var(--link); }
 .nav a.nav-remote:hover { background: var(--orange); color: var(--on-orange); }
 .spot .steps { margin: .4em 0 1em; }
 
-/* Share Sofa Tube (2026-12-07): share sheet or copy, plus WhatsApp; the status line keeps its height */
+/* Share Sofa Tube (2026-12-07): one button, the share sheet or copy; the status line keeps its height */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 6px 0 4px; }
 .share .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: .98rem; min-height: 44px; cursor: pointer; font-family: inherit; line-height: 1.3; }
 .share .share-ico { display: inline-flex; }
@@ -292,3 +291,46 @@ th { color: var(--muted); font-weight: 700; font-size: .95rem; }
 .site-foot .share .share-msg { color: var(--ink); }
 @media (max-width: 820px) { .hero.split .share { justify-content: center; } .hero.split .share-msg { text-align: center; } }
 @media print { .share { display: none; } }
+
+/* Home page, 2026-12-07 positioning: the promise as the h1, a real TV + phone picture, "One TV, everyone in the house" */
+.hero .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 .2em; font-family: 'Baloo Bhaijaan 2', 'Segoe UI', Tahoma, sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--heading); line-height: 1.2; }
+.hero .eyebrow img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.hero .eyebrow .alt { font-size: .85em; color: var(--muted); margin-inline-start: 6px; }
+.hero h1.headline { font-size: 2.45rem; line-height: 1.15; margin: .15em 0 .35em; text-wrap: balance; }
+html[lang="ar"] .hero h1.headline { line-height: 1.35; }
+.hero.split .pitch { font-size: 1.15rem; }
+.pills { list-style: none; padding: 0; margin: 12px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pills li { margin: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: .9rem; font-weight: 600; }
+.hero-media { position: relative; margin: 0 0 15%; }
+.hero-media img { display: block; box-shadow: 0 6px 24px rgba(31, 20, 13, .28); }
+.hero-media .tv { width: 84%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 6px solid #1F140D; background: #1F140D; }
+.hero-media .ph { position: absolute; inset-inline-end: 0; top: 18%; width: 27%; border-radius: 18px; border: 5px solid #1F140D; background: #1F140D; }
+@media (max-width: 820px) {
+  .hero h1.headline { font-size: 1.9rem; }
+  .hero .eyebrow, .hero.split .pills { justify-content: center; }
+  .hero-media { max-width: 520px; margin-inline: auto; }
+}
+.everyone { margin-top: 8px; }
+.everyone .lead { font-size: 1.1rem; max-width: 760px; }
+.chips { list-style: none; padding: 0; margin: 12px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { margin: 0; }
+.chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; }
+.chips a:hover { border-color: var(--orange); background: var(--surface-2); }
+.who-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.who { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 12px; }
+.who:target { border: 2px solid var(--orange); }
+.who .media { margin: 0; aspect-ratio: 16 / 9; background: #1F140D; overflow: hidden; display: flex; justify-content: center; }
+.who .media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.who .media.phone { background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 12px 0 0; }
+.who .media.phone img { width: 56%; max-width: 240px; height: auto; align-self: flex-start; flex: none; border-radius: 14px 14px 0 0; border: 4px solid #1F140D; border-bottom: 0; }
+.who .txt { padding: 14px 18px 16px; display: flex; flex-direction: column; flex: 1; }
+.who h3 { margin: 0 0 .45em; font-size: 1.22rem; }
+.who ul { padding-inline-start: 1.2em; margin: 0 0 .7em; }
+.who .meta { font-size: .9rem; }
+.who .more { margin: auto 0 0; padding-top: 4px; font-weight: 700; }
+.kicker { color: var(--link); }
+.spot h3 { margin: .9em 0 .3em; font-size: 1.25rem; }
+#away .phones, #install .phones { margin-top: 0; }
+.trust .card h3 { font-size: 1.1rem; }
+.phones.app-shots figure { width: 230px; }
+.phones.app-shots img { width: 230px; border-radius: 12px; box-shadow: var(--shadow); }

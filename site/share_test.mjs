@@ -1,7 +1,7 @@
 // The "Share Sofa Tube" button in headless Chromium, every path with a stand-in navigator.share /
 // canShare / clipboard: share with the picture, picture refused -> text, no file sharing -> text,
 // cancelled, no Web Share -> copy, copy refused -> textarea copy, nothing copies -> message.
-// Also: keyboard, no layout shift, no request leaves the site, the WhatsApp link, OG tags.
+// Also: keyboard, no layout shift, no request leaves the site, one button (no WhatsApp link), OG tags.
 // usage: PW=<playwright-core dir> CHROME=<chrome.exe> [SHOTS=<dir>] node site/share_test.mjs
 import { createRequire } from 'node:module';
 import http from 'node:http';
@@ -26,7 +26,13 @@ const server = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(r);
 });
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+// Chromium refuses its "unsafe" ports (ERR_UNSAFE_PORT); a random free port can be one of them (4045 was).
+const UNSAFE = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080]);
+for (;;) {
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  if (!UNSAFE.has(server.address().port)) break;
+  await new Promise((ok) => server.close(ok));
+}
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
 // stand-ins, set before the page's scripts; every call is logged in window.__log
@@ -105,7 +111,7 @@ for (const lang of ['en', 'ar']) {
   r = await run(lang, { share: 'none' }, '.share-foot');
   const c = r.log.find((x) => x[0] === 'clipboard');
   check(`${lang} no Web Share: copied text + link`, r.last === 'copied' && c && c[1].endsWith('\n' + url) && c[1].length > 100, r.log);
-  check(`${lang} no Web Share: says copied, no layout shift`, /WhatsApp/.test(r.msg) && r.shift === 0, [r.msg, r.shift]);
+  check(`${lang} no Web Share: says copied, no layout shift`, r.msg.trim().length > 5 && !/WhatsApp/.test(r.msg) && r.shift === 0, [r.msg, r.shift]);
   if (SHOTS) await r.page.locator('.share-foot').screenshot({ path: path.join(SHOTS, `copied-${lang}.png`) });
   await r.ctx.close();
   // 6. clipboard refused -> textarea copy
@@ -113,9 +119,9 @@ for (const lang of ['en', 'ar']) {
   const e6 = r.log.find((x) => x[0] === 'execCommand');
   check(`${lang} clipboard refused: textarea copy`, r.last === 'copied' && e6 && e6[1] === 'copy' && e6[2].endsWith(url), r.log);
   await r.ctx.close();
-  // 7. nothing copies -> a message pointing at WhatsApp
+  // 7. nothing copies -> a message with the address
   r = await run(lang, { share: 'none', clip: 'fail', exec: 'fail' });
-  check(`${lang} nothing copies: message`, r.last === 'nocopy' && /WhatsApp/.test(r.msg) && /sofatube\.github\.io/.test(r.msg), [r.last, r.msg]);
+  check(`${lang} nothing copies: message`, r.last === 'nocopy' &&/sofatube\.github\.io/.test(r.msg), [r.last, r.msg]);
   await r.ctx.close();
   // 8. keyboard: Tab to the button, Enter
   {
@@ -133,10 +139,9 @@ for (const lang of ['en', 'ar']) {
     await p.waitForFunction(() => document.querySelector('.share-hero').dataset.last, null, { timeout: 5000 }).catch(() => {});
     const last = await p.evaluate(() => document.querySelector('.share-hero').dataset.last);
     check(`${lang} keyboard: reached by Tab, focus ring, Enter works`, on && ring !== 'none' && last === 'copied', [on, ring, last]);
-    // the WhatsApp link: same text + link
-    const wa = await p.locator('.share-hero .share-wa').getAttribute('href');
-    const txt = decodeURIComponent(wa.split('?text=')[1]);
-    check(`${lang} WhatsApp link: text + link`, wa.startsWith('https://wa.me/?text=') && txt.endsWith('\n' + url), txt);
+    // one Share button per block: no separate WhatsApp link (owner 2026-12-07)
+    const extra = await p.evaluate(() => document.querySelectorAll('[data-share] a, a[href*="wa.me"]').length);
+    check(`${lang} one Share button, no WhatsApp link`, extra === 0, extra);
     check(`${lang} button is a real <button type=button>`, await p.evaluate(() => [...document.querySelectorAll('[data-share-btn]')].every((b) => b.tagName === 'BUTTON' && b.type === 'button')));
     await ctx.close();
   }
