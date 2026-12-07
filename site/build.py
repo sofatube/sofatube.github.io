@@ -1024,7 +1024,7 @@ def home(lang):
 <p class="eyebrow">تطبيق تلفاز العائلة</p>
 <h1 class="headline">كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني</h1>
 <p class="pitch">YouTube دون إعلانات، والهاتف جهاز تحكم، ومشاركة الشاشة، وقواعد للأطفال، ومساعدة من خارج المنزل. لأجهزة <bdi>Android TV</bdi> وتلفازات <bdi>Samsung</bdi> و<bdi>LG</bdi>.</p>
-<div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="#everyone">لمن هو؟</a></div>
+<div class="cta"><a class="btn" href="#install">التثبيت على تلفازك</a><a class="btn ghost" href="/ar/try/">جرّبه في المتصفح</a></div>
 <p class="tour"><a href="{tour}">▶ {VNAME['26'][2]} · <bdi>{video_len(lang, '26')}</bdi></a></p>
 <ul class="pills" aria-label="باختصار"><li>مجاني</li><li>مفتوح المصدر</li><li>دون حساب</li><li>التلفاز يسأل أولًا</li><li>بالعربية والإنجليزية</li><li>نسخة تجريبية <bdi>{VER}</bdi></li></ul>
 {share_block(lang, 'hero')}
@@ -1045,7 +1045,7 @@ def home(lang):
 <p class="eyebrow">The family TV app</p>
 <h1 class="headline">Everything your family wants from the TV, in one free app</h1>
 <p class="pitch">YouTube without ads, your phone as the remote, screen sharing, rules for the kids and help from away. For Android TV, Samsung and LG TVs.</p>
-<div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="#everyone">Who it’s for</a></div>
+<div class="cta"><a class="btn" href="#install">Install on your TV</a><a class="btn ghost" href="/try/">Try it in your browser</a></div>
 <p class="tour"><a href="{tour}">▶ {VNAME['26'][1]} · {video_len(lang, '26')}</a></p>
 <ul class="pills" aria-label="In short"><li>Free</li><li>Open source</li><li>No account</li><li>The TV asks first</li><li>English and Arabic</li><li>Test version {VER}</li></ul>
 {share_block(lang, 'hero')}
@@ -1954,7 +1954,7 @@ def not_found():
 '''
     (DOCS / '404.html').write_text(doc, encoding='utf-8', newline='\n')
     urls = [f'{SITE}{url(lang, s)}' for s, _, _ in PAGES for lang in ('en', 'ar')] + [f'{SITE}/testers/guide.html', f'{SITE}/remote/', f'{SITE}/setup/', f'{SITE}/ar/setup/', f'{SITE}/usb/', f'{SITE}/ar/usb/', f'{SITE}/news/', f'{SITE}/ar/news/',
-                                                                                       f'{SITE}/remote/away-help.html', f'{SITE}/help/']
+                                                                                       f'{SITE}/remote/away-help.html', f'{SITE}/help/', f'{SITE}/try/', f'{SITE}/ar/try/']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
     (DOCS / 'sitemap.xml').write_text(sm, encoding='utf-8', newline='\n')

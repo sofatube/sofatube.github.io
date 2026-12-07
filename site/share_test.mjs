@@ -164,7 +164,7 @@ for (const f of pages) {
   if (!ok) check(`OG ${path.relative(DOCS, f)}`, false, miss);
   else passed++;
 }
-check(`OG tags and share row on all ${made} built pages`, made === 22); // 11 pages in English and Arabic (family, features and sharing added 2026-12-07)
+check(`OG tags and share row on all ${made} built pages`, made === 24); // 12 pages in English and Arabic (family, features and sharing added 2026-12-07; try, the demo, 2026-12-07)
 
 // Every picture on every built page loads and is not black: each <img> is scrolled into view (lazy ones
 // load then), closed <details> are opened, and the picture is sampled on a small canvas.
