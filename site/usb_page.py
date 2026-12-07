@@ -53,7 +53,7 @@ def usb_page(lang, ver, L, url):
         return f'''{STYLE}
 <h1>التثبيت من هذا الكمبيوتر عبر USB</h1>
 <p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالكمبيوتر، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت Chrome أو Edge صوفا تيوب عبر كابل، دون Downloader ودون مفتاح «تثبيت التطبيقات غير المعروفة».</p>
-<div class="note" role="note"><p><b>طريقة جديدة في الإصدار <bdi>0.9.6</bdi>.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
+<div class="note" role="note"><p><b>لم تُجرَّب بعد على جهاز حقيقي.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="{setup}">تطبيق صوفا تيوب على الهاتف أو الكمبيوتر</a> أو <a href="{inst}">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">تحتاج هذه الصفحة إلى JavaScript.</p></noscript>
 
@@ -64,7 +64,7 @@ def usb_page(lang, ver, L, url):
 <div class="card"><h3><bdi>Nvidia Shield TV Pro</bdi> ‏(2019) و<bdi>Shield TV</bdi> ‏(2017)</h3>
 <p>كابل <bdi>USB-A</bdi> إلى <bdi>USB-A</bdi> بين الكمبيوتر وأحد منفذي USB في الجهاز (إن لم يظهر، فجرّب المنفذ الآخر). يبقى الجهاز موصولًا بكهربائه. جهاز <bdi>Shield TV</bdi> الأسطواني (2019) لا منفذ USB فيه.</p></div>
 <div class="card"><h3>التلفزيونات وأغلب الأجهزة الأخرى</h3>
-<p>منافذ USB في التلفزيونات (TCL وسوني وهايسنس وغيرها) وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالكمبيوتر بهذه الطريقة. استخدم <a href="{setup}">إعداد صوفا تيوب</a> أو <a href="{inst}">خطوات التثبيت</a>.</p></div>
+<p>منافذ USB في التلفزيونات (TCL وسوني وهايسنس وغيرها) وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالكمبيوتر بهذه الطريقة. استخدم <a href="{setup}">تطبيق صوفا تيوب على الهاتف أو الكمبيوتر</a> أو <a href="{inst}">خطوات التثبيت</a>.</p></div>
 </div>
 
 <h2>الخطوات</h2>
@@ -107,7 +107,7 @@ def usb_page(lang, ver, L, url):
     return f'''{STYLE}
 <h1>Install from this computer over USB</h1>
 <p class="lead">For Android TV boxes whose USB port can talk to a computer, such as Chromecast with Google TV and Nvidia Shield TV: Chrome or Edge installs Sofa Tube over a cable. No Downloader, no "Install unknown apps" switch.</p>
-<div class="note" role="note"><p><b>New in 0.9.6.</b> Tested with a simulated USB box and the Android TV emulator, not yet on a real Chromecast or Shield. If it does not work, use <a href="{setup}">Sofa Tube Setup</a> or <a href="{inst}">the Downloader way</a>, and tell us what happened.</p></div>
+<div class="note" role="note"><p><b>Not yet tried on a real box.</b> Tested with a simulated USB box and the Android TV emulator, not yet on a real Chromecast or Shield. If it does not work, use <a href="{setup}">the Sofa Tube app on your phone or computer</a> or <a href="{inst}">the Downloader way</a>, and tell us what happened.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">This page needs JavaScript.</p></noscript>
 
@@ -118,7 +118,7 @@ def usb_page(lang, ver, L, url):
 <div class="card"><h3>Nvidia Shield TV Pro (2019) and Shield TV (2017)</h3>
 <p>A USB-A to USB-A cable from the computer to one of the box's USB ports (if the box is not seen, try the other port). The box stays on its own power. The tube-shaped Shield TV (2019) has no USB port.</p></div>
 <div class="card"><h3>TV sets and most other boxes</h3>
-<p>The USB ports of TV sets (TCL, Sony, Hisense and others) and of most Fire TV devices cannot talk to a computer this way. Use <a href="{setup}">Sofa Tube Setup</a> or <a href="{inst}">the install steps</a>.</p></div>
+<p>The USB ports of TV sets (TCL, Sony, Hisense and others) and of most Fire TV devices cannot talk to a computer this way. Use <a href="{setup}">the Sofa Tube app on your phone or computer</a> or <a href="{inst}">the install steps</a>.</p></div>
 </div>
 
 <h2>Steps</h2>

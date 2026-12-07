@@ -4,13 +4,13 @@
 </h1>
 
 <p align="center">
-  A better YouTube app for your TV: no ads, real playback speed, PIN locks, kid mode, prayer times, and your phone as the remote for the whole TV.<br>
+  A better YouTube app for your TV: no ads, real playback speed, PIN locks, kid mode and prayer times. Your phone is the remote for the whole TV, and your phone's or computer's screen can show on the TV.<br>
   Android TV · Google TV · Fire TV · Samsung (2018 or newer) · LG webOS. English and Arabic. Free, no account.<br>
-  <b>Website: <a href="https://sofatube.github.io/">sofatube.github.io</a></b> · <a href="https://sofatube.github.io/setup/">Install with Sofa Tube Setup</a> · <a href="https://sofatube.github.io/remote/">Phone remote</a> · <a href="https://sofatube.github.io/news/">What's new</a>
+  <b>Website: <a href="https://sofatube.github.io/">sofatube.github.io</a></b> · <a href="https://sofatube.github.io/setup/">Install from your phone or computer</a> · <a href="https://sofatube.github.io/remote/">Phone remote</a> · <a href="https://sofatube.github.io/news/">Version history</a>
 </p>
 
 > [!NOTE]
-> **0.9.6 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested).
+> **0.9.7 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested).
 
 **[English](#english) · [العربية](#العربية)**
 
@@ -20,15 +20,18 @@
 
 ### What is Sofa Tube?
 
-Sofa Tube opens YouTube's own TV page and adds features on top: ad blocking and [SponsorBlock](https://sponsor.ajay.app/), playback speed 0.25×–3× with normal pitch, an app lock and a video lock with a PIN, kid mode (allowed hours, approved videos, break reminders), prayer times, night dim and screen off. English and Arabic.
+- **Watch YouTube your way:** Sofa Tube opens YouTube's own TV page and adds ad blocking and [SponsorBlock](https://sponsor.ajay.app/), playback speed 0.25×–3× with normal pitch, feed filters, My channels without an account, prayer times, night dim and screen off. English and Arabic.
+- **Your phone is the remote:** open [sofatube.github.io/remote](https://sofatube.github.io/remote/) (a web app, no app store), tap **Find my TV** and press OK on the TV. Five tabs: Watch · Remote · Show · Family · Settings. Parents can turn on control of the **whole TV**: other apps, inputs, volume, typing and a pointer.
+- **Show your screen on the TV:** an Android phone's screen (the Sofa Tube app for Android phones), a window or a screen from **Sofa Tube for Windows** (or the TV as an extra screen), or a tab in Chrome or Edge, plus photos and videos from the phone. The TV asks first and every share is encrypted. On Android TV and Samsung; off on LG until it is checked on a real LG TV.
+- **Family:** a PIN, app and video locks, kid mode (allowed hours, family-safe videos, break reminders), a daily TV time across every app, bedtime, and control from away on a parent's phone.
 
-Your phone becomes the remote: open [sofatube.github.io/remote](https://sofatube.github.io/remote/) (a web app, no app store), tap **Find my TV** and press OK on the TV. Parents can turn on control of the **whole TV** from the phone: other apps, inputs, volume, typing and a pointer. Screenshots and videos: [sofatube.github.io](https://sofatube.github.io/).
+Screenshots and videos: [sofatube.github.io](https://sofatube.github.io/).
 
 Remote: 🟩 **Green** opens the settings. No colour buttons? Use **★ Sofa Tube** in YouTube's sidebar or the ★ button in the player bar.
 
 ### Install: the easy way
 
-**[Sofa Tube Setup](https://sofatube.github.io/setup/)** installs Sofa Tube from a Windows or Mac computer or an Android phone on the same Wi-Fi, with nothing typed on the TV: it finds the TV and drives it with the TV maker's own remote protocol (Android TV / Google TV, LG, and Samsung up to 2022; on newer Samsung TVs it prepares the TV and points to Apps2Samsung). Android TV box with a USB port (Chromecast with Google TV, Nvidia Shield TV)? [Install over USB](https://sofatube.github.io/usb/) from Chrome or Edge.
+**[The Sofa Tube app](https://sofatube.github.io/setup/)** on an Android phone (`SofaTube-<ver>-AndroidPhone.apk`) or a Windows computer (`SofaTube-<ver>-Windows.exe`) installs Sofa Tube on the TV over the same Wi-Fi, with nothing typed on the TV (Add a TV → It doesn't have Sofa Tube yet; on a Mac, the install tool `SofaTubeSetup-<ver>-Mac.zip`): it finds the TV and drives it with the TV maker's own remote protocol (Android TV / Google TV, LG, and Samsung up to the 2023 models; on Samsung TVs from 2024 on it prepares the TV and points to Apps2Samsung). Android TV box with a USB port (Chromecast with Google TV, Nvidia Shield TV)? [Install over USB](https://sofatube.github.io/usb/) from Chrome or Edge.
 
 ### Or install it yourself: pick your TV
 
@@ -36,7 +39,7 @@ Short links (type them in the TV's **Downloader** app or on your phone):
 
 | Link                              | File                                                  |
 | --------------------------------- | ----------------------------------------------------- |
-| `sofatube.github.io/tv`       | Android TV / Google TV / Fire TV app (`.apk`, ~95 MB) |
+| `sofatube.github.io/tv`       | Sofa Tube Installer for Android TV / Google TV / Fire TV (`.apk`, small; it downloads the ~95 MB app and installs it) |
 | `sofatube.github.io/lg`       | LG main app (`.ipk`)                                  |
 | `sofatube.github.io/lg-phone` | LG _Sofa Tube Phone_ app (`.ipk`): install this one, it installs Sofa Tube |
 | `sofatube.github.io/samsung`  | Samsung app (`.wgt`, install with Apps2Samsung)      |
@@ -48,7 +51,7 @@ Short links (type them in the TV's **Downloader** app or on your phone):
    - **Android TV / Google TV:** Settings → Apps → Security & restrictions → Unknown sources → Downloader **on**. (Missing? Settings → System → About → press _Android TV OS build_ 7 times, then try again.)
    - **Fire TV:** Settings → My Fire TV → Developer options → Install unknown apps → Downloader **on**. (No Developer options? Settings → My Fire TV → About → press the device name 7 times.)
 3. Open Downloader, type **`sofatube.github.io/tv`**, press **Go**.
-4. When the download ends: **Install**, then **Open**.
+4. When the download ends: **Install**, then **Open**. This is **Sofa Tube Installer**: it downloads the full Sofa Tube, checks it and installs it. The first time, the TV says the installer may not install apps: choose **Settings**, turn on **Sofa Tube Installer**, press **Back**.
 
 Fallback: copy the `.apk` from the [release](https://github.com/sofatube/sofatube.github.io/releases/latest) to a USB stick and open it with a file manager on the TV.
 
@@ -75,18 +78,20 @@ Sofa Tube is its own app on the TV. You install it once with **Apps2Samsung** (f
 5. **TV:** **Apps → 1 2 3 4 5** again, **Host PC IP** = `127.0.0.1` (Arabic menus: `1.0.0.127`), restart the TV.
 6. **TV:** open **Sofa Tube** from Apps. If it says "One last step on the TV", follow it.
 
-Already use TizenBrew? Add the NPM module **`sofatube`** instead (Green → NPM). Voice search on Samsung: the phone page's **Search** tab (🎤). Full steps and troubleshooting: [sofatube.github.io/install](https://sofatube.github.io/install/#samsung).
+Already use TizenBrew? Add the NPM module **`sofatube`** instead (Green → NPM). Voice search on Samsung: the search on the phone page's **Watch** tab (🎤). Full steps and troubleshooting: [sofatube.github.io/install](https://sofatube.github.io/install/#samsung).
 
 ### What has been tested
 
-| TV                                | Status for 0.9.6                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| LG webOS                          | LG emulator (webOS 4), including installing Sofa Tube from the Sofa Tube Phone app; earlier versions on a real LG TV. |
-| Samsung app (`.wgt`)              | Real Samsung TVs in Samsung's Remote Test Lab (2025 QN80F, 2022 QB80, 2020 QT80) and a 2025 Q7F at home, installed with Apps2Samsung from an Android phone. Whole-TV control from the phone: newer Samsung TVs need a TV box, a computer at home or the parent's open phone page as a relay; the relay is not yet confirmed on a home TV. |
-| Samsung (TizenBrew, npm `sofatube`) | Samsung emulator only. **Never tried on a real Samsung TV.**                                           |
-| Android TV / Google TV            | Google TV emulator, and a 0.9.6 build on one real Android TV (TCL). **Other brands untested.** |
-| Fire TV                           | **Untested.**                                                                                          |
-| Install with webOS Dev Manager on a phone | **Not tried by us yet.**                                                                        |
+| TV | Status for 0.9.7 |
+| --- | --- |
+| Android TV / Google TV | The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. **Other brands untested.** |
+| Samsung app (`.wgt`) | During 0.9.7 development, real TVs in Samsung's Remote Test Lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV. **The final 0.9.7 build is not yet on a real Samsung TV.** Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home. |
+| Samsung (TizenBrew, npm `sofatube`) | Samsung emulator only. **Never tried on a real Samsung TV.** |
+| LG webOS | LG emulator (webOS 4), including installing Sofa Tube from the Sofa Tube Phone app; earlier versions on a real LG TV. **0.9.7 not yet on a real LG TV**, so screen sharing stays off on LG. |
+| Fire TV | **Untested.** |
+| Sofa Tube for Windows | One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer's sound in a share is not yet checked on a real TV. |
+| Sharing from an iPhone, a Mac or Linux | **Not tried yet.** |
+| Install with webOS Dev Manager on a phone | **Not tried by us yet.** |
 
 Please report what works and what does not: [open an issue](https://github.com/sofatube/sofatube.github.io/issues) or write to **sofatube.app@proton.me**.
 
@@ -98,15 +103,18 @@ Please report what works and what does not: [open an issue](https://github.com/s
 
 ### ما صوفا تيوب؟
 
-يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها ميزات: حجب الإعلانات و<a href="https://sponsor.ajay.app/">SponsorBlock</a>، وسرعة تشغيل من ‎0.25×‎ إلى ‎3×‎ بطبقة صوت طبيعية، وقفل التطبيق وقفل الفيديو برمز سري، ووضع الأطفال (ساعات مسموح بها، وفيديوهات موافق عليها، وتذكير بالاستراحة)، وأوقات الصلاة، والتعتيم الليلي وإطفاء الشاشة. بالعربية والإنجليزية.
+- **شاهد YouTube كما تريد:** يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها حجب الإعلانات و<a href="https://sponsor.ajay.app/">SponsorBlock</a>، وسرعة تشغيل من ‎0.25×‎ إلى ‎3×‎ بطبقة صوت طبيعية، وتصفية المحتوى، و«قنواتي» دون حساب، وأوقات الصلاة، والتعتيم الليلي وإطفاء الشاشة. بالعربية والإنجليزية.
+- **هاتفك جهاز التحكم:** افتح <a href="https://sofatube.github.io/remote/"><bdi>sofatube.github.io/remote</bdi></a> (تطبيق ويب، دون متجر تطبيقات)، واضغط **«ابحث عن التلفاز»**، ثم OK على التلفاز. خمسة تبويبات: المشاهدة · جهاز التحكم · العرض · العائلة · الإعدادات. ويمكن لأحد الوالدين تفعيل التحكم في **التلفاز كله**: التطبيقات الأخرى ومصادر الإدخال والصوت والكتابة والمؤشر.
+- **اعرض شاشتك على التلفاز:** شاشة هاتف <bdi>Android</bdi> (تطبيق صوفا تيوب لهواتف <bdi>Android</bdi>)، أو نافذة أو شاشة من **صوفا تيوب لنظام <bdi>Windows</bdi>** (أو التلفاز شاشةً إضافية)، أو علامة تبويب في Chrome أو Edge، والصور والفيديوهات من الهاتف. يسألك التلفاز أولًا، وكل مشاركة مشفّرة. على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>؛ ومتوقفة على LG إلى أن تُجرَّب على تلفاز LG حقيقي.
+- **العائلة:** الرمز السري، وقفل التطبيق والفيديو، ووضع الأطفال (الساعات المسموح بها، والفيديوهات الآمنة للعائلة، والتذكير بالاستراحة)، ووقت التلفاز اليومي في كل التطبيقات، ووقت النوم، والتحكم من خارج المنزل من هاتف أحد الوالدين.
 
-ويصبح هاتفك جهاز التحكم: افتح <a href="https://sofatube.github.io/remote/"><bdi>sofatube.github.io/remote</bdi></a> (تطبيق ويب، دون متجر تطبيقات)، واضغط **«ابحث عن التلفاز»**، ثم OK على التلفاز. ويمكن لأحد الوالدين تفعيل التحكم في **التلفاز كله** من الهاتف: التطبيقات الأخرى ومصادر الإدخال والصوت والكتابة والمؤشر. لقطات الشاشة والفيديوهات: <a href="https://sofatube.github.io/ar/"><bdi>sofatube.github.io/ar</bdi></a>.
+لقطات الشاشة والفيديوهات: <a href="https://sofatube.github.io/ar/"><bdi>sofatube.github.io/ar</bdi></a>.
 
 جهاز التحكم: الزر 🟩 **الأخضر** يفتح الإعدادات. لا توجد أزرار ملونة؟ استخدم **★ صوفا تيوب** في القائمة الجانبية لـYouTube أو زر ★ في شريط المشغل.
 
 ### التثبيت: أسهل طريقة
 
-**<a href="https://sofatube.github.io/ar/setup/">إعداد صوفا تيوب</a>** يثبّت صوفا تيوب من كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi> أو من هاتف <bdi>Android</bdi> متصل بشبكة الواي فاي نفسها، دون كتابة شيء على التلفاز: يجد التلفاز ويتحكم فيه بطريقة التحكم الخاصة بالشركة المصنّعة (<bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi> حتى طرازات 2022؛ وفي أجهزة <bdi>Samsung</bdi> الأحدث يجهّز التلفاز ويرشدك إلى <bdi>Apps2Samsung</bdi>). جهاز <bdi>Android TV</bdi> فيه منفذ USB (<bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>)؟ <a href="https://sofatube.github.io/ar/usb/">التثبيت عبر USB</a> من Chrome أو Edge.
+**<a href="https://sofatube.github.io/ar/setup/">تطبيق صوفا تيوب</a>** على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi> يثبّت صوفا تيوب على التلفاز عبر شبكة الواي فاي نفسها، دون كتابة شيء على التلفاز («إضافة تلفاز» ← «صوفا تيوب غير مثبّت عليه بعد»؛ وعلى <bdi>Mac</bdi> أداة التثبيت): يجد التلفاز ويتحكم فيه بطريقة التحكم الخاصة بالشركة المصنّعة (<bdi>Android TV</bdi> و<bdi>Google TV</bdi> وLG و<bdi>Samsung</bdi> حتى طرازات 2023؛ وفي أجهزة <bdi>Samsung</bdi> من 2024 فما بعد يجهّز التلفاز ويرشدك إلى <bdi>Apps2Samsung</bdi>). جهاز <bdi>Android TV</bdi> فيه منفذ USB (<bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>)؟ <a href="https://sofatube.github.io/ar/usb/">التثبيت عبر USB</a> من Chrome أو Edge.
 
 ### أو ثبّته بنفسك: اختر تلفازك
 
@@ -114,7 +122,7 @@ Please report what works and what does not: [open an issue](https://github.com/s
 
 | الرابط | الملف |
 | --- | --- |
-| <code dir="ltr">sofatube.github.io/tv</code> | تطبيق Android TV وGoogle TV وFire TV (ملف apk، نحو 95 ميغابايت) |
+| <code dir="ltr">sofatube.github.io/tv</code> | مثبّت صوفا تيوب لـAndroid TV وGoogle TV وFire TV (ملف apk صغير، ينزّل التطبيق بحجم نحو 95 ميغابايت ويثبّته) |
 | <code dir="ltr">sofatube.github.io/lg</code> | تطبيق LG الرئيسي (ملف ipk) |
 | <code dir="ltr">sofatube.github.io/lg-phone</code> | تطبيق <bdi>Sofa Tube Phone</bdi> لـLG (ملف ipk): ثبّته وحده، وهو يثبّت صوفا تيوب |
 | <code dir="ltr">sofatube.github.io/samsung</code> | تطبيق <bdi>Samsung</bdi> (ملف wgt، يُثبَّت بـ<bdi>Apps2Samsung</bdi>) |
@@ -126,7 +134,7 @@ Please report what works and what does not: [open an issue](https://github.com/s
    - **Android TV وGoogle TV:** <bdi>Settings → Apps → Security & restrictions → Unknown sources</bdi> ← فعّل Downloader. (غير موجود؟ <bdi>Settings → System → About</bdi> واضغط على <bdi>Android TV OS build</bdi> سبع مرات، ثم أعد المحاولة.)
    - **Fire TV:** <bdi>Settings → My Fire TV → Developer options → Install unknown apps</bdi> ← فعّل Downloader. (لا تظهر <bdi>Developer options</bdi>؟ <bdi>Settings → My Fire TV → About</bdi> واضغط على اسم الجهاز سبع مرات.)
 3. افتح Downloader واكتب <code dir="ltr">sofatube.github.io/tv</code> واضغط **Go**.
-4. بعد اكتمال التنزيل: **Install** (تثبيت) ثم **Open** (فتح).
+4. بعد اكتمال التنزيل: **Install** (تثبيت) ثم **Open** (فتح). هذا هو **مثبّت صوفا تيوب**: ينزّل صوفا تيوب الكامل ويفحصه ويثبّته. وفي المرة الأولى يقول التلفاز إن المثبّت لا يُسمح له بتثبيت التطبيقات: اختر **«الإعدادات»**، وفعّل **«مثبّت صوفا تيوب»**، واضغط **رجوع**.
 
 البديل: انسخ ملف apk من <a href="https://github.com/sofatube/sofatube.github.io/releases/latest">صفحة الإصدار</a> إلى ذاكرة USB وافتحه بمدير ملفات على التلفاز.
 
@@ -153,17 +161,19 @@ Please report what works and what does not: [open an issue](https://github.com/s
 5. **التلفاز:** <bdi>Apps → 1 2 3 4 5</bdi> مرة أخرى، و**<bdi>Host PC IP</bdi>** = <code dir="ltr">127.0.0.1</code> (القوائم العربية: <code dir="ltr">1.0.0.127</code>)، ثم أعد تشغيل التلفاز.
 6. **التلفاز:** افتح **صوفا تيوب** من «التطبيقات». إن ظهرت «خطوة أخيرة على التلفاز» فاتبعها.
 
-تستخدم TizenBrew؟ أضف وحدة <bdi>NPM</bdi> باسم <code dir="ltr">sofatube</code> بدلًا من ذلك (الأخضر ← <bdi>NPM</bdi>). البحث الصوتي في <bdi>Samsung</bdi>: تبويب **البحث** في صفحة الهاتف (🎤). الخطوات كاملة وحل المشكلات: <a href="https://sofatube.github.io/ar/install/#samsung"><bdi>sofatube.github.io/ar/install</bdi></a>.
+تستخدم TizenBrew؟ أضف وحدة <bdi>NPM</bdi> باسم <code dir="ltr">sofatube</code> بدلًا من ذلك (الأخضر ← <bdi>NPM</bdi>). البحث الصوتي في <bdi>Samsung</bdi>: البحث في تبويب **المشاهدة** في صفحة الهاتف (🎤). الخطوات كاملة وحل المشكلات: <a href="https://sofatube.github.io/ar/install/#samsung"><bdi>sofatube.github.io/ar/install</bdi></a>.
 
 ### ما الذي جُرِّب
 
-| التلفاز | الحالة في <bdi>0.9.6</bdi> |
+| التلفاز | الحالة في <bdi>0.9.7</bdi> |
 | --- | --- |
-| LG ‏(webOS) | محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب من تطبيق <bdi>Sofa Tube Phone</bdi>؛ والإصدارات السابقة على تلفاز LG حقيقي. |
-| تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>) | أجهزة تلفاز <bdi>Samsung</bdi> حقيقية في مختبر <bdi>Samsung</bdi> عن بُعد (<bdi>QN80F</bdi> من 2025 و<bdi>QB80</bdi> من 2022 و<bdi>QT80</bdi> من 2020) وجهاز <bdi>Q7F</bdi> من 2025 في المنزل، ثُبّت بـ<bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi>. التحكم في التلفاز كله من الهاتف: أجهزة <bdi>Samsung</bdi> الأحدث تحتاج إلى جهاز Android TV أو كمبيوتر في المنزل أو صفحة هاتف أحد الوالدين مفتوحة وسيطًا؛ ولم يُتأكَّد من الوسيط بعدُ على تلفاز في المنزل. |
+| Android TV وGoogle TV | أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. **لم يُجرَّب على الشركات الأخرى.** |
+| تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>) | أثناء تطوير <bdi>0.9.7</bdi>، أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز. **لم تُجرَّب نسخة <bdi>0.9.7</bdi> النهائية بعد على تلفاز <bdi>Samsung</bdi> حقيقي.** والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل. |
 | <bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>) | محاكي <bdi>Samsung</bdi> فقط. **لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.** |
-| Android TV وGoogle TV | محاكي Google TV، ونسخة من <bdi>0.9.6</bdi> على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL). **لم يُجرَّب على الشركات الأخرى.** |
+| LG ‏(webOS) | محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب من تطبيق <bdi>Sofa Tube Phone</bdi>؛ والإصدارات السابقة على تلفاز LG حقيقي. **لم يُجرَّب <bdi>0.9.7</bdi> بعد على تلفاز LG حقيقي**، ولهذا تبقى مشاركة الشاشة متوقفة على LG. |
 | Fire TV | **لم يُجرَّب.** |
+| صوفا تيوب لنظام <bdi>Windows</bdi> | كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي. |
+| المشاركة من آيفون أو <bdi>Mac</bdi> أو لينكس | **لم تُجرَّب بعد.** |
 | التثبيت بـwebOS Dev Manager من الهاتف | **لم نجرّبه بعد.** |
 
 أخبرنا بما نجح وما لم ينجح: <a href="https://github.com/sofatube/sofatube.github.io/issues">افتح بلاغًا (Issue)</a> أو راسلنا على <bdi>sofatube.app@proton.me</bdi>.
