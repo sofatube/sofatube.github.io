@@ -143,6 +143,7 @@ def setup_page(lang, ver, L, url):
 <li>فعّل <b>Dev Mode Status</b> (يُعاد تشغيل التلفاز)، ثم <b>Key Server</b>.</li>
 <li>اكتب في التطبيق عبارة المرور (Passphrase) الظاهرة على التلفاز: يثبّت التطبيق صوفا تيوب و«صوفا تيوب للهاتف» بنفسه ثم يفتحه.</li>
 </ol>
+<p class="meta">لم يُجرَّب بعد على تلفاز <bdi>LG</bdi> حقيقي (على المحاكي فقط). يحتاج <bdi>LG</bdi> إلى تطبيقين: صوفا تيوب و«صوفا تيوب للهاتف». وبعد إعادة تشغيل التلفاز تنتظر ميزات الاستخدام من خارج المنزل والعائلة حتى يعمل «صوفا تيوب للهاتف» من جديد.</p>
 {lg_pic(lang, L)}
 <p class="meta">لجلسة وضع المطوّر مدة تنتهي: <a href="{inst}#lg-update">كيف تبقى صالحة</a>.</p></section>
 <section class="tv-section" id="setup-samsung">
@@ -215,6 +216,7 @@ def setup_page(lang, ver, L, url):
 <li>Turn on <b>Dev Mode Status</b> (the TV restarts), then <b>Key Server</b>.</li>
 <li>Type the Passphrase the TV shows in the app: it installs Sofa Tube and Sofa Tube Phone itself and opens Sofa Tube.</li>
 </ol>
+<p class="meta">Not yet tried on a real LG TV (only the LG emulator). LG needs two apps: Sofa Tube and Sofa Tube Phone. After the TV restarts, the away and family features wait until Sofa Tube Phone runs again.</p>
 {lg_pic(lang, L)}
 <p class="meta">The Developer Mode session runs out: <a href="{inst}#lg-update">how to keep it</a>.</p></section>
 <section class="tv-section" id="setup-samsung">
