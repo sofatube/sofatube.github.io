@@ -10,7 +10,9 @@
  * window, and this window:
  *
  *   - buzzes only short (at most 200 ms, 6 parts), right after a tap, never
- *     more often than every 30 ms;
+ *     more often than every 30 ms; inside the Android app the app plays it
+ *     (stronger), and says when the phone's touch vibration is off, which
+ *     the page shows under "Vibrate on taps" (2026-12-08);
  *   - listens only right after a tap in the page (Chromium passes it up to
  *     this window), one at a time, 15 s at most, with its own "Listening…"
  *     bar and Stop, so a page can't listen unseen; the page gets the words
@@ -164,6 +166,35 @@
       /* the page says there is no speech here */
     }
   }
+  // is the phone's touch vibration off? (its own part: shimMain's size)
+  function shimBuzz(cfg) {
+    var N = cfg.n;
+    var up = window.parent;
+    function send(m) {
+      m.n = N;
+      up.postMessage(m, cfg.origin);
+    }
+    // true / false inside the app, null where nobody can know (24-pointer.js:
+    // the note under "Vibrate on taps")
+    var buzzAsks = [];
+    window.__ytxBuzzState = function (cb) {
+      if (typeof cb !== 'function' || buzzAsks.length >= 4) return;
+      buzzAsks.push(cb);
+      send({ kind: 'buzz-state' });
+    };
+    window.addEventListener('message', function (e) {
+      var m = e.data;
+      if (e.source !== up || !m || m.n !== N || m.kind !== 'buzz-state') return;
+      var off = m.off === true ? true : m.off === false ? false : null;
+      buzzAsks.splice(0).forEach(function (cb) {
+        try {
+          cb(off);
+        } catch {
+          /* the page's own */
+        }
+      });
+    });
+  }
   /* eslint-enable no-var */
 
   /* ---------------- the buzz ---------------- */
@@ -173,14 +204,28 @@
     const fine = ok(p) || (Array.isArray(p) && p.length <= 6 && p.every(ok));
     const ua = navigator.userActivation;
     const now = Date.now();
-    if (!fine || !navigator.vibrate || now - buzzAt < 30) return;
+    if (!fine || now - buzzAt < 30) return;
     if (ua && !ua.isActive) return;
+    // inside the Android app the app plays it: stronger, and it knows when
+    // the phone's setting keeps it away (Buzz.java, 2026-12-08)
+    if (appPort && appBuzz) {
+      buzzAt = now;
+      appPort.postMessage(JSON.stringify({ do: 'buzz', p }));
+      return;
+    }
+    if (!navigator.vibrate) return;
     buzzAt = now;
     try {
       navigator.vibrate(p);
     } catch {
       /* not on every phone */
     }
+  }
+  /** The frame asks whether the phone's touch vibration is off. */
+  function buzzState(me, f, live) {
+    const off = appPort && appBuzz ? appBuzzOff : null;
+    if (live() && f.contentWindow)
+      f.contentWindow.postMessage({ kind: 'buzz-state', n: me.n, off }, '*');
   }
 
   /* ------------- the app's recognizer (its hello's port) ------------- */
@@ -192,6 +237,8 @@
   let appSays = false;
   let appUps = false; // sends a video's bytes to the TV itself (tv-direct.js)
   let appConverts = false; // makes what the TV can't play playable (tv-convert.js)
+  let appBuzz = false; // plays the taps' buzz itself (Buzz.java)
+  let appBuzzOff = false; // ...and the phone's touch vibration is off
   let nextId = 1e9;
   const appEv = {};
   window.addEventListener('message', function (e) {
@@ -209,11 +256,17 @@
     appSays = d.can.indexOf('say') >= 0;
     appUps = d.can.indexOf('serve') >= 0;
     appConverts = d.can.indexOf('convert') >= 0;
+    appBuzz = d.can.indexOf('buzz') >= 0;
+    appBuzzOff = d.buzzOff === true;
     appPort.addEventListener('message', function (m) {
       let a;
       try {
         a = JSON.parse(m.data);
       } catch {
+        return;
+      }
+      if (a && a.kind === 'buzz-off') {
+        appBuzzOff = a.off === true; // back from the phone's settings
         return;
       }
       if (a && a.kind === 'back') {
@@ -475,6 +528,7 @@
   /** A message from the frame: true when it was one of these. */
   function msg(me, f, d, live) {
     if (d.kind === 'buzz') buzz(d.p);
+    else if (d.kind === 'buzz-state') buzzState(me, f, live);
     else if (d.kind === 'listen') ask(me, f, d, live);
     else if (d.kind === 'listen-stop') stop(d);
     else if (d.kind === 'share') {
@@ -517,6 +571,8 @@
       'function (cfg, caps) {(' +
       shimMain +
       ')(cfg, caps);(' +
+      shimBuzz +
+      ')(cfg);(' +
       (more ? more.shim : 'function () {}') +
       ')(cfg, caps);(' +
       (direct ? direct.shim : 'function () {}') +
