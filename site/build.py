@@ -8,6 +8,7 @@ import re
 import struct
 
 from setup_page import setup_page
+from guide_page import write_guide
 from usb_page import usb_page
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / 'docs'
@@ -1594,8 +1595,8 @@ def videos(lang):
 
 CHECK = [
     ('Basics', 'الأساسيات'),
-    (1, True, 'Installs and opens.', 'Sofa Tube appears in the apps list with the orange sofa icon and opens YouTube. Close it and open it again: still fine?',
-     'يُثبَّت ويُفتح.', 'يظهر صوفا تيوب في قائمة التطبيقات بأيقونة الأريكة البرتقالية ويفتح YouTube. أغلقه وافتحه مرة أخرى: هل ما زال يعمل؟', 'Android: ARM file · Samsung', '<bdi>Android</bdi>: ملف ARM · <bdi>Samsung</bdi>'),
+    (1, True, 'Installs and opens.', 'Install it with the Sofa Tube app on a phone or computer (sofatube.github.io/setup), or yourself (the Install page). Sofa Tube appears in the apps list with the orange sofa icon and opens YouTube. Close it and open it again: still fine?',
+     'يُثبَّت ويُفتح.', 'ثبّته بتطبيق صوفا تيوب على هاتف أو كمبيوتر (<bdi dir="ltr">sofatube.github.io/setup</bdi>)، أو بنفسك (صفحة التثبيت). يظهر صوفا تيوب في قائمة التطبيقات بأيقونة الأريكة البرتقالية ويفتح YouTube. أغلقه وافتحه مرة أخرى: هل ما زال يعمل؟', 'Samsung · LG', '<bdi>Samsung</bdi> · LG'),
     (2, False, 'Start screen.', 'Samsung · Android: logo pops in, play button pulses, “Sofa Tube / صوفا تيوب” rises in. Smooth, or jerky / skipped? (LG shows a still picture.)',
      'شاشة البداية.', '<bdi>Samsung</bdi> · <bdi>Android</bdi>: يظهر الشعار، ثم ينبض زر التشغيل، ثم يرتفع «Sofa Tube / صوفا تيوب». هل الحركة سلسة، أم متقطعة أو لا تظهر؟ (في LG صورة ثابتة.)', '', ''),
     (3, False, 'First-time setup.', 'On a new install it asks for language, PIN and kid mode. Easy to follow?',
@@ -1627,8 +1628,8 @@ CHECK = [
     (15, False, 'Kid mode and allowed hours.', 'Kids page: turn on Kid mode, set Allowed hours so that now is outside them: a lock screen appears. Extra time with the PIN works?',
      'وضع الأطفال والساعات المسموح بها.', 'صفحة الأطفال: فعّل وضع الأطفال، واضبط الساعات المسموح بها بحيث يكون الوقت الحالي خارجها: تظهر شاشة قفل. هل يعمل الوقت الإضافي بالرمز السري؟', '', ''),
     ('Phone, buttons, language', 'الهاتف والأزرار واللغة'),
-    (16, True, 'Settings from your phone.', 'LG: open the Sofa Tube Phone app. Samsung / Android: Settings → Phone remote (the first page). Scan the QR code with a real phone on the same Wi-Fi, change a setting: does the TV follow at once?',
-     'الإعدادات من الهاتف.', 'في LG: افتح تطبيق <bdi>Sofa Tube Phone</bdi>. في <bdi>Samsung</bdi> و<bdi>Android</bdi>: الإعدادات ← جهاز التحكم من الهاتف (أول صفحة). امسح رمز QR بهاتف حقيقي على شبكة الواي فاي نفسها، وغيّر إعدادًا: هل يتغيّر على التلفاز فورًا؟', 'Samsung: most important', '<bdi>Samsung</bdi>: الأهم'),
+    (16, True, 'Your phone as the remote.', 'On the TV: Settings → Phone remote, or ★ → Connect phone (on LG also the Sofa Tube Phone app). Scan the code with a phone on the same Wi-Fi: the page opens on Watch, with the tabs Watch, Remote, Show, Family and Settings. Change a setting: does the TV follow at once?',
+     'هاتفك جهاز التحكم.', 'على التلفاز: الإعدادات ← جهاز التحكم من الهاتف، أو ★ ← توصيل الهاتف (وفي LG أيضًا تطبيق <bdi>Sofa Tube Phone</bdi>). امسح الرمز بهاتف على شبكة الواي فاي نفسها: تُفتح الصفحة على «المشاهدة»، وفيها الأقسام: المشاهدة، وجهاز التحكم، والعرض، والعائلة، والإعدادات. غيّر إعدادًا: هل يتغيّر على التلفاز فورًا؟', 'Samsung · LG: most important', '<bdi>Samsung</bdi> · LG: الأهم'),
     (17, False, 'Learned buttons.', 'Remote buttons → Learned buttons → Learn a button, press a button you never use (e.g. a media key), pick an action, then try it while watching. Which buttons were refused?',
      'الأزرار المخصّصة.', 'أزرار جهاز التحكم ← أزرار مخصّصة ← تخصيص زر، واضغط زرًّا لا تستخدمه (مثل أحد أزرار الوسائط)، واختر إجراءً، ثم جرّبه أثناء المشاهدة. ما الأزرار التي رُفضت؟', '', ''),
     (18, False, 'Arabic.', 'Backup and about → Language → العربية. Text right-to-left, letters joined, nothing cut off, font easy to read from the sofa?',
@@ -1639,6 +1640,13 @@ CHECK = [
      'التعتيم الليلي وإطفاء الشاشة.', 'مظهر الفيديو: يُعتِّم التعتيم الليلي الصورة. وإطفاء الشاشة (من قائمة الإجراءات) يُبقي الصوت، ويعيد أي زر الصورة.', '', ''),
     (21, False, 'An evening of normal use.', 'Any freeze, black screen, crash, or the app closing by itself? After the TV wakes from standby, does the video come back?',
      'سهرة استخدام عادي.', 'هل حدث تجمّد أو شاشة سوداء أو انهيار أو إغلاق ذاتي للتطبيق؟ بعد خروج التلفاز من وضع الاستعداد، هل يعود الفيديو؟', '', ''),
+    ('Sharing', 'المشاركة'),
+    (22, True, 'Share a phone’s screen.', 'In the Sofa Tube app on an Android phone: Show → Share this phone’s screen. Is the picture on the TV smooth and sharp? Stop it from the phone.',
+     'مشاركة شاشة الهاتف.', 'في تطبيق صوفا تيوب على هاتف <bdi>Android</bdi>: العرض ← مشاركة شاشة هذا الهاتف. هل الصورة على التلفاز سلسة وواضحة؟ أوقفها من الهاتف.', 'Samsung · Android', '<bdi>Samsung</bdi> · <bdi>Android</bdi>'),
+    (23, True, 'Share a computer’s screen.', 'Sofa Tube for Windows, or Chrome or Edge on any computer (sofatube.github.io/remote): Show → Share screen. Does it keep up for 10 minutes, with sound?',
+     'مشاركة شاشة الكمبيوتر.', 'صوفا تيوب لنظام <bdi>Windows</bdi>، أو Chrome أو Edge على أي كمبيوتر (<bdi dir="ltr">sofatube.github.io/remote</bdi>): العرض ← مشاركة الشاشة. هل تستمر 10 دقائق دون تأخّر، ومعها الصوت؟', 'Samsung · Android', '<bdi>Samsung</bdi> · <bdi>Android</bdi>'),
+    (24, False, 'Send a video from the phone.', 'In YouTube on an Android phone: Share → Sofa Tube. The video plays on the TV.',
+     'إرسال فيديو من الهاتف.', 'في YouTube على هاتف <bdi>Android</bdi>: «مشاركة» ← <bdi>Sofa Tube</bdi>. يُشغَّل الفيديو على التلفاز.', '', ''),
 ]
 
 
@@ -2013,6 +2021,7 @@ def main():
              L(lang, 'What each Sofa Tube version added, newest first.', 'ما أضافه كل إصدار من صوفا تيوب، الأحدث أولًا.'), news(lang))
         page(lang, 'faq/', L(lang, 'FAQ', 'الأسئلة الشائعة'),
              L(lang, 'Sofa Tube questions: which TVs, cost, updates, privacy, troubleshooting.', 'أسئلة شائعة عن صوفا تيوب: الأجهزة المدعومة، والتكلفة، والتحديث، والخصوصية، وحل المشكلات.'), faq(lang) + trust(lang))
+    write_guide(DOCS, VER, MAIL, ISSUES, CHECK, STATUS)
     not_found()
 
 

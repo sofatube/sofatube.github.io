@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofa Tube Tester Guide</title>
+<title>Sofa Tube Tester Guide · 0.9.7</title>
 <style>
 @font-face {
   font-family: 'Baloo Bhaijaan 2';
@@ -183,15 +183,14 @@ bdi { unicode-bidi: isolate; }
   .form td.l { width: 50%; }
   .sheet + .sheet { margin-top: 28px; }
 }
+
+.status { width: 100%; border-collapse: collapse; } .status td { vertical-align: top; width: 50%; font-weight: 400; padding: 4pt 5pt; border-bottom: 1px solid var(--line); } .status .how { display: block; }
 </style>
 </head>
 <body>
 <div class="wrap">
-
-<!-- ============ 1. WELCOME ============ -->
 <section class="sheet cover">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="scale(0.941176) translate(-82 -82)">
   <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
   <g fill="#93441A">
@@ -207,105 +206,40 @@ bdi { unicode-bidi: isolate; }
   <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
   </g>
 </svg>
-
-    <div class="t">
-      <div class="brand" style="font-size:13pt">Tester kit · 0.9.3</div>
-      <h1>Sofa Tube</h1>
-      <div class="sub">Tester guide and checklist</div>
-    </div>
-    <div class="t t-ar" dir="rtl">
-      <div class="brand" style="font-size:13pt">حقيبة المجرّب · <bdi dir="ltr">0.9.3</bdi></div>
-      <h1>صوفا تيوب</h1>
-      <div class="sub">دليل التجربة وقائمة الفحص</div>
-    </div>
-  </div>
-
-  <div class="duo">
-    <div class="col en">
-      <h2>Thank you for testing!</h2>
-      <p><b>Sofa Tube</b> is a better YouTube app for your TV: no ads, real playback speed, PIN locks, kid mode, prayer times and settings from your phone. It opens YouTube's own TV page and adds these features on top. Files and steps: <span class="file">github.com/sofatube/sofatube.github.io</span></p>
-      <div class="box warn">
-        <b>This is a test version.</b> Some parts have only been tried on TV <i>emulators</i> (software copies of a TV), never on a real TV. That is exactly why we need you. Nothing here can harm your TV; at worst a feature does not work.
-      </div>
-      <h3>What's in it</h3>
-      <ul>
-        <li>Works on <b>LG</b>, <b>Samsung</b> and <b>Android TV / Google TV / Fire TV</b>, with an animated start screen.</li>
-        <li><b>★ Sofa Tube</b> in YouTube's player bar, sidebar and Settings page, for remotes without colour buttons.</li>
-        <li>PIN keypad (arrows and OK); while watching, ★ offers <b>Jump to 0%–90%</b> and the <b>Chapters list</b>.</li>
-        <li><b>New in 0.9.3:</b> the settings open on <b>Phone remote</b>: scan its QR code and your phone is a full remote (TV volume, touchpad, your own buttons, search).</li>
-        <li><b>Whole TV</b> from the phone (parents only, turned on at the TV): home screen, other apps, typing, air mouse. On Android phones, YouTube's <b>Share → Sofa Tube</b> plays a video on the TV.</li>
-        <li>Also: first-time setup, Action menu, learned buttons, prayer times, night dim and kid profiles.</li>
-      </ul>
-    </div>
-    <div class="col ar" dir="rtl" lang="ar">
-      <h2>شكرًا لمساعدتك في التجربة!</h2>
-      <p><b>صوفا تيوب</b> تطبيق YouTube أفضل لتلفازك: دون إعلانات، وبسرعة تشغيل حقيقية، وقفل بالرمز السري، ووضع للأطفال، وأوقات الصلاة، وإعدادات من هاتفك. يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها هذه الميزات. الملفات والخطوات: <span class="file" dir="ltr">github.com/sofatube/sofatube.github.io</span></p>
-      <div class="box warn">
-        <b>هذه نسخة تجريبية.</b> بعض أجزائها جُرِّبت على <i>محاكيات</i> فقط (نسخ برمجية من التلفاز)، ولم تُجرَّب على تلفاز حقيقي بعد، ولهذا نحتاج إليك. لا شيء هنا يضر بالتلفاز؛ أسوأ ما قد يحدث أن ميزة ما لا تعمل.
-      </div>
-      <h3>ما فيه</h3>
-      <ul>
-        <li>يعمل على تلفاز <b>LG</b> و<b>سامسونج</b> وأجهزة <b>Android TV وGoogle TV وFire TV</b>، مع شاشة بداية متحركة.</li>
-        <li><b>★ صوفا تيوب</b> في شريط المشغل والقائمة الجانبية وصفحة إعدادات YouTube، لأجهزة التحكم التي ليس فيها أزرار ملونة.</li>
-        <li>لوحة الرمز السري (بالأسهم وOK)؛ وأثناء المشاهدة يعرض ★ <b>«الانتقال إلى موضع في الفيديو»</b> (0%–90%) و<b>«قائمة الفصول»</b>.</li>
-        <li><b>الجديد في <bdi>0.9.3</bdi>:</b> تُفتح الإعدادات على صفحة <b>«جهاز التحكم من الهاتف»</b>: امسح رمز QR فيها فيصبح هاتفك جهاز تحكم كاملًا (صوت التلفاز، ولوحة اللمس، و«أزراري»، والبحث).</li>
-        <li><b>التحكم في التلفاز كله</b> من الهاتف (لولي الأمر فقط، ويُفعَّل من التلفاز): الشاشة الرئيسية والتطبيقات الأخرى والكتابة والماوس الهوائي. وعلى هواتف <bdi>Android</bdi>: «مشاركة» ← <b>Sofa Tube</b> في YouTube يشغّل الفيديو على التلفاز.</li>
-        <li>وأيضًا: الإعداد الأول، وقائمة الإجراءات، والأزرار المخصّصة، وأوقات الصلاة، والتعتيم الليلي، وملفات الأطفال.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="box note" style="margin-top:4pt">
-    <table class="files">
-      <tr><th>Your TV</th><th>Easiest way · link</th><th class="ar" dir="rtl">تلفازك وأسهل طريقة</th></tr>
-      <tr>
-        <td><b>Android TV</b> · Google TV · Fire TV</td>
-        <td><b>Downloader</b> app on the TV: <span class="file">sofatube.github.io/tv</span></td>
-        <td class="ar" dir="rtl"><b><bdi>Android</bdi></b>: تطبيق <bdi>Downloader</bdi> على التلفاز: <span class="file" dir="ltr">sofatube.github.io/tv</span></td>
-      </tr>
-      <tr>
-        <td><b>LG</b> (webOS)</td>
-        <td>Android phone + <b>webOS Dev Manager</b>: <span class="file">sofatube.github.io/lg</span>, <span class="file">sofatube.github.io/lg-phone</span></td>
-        <td class="ar" dir="rtl"><b>LG</b>: هاتف <bdi>Android</bdi> مع <bdi>webOS Dev Manager</bdi>: <span class="file" dir="ltr">sofatube.github.io/lg</span> و<span class="file" dir="ltr">sofatube.github.io/lg-phone</span></td>
-      </tr>
-      <tr>
-        <td><b>Samsung</b> (Tizen)</td>
-        <td>Computer once for <b>TizenBrew</b>, then NPM module <b>sofatube</b></td>
-        <td class="ar" dir="rtl"><b>سامسونج</b>: كمبيوتر مرة واحدة لـ<bdi>TizenBrew</bdi>، ثم وحدة <b dir="ltr">sofatube</b></td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="duo">
-    <div class="col en box">
-      <h3>Remote buttons</h3>
-      <div class="keys">
-        <span><span class="key k-g"></span><b>Green</b> settings</span>
-        <span><span class="key k-r"></span><b>Red</b> speed (while watching)</span>
-        <span><span class="key k-y"></span><b>Yellow</b> Action menu</span>
-        <span><span class="key k-b"></span><b>Blue</b> audio only</span>
-      </div>
-      <p style="margin-top:4pt"><b>1–9</b> jump to 10%–90%, <b>0</b> back to start · <b>CH+ / CH−</b> next / previous chapter · <b>hold</b> a colour button: what every button does.</p>
-      <p><b>No colour buttons?</b> Use <b>★ Sofa Tube</b> in YouTube's sidebar, the <b>★</b> button in the player bar, or <b>Sofa Tube</b> at the top of YouTube's Settings page.</p>
-    </div>
-    <div class="col ar box" dir="rtl" lang="ar">
-      <h3>أزرار جهاز التحكم</h3>
-      <div class="keys">
-        <span><span class="key k-g"></span><b>الأخضر</b> الإعدادات</span>
-        <span><span class="key k-r"></span><b>الأحمر</b> السرعة (أثناء المشاهدة)</span>
-        <span><span class="key k-y"></span><b>الأصفر</b> قائمة الإجراءات</span>
-        <span><span class="key k-b"></span><b>الأزرق</b> وضع الصوت فقط</span>
-      </div>
-      <p style="margin-top:4pt">أزرار الأرقام من <b>1</b> إلى <b>9</b>: الانتقال إلى نقطة من 10% إلى 90%، و<b>0</b>: العودة إلى البداية · زرّا القنوات (<bdi dir="ltr">CH</bdi>): الفصل التالي أو السابق · <b>اضغط مطولًا</b> على زر ملوّن لترى عمل كل زر.</p>
-      <p><b>لا توجد أزرار ملونة؟</b> استخدم <b>★ صوفا تيوب</b> في القائمة الجانبية لـYouTube، أو زر <b>★</b> في شريط المشغل، أو <b>صوفا تيوب</b> أعلى صفحة إعدادات YouTube.</p>
-    </div>
-  </div>
+<div class="t"><div class="brand" style="font-size:13pt">Tester kit · 0.9.7</div><h1>Sofa Tube</h1></div><div class="t t-ar" dir="rtl"><div class="brand" style="font-size:13pt">حقيبة المجرّب · <bdi dir="ltr">0.9.7</bdi></div><h1>صوفا تيوب</h1></div></div>
+<div class="duo">
+<div class="col en">
+<h2>Thank you for testing!</h2>
+<p><b>Sofa Tube</b> is the family TV app: YouTube on the TV without ads, with PIN locks, kid mode and prayer times, your phone as the remote, and the screens of your phones and computers on the TV. It opens YouTube's own TV page and adds these features on top.</p>
+<div class="box warn"><b>This is a test version.</b> Some parts have only been tried on TV <i>emulators</i> (software copies of a TV), never on a real TV. That is exactly why we need you. Nothing here can harm your TV; at worst a feature does not work.</div>
+<h3>In this guide</h3>
+<ul><li>How to install it on your TV (one page).</li><li>The checklist: 24 short tests. Skip what you cannot try.</li><li>The report page to send back.</li><li>What we have tested so far, on the last page.</li></ul>
+</div>
+<div class="col ar" dir="rtl" lang="ar">
+<h2>شكرًا لمساعدتك في التجربة!</h2>
+<p><b>صوفا تيوب</b> تطبيق التلفاز للعائلة: YouTube على التلفاز دون إعلانات، مع القفل بالرمز السري ووضع الأطفال وأوقات الصلاة، وهاتفك جهاز تحكم، وشاشات هواتفك وأجهزة الكمبيوتر على التلفاز. يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها هذه الميزات.</p>
+<div class="box warn"><b>هذه نسخة تجريبية.</b> بعض أجزائها جُرِّبت على <i>محاكيات</i> فقط (نسخ برمجية من التلفاز)، ولم تُجرَّب على تلفاز حقيقي بعد، ولهذا نحتاج إليك. لا شيء هنا يضر بالتلفاز؛ أسوأ ما قد يحدث أن ميزة ما لا تعمل.</div>
+<h3>في هذا الدليل</h3>
+<ul><li>طريقة التثبيت على تلفازك (صفحة واحدة).</li><li>قائمة الفحص: <bdi>24</bdi> اختبارًا قصيرًا. تجاوز ما لا تستطيع تجربته.</li><li>صفحة التقرير لترسلها إلينا.</li><li>ما جرّبناه حتى الآن، في الصفحة الأخيرة.</li></ul>
+</div>
+</div>
+<div class="duo">
+<div class="col en box">
+<h3>Remote buttons</h3>
+<div class="keys"><span><span class="key k-g"></span><b>Green</b> settings</span><span><span class="key k-r"></span><b>Red</b> speed (while watching)</span><span><span class="key k-y"></span><b>Yellow</b> Action menu</span><span><span class="key k-b"></span><b>Blue</b> audio only</span></div>
+<p style="margin-top:4pt"><b>1–9</b> jump to 10%–90%, <b>0</b> back to start · <b>CH+ / CH−</b> next / previous chapter · <b>hold</b> a colour button: what every button does.</p>
+<p><b>No colour buttons?</b> Use <b>★ Sofa Tube</b> in YouTube's sidebar, the <b>★</b> button in the player bar, or <b>Sofa Tube</b> at the top of YouTube's Settings page.</p>
+</div>
+<div class="col ar box" dir="rtl" lang="ar">
+<h3>أزرار جهاز التحكم</h3>
+<div class="keys"><span><span class="key k-g"></span><b>الأخضر</b> الإعدادات</span><span><span class="key k-r"></span><b>الأحمر</b> السرعة (أثناء المشاهدة)</span><span><span class="key k-y"></span><b>الأصفر</b> قائمة الإجراءات</span><span><span class="key k-b"></span><b>الأزرق</b> وضع الصوت فقط</span></div>
+<p style="margin-top:4pt">أزرار الأرقام من <b>1</b> إلى <b>9</b>: الانتقال إلى نقطة من 10% إلى 90%، و<b>0</b>: العودة إلى البداية · زرّا القنوات (<bdi dir="ltr">CH</bdi>): الفصل التالي أو السابق · <b>اضغط مطولًا</b> على زر ملوّن لترى عمل كل زر.</p>
+<p><b>لا توجد أزرار ملونة؟</b> استخدم <b>★ صوفا تيوب</b> في القائمة الجانبية لـYouTube، أو زر <b>★</b> في شريط المشغل، أو <b>صوفا تيوب</b> أعلى صفحة إعدادات YouTube.</p>
+</div>
+</div>
 </section>
-
-<!-- ============ 2. ANDROID ============ -->
 <section class="sheet inst">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="scale(0.941176) translate(-82 -82)">
   <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
   <g fill="#93441A">
@@ -321,260 +255,34 @@ bdi { unicode-bidi: isolate; }
   <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
   </g>
 </svg>
-
-    <div class="t"><div class="brand">Install</div><h2>Android TV · Google TV · Fire TV</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">التثبيت</div><h2><bdi>Android</bdi>: <bdi>Android TV</bdi> و<bdi>Google TV</bdi> و<bdi>Fire TV</bdi></h2></div>
-  </div>
-  <div class="duo">
-    <div class="col en">
-      <div class="box warn">
-        <span class="status">Status:</span> tried on a Google TV <i>emulator</i>, and test builds on <b>one real Android TV (TCL)</b>. Other brands and Fire TV are untested. If it does not install or open at all, that is an important result: tell us.
-      </div>
-      <div class="box">
-        <h3>You need</h3>
-        <ul>
-          <li>An Android TV, Google TV or Fire TV device (TV, stick or box) with internet. <b>No computer.</b></li>
-          <li>About 200 MB free space (the app is 95 MB). It runs next to the normal YouTube app.</li>
-          <li>If <b>TizenTube Cobalt</b> is installed, uninstall it first (both use the same phone-link port).</li>
-        </ul>
-      </div>
-      <h3>Easiest: the Downloader app (no computer)</h3>
-      <ol>
-        <li>On the TV, open the app store (<b>Google Play</b>, or the <b>Appstore</b> on Fire TV), search <b>Downloader</b> (by <b>AFTVnews</b>, orange icon) and install it.</li>
-        <li>Allow Downloader to <b>install unknown apps</b>:
-          <br><b>Android TV / Google TV:</b> Settings → Apps → Security &amp; restrictions → Unknown sources → <b>Downloader</b> on. Not there? Settings → System → About → press <i>Android TV OS build</i> 7 times, then try again. (Names differ a little by brand.)
-          <br><b>Fire TV:</b> Settings → My Fire TV → Developer options → Install unknown apps → <b>Downloader</b> on. No Developer options? Settings → My Fire TV → About → press the device name 7 times.</li>
-        <li>Open Downloader (allow its storage request), select the address box and type:<br><span class="file" style="font-size:11pt">sofatube.github.io/tv</span> then press <b>Go</b>.</li>
-        <li>When the download ends, choose <b>Install</b>, then <b>Open</b>. Downloader then offers to delete the downloaded file: <b>Delete</b> saves space.</li>
-      </ol>
-      <h3>Fallback: USB stick (needs a computer)</h3>
-      <p>Copy the <code>.apk</code> (kit folder <i>Android-TV</i>) to a USB stick, open it on the TV with a file manager app, allow that app to install unknown apps, then Install, Open.</p>
-      <div class="box note">
-        <h3>Good to know</h3>
-        <ul>
-          <li>The first start may reload YouTube once; that is normal. Most Android remotes have <b>no colour buttons</b>: use <b>★ Sofa Tube</b> in YouTube's sidebar or the <b>★</b> button in the player bar.</li>
-          <li>Phone settings need no extra app here: Settings → <b>Phone remote</b> (the first page), or ★ → <b>Connect phone</b>.</li>
-          <li>Updates: install the new <code>.apk</code> over this one the same way; settings stay.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col ar" dir="rtl" lang="ar">
-      <div class="box warn">
-        <span class="status">الحالة:</span> جُرِّب على <i>محاكي</i> <bdi>Google TV</bdi>، وجُرِّبت نسخ تجريبية منه على <b>تلفاز <bdi>Android</bdi> حقيقي واحد (TCL)</b>. لم يُجرَّب على الشركات الأخرى ولا على <bdi>Fire TV</bdi>. إذا لم يُثبَّت أو لم يُفتح أصلًا فهذه نتيجة مهمة: أخبرنا بها.
-      </div>
-      <div class="box">
-        <h3>ما تحتاج إليه</h3>
-        <ul>
-          <li>جهاز <bdi>Android TV</bdi> أو <bdi>Google TV</bdi> أو <bdi>Fire TV</bdi> (تلفاز أو عصا أو صندوق) متصل بالإنترنت. <b>دون كمبيوتر.</b></li>
-          <li>مساحة فارغة نحو 200 ميغابايت (حجم التطبيق نحو 95 ميغابايت). يعمل بجانب تطبيق YouTube العادي.</li>
-          <li>إذا كان <b><bdi>TizenTube Cobalt</bdi></b> مثبّتًا فاحذفه أولًا (يستخدم التطبيقان منفذ الاتصال بالهاتف نفسه).</li>
-        </ul>
-      </div>
-      <h3>الأسهل: تطبيق <bdi>Downloader</bdi> (دون كمبيوتر)</h3>
-      <ol>
-        <li>على التلفاز، افتح متجر التطبيقات (<bdi>Google Play</bdi>، أو <bdi>Appstore</bdi> في <bdi>Fire TV</bdi>)، وابحث عن <b><bdi>Downloader</bdi></b> (من <bdi>AFTVnews</bdi>، أيقونة برتقالية) وثبّته.</li>
-        <li>اسمح لـ<bdi>Downloader</bdi> <b>بتثبيت التطبيقات غير المعروفة</b>:
-          <br><b><bdi>Android TV</bdi> و<bdi>Google TV</bdi>:</b> <bdi>Settings</bdi> ← <bdi>Apps</bdi> ← <bdi>Security &amp; restrictions</bdi> ← <bdi>Unknown sources</bdi> ← فعّل <bdi>Downloader</bdi>. غير موجود؟ <bdi>Settings</bdi> ← <bdi>System</bdi> ← <bdi>About</bdi> واضغط على <bdi>Android TV OS build</bdi> سبع مرات، ثم أعد المحاولة. (تختلف الأسماء قليلًا حسب الشركة.)
-          <br><b><bdi>Fire TV</bdi>:</b> <bdi>Settings</bdi> ← <bdi>My Fire TV</bdi> ← <bdi>Developer options</bdi> ← <bdi>Install unknown apps</bdi> ← فعّل <bdi>Downloader</bdi>. لا تظهر <bdi>Developer options</bdi>؟ <bdi>Settings</bdi> ← <bdi>My Fire TV</bdi> ← <bdi>About</bdi> واضغط على اسم الجهاز سبع مرات.</li>
-        <li>افتح <bdi>Downloader</bdi> (واسمح له بالوصول إلى التخزين)، واختر خانة العنوان واكتب:<br><span class="file" dir="ltr" style="font-size:11pt">sofatube.github.io/tv</span> ثم اضغط <b><bdi>Go</bdi></b>.</li>
-        <li>بعد اكتمال التنزيل اختر <b><bdi>Install</bdi></b> (تثبيت)، ثم <b><bdi>Open</bdi></b> (فتح). ثم يعرض <bdi>Downloader</bdi> حذف الملف المنزَّل: <b><bdi>Delete</bdi></b> يوفّر المساحة.</li>
-      </ol>
-      <h3>البديل: ذاكرة USB (تحتاج إلى كمبيوتر)</h3>
-      <p>انسخ ملف <code>.apk</code> (مجلد <bdi>Android-TV</bdi> في الحقيبة) إلى ذاكرة USB، وافتحه على التلفاز بتطبيق لإدارة الملفات، واسمح له بتثبيت التطبيقات غير المعروفة، ثم تثبيت ففتح.</p>
-      <div class="box note">
-        <h3>معلومات مفيدة</h3>
-        <ul>
-          <li>قد يُعاد تحميل YouTube مرة عند أول تشغيل، وهذا طبيعي. أغلب أجهزة التحكم في <bdi>Android</bdi> <b>ليس فيها أزرار ملونة</b>: استخدم <b>★ صوفا تيوب</b> في القائمة الجانبية لـYouTube أو زر <b>★</b> في شريط المشغل.</li>
-          <li>لا يحتاج الإعداد من الهاتف إلى تطبيق إضافي هنا: الإعدادات ← <b>جهاز التحكم من الهاتف</b> (أول صفحة)، أو ★ ← <b>توصيل الهاتف</b>.</li>
-          <li>للتحديث: ثبّت ملف <code>.apk</code> الجديد فوق هذا بالطريقة نفسها، وتبقى الإعدادات.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="t"><div class="brand">Install</div><h2>Every TV</h2></div><div class="t t-ar" dir="rtl"><div class="brand">التثبيت</div><h2>كل أجهزة التلفاز</h2></div></div>
+<div class="duo">
+<div class="col en">
+<h3>Easiest: the Sofa Tube app</h3>
+<p>On an <b>Android phone</b> or a <b>Windows computer</b> on the same Wi-Fi as the TV: get the Sofa Tube app from <span class="file" dir="ltr">sofatube.github.io/setup</span>. It finds the TV and installs Sofa Tube on <b>Android TV</b>, <b>LG</b> and <b>Samsung</b> (2024 models too), with nothing typed on the TV. Follow what it asks; on the TV, answer its questions with the remote.</p>
+<div class="box note"><b>The same app is then your remote</b> and shares your phone's screen on the TV, so keep it.</div>
+<h3>Or install it yourself</h3>
+<table class="files"><tr><th>Your TV</th><th>How</th></tr>
+<tr><td><b>Android TV</b> · Google TV · Fire TV</td><td>The Downloader app on the TV: <span class="file" dir="ltr">sofatube.github.io/tv</span> (Sofa Tube Installer, small; it downloads the full app)</td></tr>
+<tr><td><b>LG</b> (webOS)</td><td>Developer Mode, then <span class="file" dir="ltr">sofatube.github.io/lg</span> and <span class="file" dir="ltr">sofatube.github.io/lg-phone</span></td></tr>
+<tr><td><b>Samsung</b> (Tizen)</td><td>Apps2Samsung from an Android phone, or the TizenBrew module <span class="file" dir="ltr">sofatube</span></td></tr></table>
+<p>All steps, with pictures: <span class="file" dir="ltr">sofatube.github.io/install</span></p>
+</div>
+<div class="col ar" dir="rtl" lang="ar">
+<h3>الأسهل: تطبيق صوفا تيوب</h3>
+<p>على <b>هاتف <bdi>Android</bdi></b> أو <b>كمبيوتر <bdi>Windows</bdi></b> على شبكة الواي فاي نفسها التي عليها التلفاز: نزّل تطبيق صوفا تيوب من <span class="file" dir="ltr">sofatube.github.io/setup</span>. يجد التلفاز ويثبّت صوفا تيوب على <b><bdi>Android TV</bdi></b> و<b>LG</b> و<b><bdi>Samsung</bdi></b> (ومنها أجهزة 2024)، دون كتابة شيء على التلفاز. اتبع ما يطلبه، وأجب عن أسئلته على التلفاز بجهاز التحكم.</p>
+<div class="box note"><b>والتطبيق نفسه يصبح بعدها جهاز التحكم</b> ويشارك شاشة هاتفك على التلفاز، فأبقِه.</div>
+<h3>أو ثبّته بنفسك</h3>
+<table class="files"><tr><th>تلفازك</th><th>الطريقة</th></tr>
+<tr><td><b><bdi>Android TV</bdi></b> و<bdi>Google TV</bdi> و<bdi>Fire TV</bdi></td><td>تطبيق <bdi>Downloader</bdi> على التلفاز: <span class="file" dir="ltr">sofatube.github.io/tv</span> (<bdi>Sofa Tube Installer</bdi>، صغير؛ ينزّل التطبيق الكامل)</td></tr>
+<tr><td><b>LG</b> ‏(<bdi>webOS</bdi>)</td><td>وضع المطوّر، ثم <span class="file" dir="ltr">sofatube.github.io/lg</span> و<span class="file" dir="ltr">sofatube.github.io/lg-phone</span></td></tr>
+<tr><td><b><bdi>Samsung</bdi></b> ‏(<bdi>Tizen</bdi>)</td><td><bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi>، أو وحدة <bdi>TizenBrew</bdi> <span class="file" dir="ltr">sofatube</span></td></tr></table>
+<p>كل الخطوات مع الصور: <span class="file" dir="ltr">sofatube.github.io/ar/install</span></p>
+</div>
+</div>
 </section>
-
-<!-- ============ 3. LG ============ -->
-<section class="sheet inst">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <g transform="scale(0.941176) translate(-82 -82)">
-  <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
-  <g fill="#93441A">
-    <path d="M342 870 L410 870 L380 940 C372 958 345 962 330 950 C322 943 321 935 324 928 Z"/>
-    <path d="M910 870 L842 870 L872 940 C880 958 907 962 922 950 C930 943 931 935 928 928 Z"/>
-  </g>
-  <path d="M315 720 V500 C315 410 380 352 520 352 H732 C872 352 937 410 937 500 V720 Z" fill="#FBF4E8"/>
-  <g fill="#FBF4E8" stroke="#FF8A00" stroke-width="14" stroke-linejoin="round">
-    <path d="M165 620 C165 570 205 541 255 541 C300 541 335 565 345 612 L364 718 L318 872 L300 872 C250 872 215 840 205 790 L185 715 C175 680 165 655 165 620 Z"/>
-    <path d="M1087 620 C1087 570 1047 541 997 541 C952 541 917 565 907 612 L888 718 L934 872 L952 872 C1002 872 1037 840 1047 790 L1067 715 C1077 680 1087 655 1087 620 Z"/>
-    <path d="M370 720 H882 C922 720 947 760 947 810 C947 850 927 875 892 875 H360 C325 875 305 850 305 810 C305 760 330 720 370 720 Z"/>
-  </g>
-  <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
-  </g>
-</svg>
-
-    <div class="t"><div class="brand">Install</div><h2>LG TV (webOS)</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">التثبيت</div><h2>تلفاز <bdi>LG</bdi> ‏(<bdi>webOS</bdi>)</h2></div>
-  </div>
-  <div class="duo">
-    <div class="col en">
-      <div class="box warn"><b>First:</b> uninstall the official <b>YouTube</b> app from the TV. Sofa Tube uses the same app ID (<code>youtube.leanback.v4</code>), so both cannot be installed together. <b>New:</b> installing from a phone has not been tried by us yet; tell us how it went.</div>
-      <div class="box">
-        <h3>You need</h3>
-        <ul>
-          <li>An LG webOS TV and an <b>Android phone</b> on the <b>same Wi-Fi</b> (or a computer). A free <b>LG Developer account</b> and LG's <b>Developer Mode</b> app. No rooting, no Homebrew Channel.</li>
-        </ul>
-      </div>
-      <h3>Easiest: with an Android phone</h3>
-      <ol>
-        <li>On the phone, create an LG Developer account at <code>webostv.developer.lge.com</code>.</li>
-        <li>On the TV, install <b>Developer Mode</b> from the LG Content Store, open it and sign in with that account.</li>
-        <li>Turn on <b>Dev Mode Status</b> (the TV restarts), open the app again and turn on <b>Key Server</b>. Write down the <b>IP address</b> and the <b>passphrase</b>.</li>
-        <li>On the phone, install <b>webOS Dev Manager</b>: <code>github.com/webosbrew/dev-manager-desktop</code> → Releases → the file ending <code>universal.apk</code>. Allow your browser to install unknown apps when asked.</li>
-        <li>In webOS Dev Manager, add the TV with that IP and passphrase.</li>
-        <li>In the phone's browser, open <span class="file">sofatube.github.io/lg</span> and <span class="file">sofatube.github.io/lg-phone</span>: both files download.</li>
-        <li>In webOS Dev Manager, install the main app <code>.ipk</code>, then the Phone app <code>.ipk</code>, from the phone's Downloads.</li>
-        <li>On the TV, open <b>Sofa Tube</b>. The first-time setup asks for language, PIN and kid mode. <b>Green</b> opens the settings.</li>
-      </ol>
-      <h3>Fallback: with a computer</h3>
-      <p>Same steps, with <b>webOS Dev Manager</b> for Windows, Mac or Linux (same page) and the two <code>.ipk</code> files from the kit folder <i>LG</i>.</p>
-      <div class="box note">
-        <h3>Good to know</h3>
-        <ul>
-          <li>Developer Mode sessions <b>expire</b>, and then the apps you installed stop opening. Open the Developer Mode app now and then and extend the session.</li>
-          <li><b>Sofa Tube Phone</b> is a second app: open it to change settings from your phone (QR code). <b>Screen off</b> also needs it opened once after the TV starts.</li>
-          <li>Updating later: install the new <code>.ipk</code> the same way; your settings stay.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col ar" dir="rtl" lang="ar">
-      <div class="box warn"><b>أولًا:</b> احذف تطبيق <b>YouTube</b> الرسمي من التلفاز؛ فصوفا تيوب يستخدم مُعرّف التطبيق نفسه (<code dir="ltr">youtube.leanback.v4</code>)، ولا يمكن تثبيتهما معًا. <b>جديد:</b> لم نجرّب التثبيت من الهاتف بعد؛ أخبرنا كيف جرى.</div>
-      <div class="box">
-        <h3>ما تحتاج إليه</h3>
-        <ul>
-          <li>تلفاز <bdi>LG</bdi> بنظام <bdi>webOS</bdi>، و<b>هاتف <bdi>Android</bdi></b> على <b>شبكة الواي فاي نفسها</b> (أو كمبيوتر). <b>حساب مطوّر مجاني من <bdi>LG</bdi></b> وتطبيق <b><bdi>Developer Mode</bdi></b> من <bdi>LG</bdi>. لا حاجة إلى كسر الحماية (<bdi>root</bdi>) ولا إلى <bdi>Homebrew Channel</bdi>.</li>
-        </ul>
-      </div>
-      <h3>الأسهل: بهاتف <bdi>Android</bdi></h3>
-      <ol>
-        <li>على الهاتف، أنشئ حساب مطوّر من <bdi>LG</bdi> في <code dir="ltr">webostv.developer.lge.com</code>.</li>
-        <li>على التلفاز، ثبّت تطبيق <b><bdi>Developer Mode</bdi></b> من متجر <bdi>LG Content Store</bdi>، وافتحه وسجّل الدخول بذلك الحساب.</li>
-        <li>فعّل <b><bdi>Dev Mode Status</bdi></b> (يُعاد تشغيل التلفاز)، ثم افتح التطبيق مجددًا وفعّل <b><bdi>Key Server</bdi></b>. دوّن <b>عنوان IP</b> و<b>عبارة المرور</b> (<bdi>Passphrase</bdi>).</li>
-        <li>على الهاتف، ثبّت <b><bdi>webOS Dev Manager</bdi></b>: <code dir="ltr">github.com/webosbrew/dev-manager-desktop</code> ← <bdi>Releases</bdi> ← الملف المنتهي بـ<code dir="ltr">universal.apk</code>. واسمح لمتصفحك بتثبيت التطبيقات غير المعروفة عند السؤال.</li>
-        <li>في <bdi>webOS Dev Manager</bdi>، أضف التلفاز بعنوان IP وعبارة المرور.</li>
-        <li>في متصفح الهاتف، افتح <span class="file" dir="ltr">sofatube.github.io/lg</span> و<span class="file" dir="ltr">sofatube.github.io/lg-phone</span>: يُنزَّل الملفان.</li>
-        <li>في <bdi>webOS Dev Manager</bdi>، ثبّت ملف <code>.ipk</code> للتطبيق الرئيسي، ثم ملف تطبيق الهاتف، من مجلد التنزيلات في الهاتف.</li>
-        <li>على التلفاز، افتح <b><bdi>Sofa Tube</bdi></b>. يسألك الإعداد الأول عن اللغة والرمز السري ووضع الأطفال. الزر <b>الأخضر</b> يفتح الإعدادات.</li>
-      </ol>
-      <h3>البديل: بكمبيوتر</h3>
-      <p>الخطوات نفسها، مع <b><bdi>webOS Dev Manager</bdi></b> لـ<bdi>Windows</bdi> أو <bdi>Mac</bdi> أو لينكس (من الصفحة نفسها) وملفَّي <code>.ipk</code> من مجلد <bdi>LG</bdi> في الحقيبة.</p>
-      <div class="box note">
-        <h3>معلومات مفيدة</h3>
-        <ul>
-          <li>لجلسة وضع المطوّر مدة <b>تنتهي</b>، وبعدها لا تُفتح التطبيقات التي ثبّتّها. افتح تطبيق <bdi>Developer Mode</bdi> من حين لآخر ومدّد الجلسة.</li>
-          <li><b><bdi>Sofa Tube Phone</bdi></b> تطبيق ثانٍ: افتحه لتغيير الإعدادات من هاتفك (رمز QR). وتحتاج ميزة <b>إطفاء الشاشة</b> أيضًا إلى فتحه مرة واحدة بعد تشغيل التلفاز.</li>
-          <li>للتحديث لاحقًا: ثبّت ملف <code>.ipk</code> الجديد بالطريقة نفسها، وتبقى إعداداتك كما هي.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. SAMSUNG ============ -->
-<section class="sheet inst">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <g transform="scale(0.941176) translate(-82 -82)">
-  <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
-  <g fill="#93441A">
-    <path d="M342 870 L410 870 L380 940 C372 958 345 962 330 950 C322 943 321 935 324 928 Z"/>
-    <path d="M910 870 L842 870 L872 940 C880 958 907 962 922 950 C930 943 931 935 928 928 Z"/>
-  </g>
-  <path d="M315 720 V500 C315 410 380 352 520 352 H732 C872 352 937 410 937 500 V720 Z" fill="#FBF4E8"/>
-  <g fill="#FBF4E8" stroke="#FF8A00" stroke-width="14" stroke-linejoin="round">
-    <path d="M165 620 C165 570 205 541 255 541 C300 541 335 565 345 612 L364 718 L318 872 L300 872 C250 872 215 840 205 790 L185 715 C175 680 165 655 165 620 Z"/>
-    <path d="M1087 620 C1087 570 1047 541 997 541 C952 541 917 565 907 612 L888 718 L934 872 L952 872 C1002 872 1037 840 1047 790 L1067 715 C1077 680 1087 655 1087 620 Z"/>
-    <path d="M370 720 H882 C922 720 947 760 947 810 C947 850 927 875 892 875 H360 C325 875 305 850 305 810 C305 760 330 720 370 720 Z"/>
-  </g>
-  <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
-  </g>
-</svg>
-
-    <div class="t"><div class="brand">Install</div><h2>Samsung TV (Tizen)</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">التثبيت</div><h2>تلفاز سامسونج ‏(<bdi>Tizen</bdi>)</h2></div>
-  </div>
-  <div class="duo">
-    <div class="col en">
-      <div class="box warn">
-        <span class="status">Status:</span> the npm module <b>sofatube</b> is published, but it has <b>not been tried on a real Samsung TV yet</b>, so you are one of the first.
-      </div>
-      <div class="box">
-        <h3>You need</h3>
-        <ul>
-          <li>A Samsung TV from <b>2018 or newer</b> (Tizen 4.0 or newer).</li>
-          <li>A Windows, Mac or Linux computer on the <b>same Wi-Fi</b> as the TV, <b>once</b>, to install TizenBrew. After that everything happens on the TV.</li>
-          <li>TVs from <b>2023 or newer</b> (Tizen 7+): a free <b>Samsung account</b> (the installer asks you to sign in).</li>
-        </ul>
-        <p><b>Already have TizenBrew</b> (for example from TizenTube)? No computer needed: go to step 5.</p>
-      </div>
-      <h3>Steps</h3>
-      <ol>
-        <li>On the TV: open <b>Apps</b>, type <b>1 2 3 4 5</b> on the remote, set <b>Developer mode</b> to <b>On</b>, enter your computer's IP as <b>Host PC IP</b>, OK, then restart the TV (hold the Power button).</li>
-        <li>On the computer: download <b>TizenBrew Installer</b> from <code>github.com/reisxd/TizenBrewInstaller/releases</code> (the file for your system) and run it.</li>
-        <li>Click <b>Install TizenBrew</b>. On 2023+ TVs, sign in to your Samsung account when asked.</li>
-        <li>On the TV: <b>Apps → 1 2 3 4 5</b> again, set <b>Host PC IP</b> to <code>127.0.0.1</code>, restart the TV.</li>
-        <li>Open <b>TizenBrew</b>, press the <b>Green</b> button (module manager), add an <b>NPM</b> module and type <code>sofatube</code>.</li>
-        <li><b>Sofa Tube</b> now appears in TizenBrew. Open it: start screen, then YouTube.</li>
-      </ol>
-      <div class="box note">
-        <h3>Good to know</h3>
-        <ul>
-          <li><b>Why a computer?</b> TizenBrew's old installer in the TV's web browser (TVs up to 2021) has been withdrawn; TizenBrew's guide now lists only the computer installer.</li>
-          <li><b>Updates are automatic:</b> TizenBrew loads the newest Sofa Tube each time.</li>
-          <li>Always open <b>Sofa Tube</b> from TizenBrew (not the normal YouTube app).</li>
-          <li>The very newest Samsung TVs may refuse TizenBrew. If the installer fails, report your TV model.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="col ar" dir="rtl" lang="ar">
-      <div class="box warn">
-        <span class="status">الحالة:</span> نُشرت وحدة npm باسم <b dir="ltr">sofatube</b>، لكنها <b>لم تُجرَّب على تلفاز سامسونج حقيقي بعد</b>، فأنت من أوائل المجرّبين.
-      </div>
-      <div class="box">
-        <h3>ما تحتاج إليه</h3>
-        <ul>
-          <li>تلفاز سامسونج من سنة <b>2018 أو أحدث</b> (<bdi>Tizen 4.0</bdi> أو أحدث).</li>
-          <li>كمبيوتر (<bdi>Windows</bdi> أو <bdi>Mac</bdi> أو لينكس) على <b>شبكة الواي فاي نفسها</b> التي يتصل بها التلفاز، <b>مرة واحدة</b> لتثبيت <bdi>TizenBrew</bdi>. وبعدها يجري كل شيء على التلفاز.</li>
-          <li>أجهزة <b>2023 أو أحدث</b> (<bdi>Tizen 7</bdi> فما فوق): <b>حساب سامسونج</b> مجاني (يطلب المثبّت تسجيل الدخول).</li>
-        </ul>
-        <p><b>لديك <bdi>TizenBrew</bdi> مسبقًا</b> (من <bdi>TizenTube</bdi> مثلًا)؟ لا حاجة إلى كمبيوتر: انتقل إلى الخطوة 5.</p>
-      </div>
-      <h3>الخطوات</h3>
-      <ol>
-        <li>على التلفاز: افتح <b><bdi>Apps</bdi></b> (التطبيقات)، واكتب <b><bdi dir="ltr">1 2 3 4 5</bdi></b> بجهاز التحكم، ثم اجعل <b><bdi>Developer mode</bdi></b> على <b><bdi>On</bdi></b>، وأدخل عنوان IP للكمبيوتر في <b><bdi>Host PC IP</bdi></b>، واضغط OK، ثم أعد تشغيل التلفاز (اضغط مطولًا على زر التشغيل).</li>
-        <li>على الكمبيوتر: نزّل <b><bdi>TizenBrew Installer</bdi></b> من <code dir="ltr">github.com/reisxd/TizenBrewInstaller/releases</code> (الملف المناسب لنظامك) وشغّله.</li>
-        <li>اضغط <b><bdi>Install TizenBrew</bdi></b>. في أجهزة 2023 فما بعد، سجّل الدخول بحساب سامسونج عند الطلب.</li>
-        <li>على التلفاز: <b><bdi dir="ltr">Apps</bdi> ← <bdi dir="ltr">1 2 3 4 5</bdi></b> مرة أخرى، واجعل <b><bdi>Host PC IP</bdi></b> هو <code dir="ltr">127.0.0.1</code>، ثم أعد تشغيل التلفاز.</li>
-        <li>افتح <b><bdi>TizenBrew</bdi></b>، واضغط الزر <b>الأخضر</b> (مدير الوحدات)، وأضف وحدة من نوع <b><bdi>NPM</bdi></b>، واكتب <code dir="ltr">sofatube</code>.</li>
-        <li>يظهر الآن <b>صوفا تيوب</b> في <bdi>TizenBrew</bdi>. افتحه: تظهر شاشة البداية ثم YouTube.</li>
-      </ol>
-      <div class="box note">
-        <h3>معلومات مفيدة</h3>
-        <ul>
-          <li><b>لماذا الكمبيوتر؟</b> سُحب مثبّت <bdi>TizenBrew</bdi> القديم الذي كان يعمل من متصفح التلفاز (أجهزة حتى 2021)، ولا يذكر دليل <bdi>TizenBrew</bdi> الآن إلا المثبّت على الكمبيوتر.</li>
-          <li><b>التحديثات تلقائية:</b> يحمّل <bdi>TizenBrew</bdi> أحدث نسخة من صوفا تيوب في كل مرة.</li>
-          <li>افتح <b>صوفا تيوب</b> دائمًا من <bdi>TizenBrew</bdi> (لا من تطبيق YouTube العادي).</li>
-          <li>قد ترفض أحدث أجهزة سامسونج تثبيت <bdi>TizenBrew</bdi>. إذا فشل المثبّت فأبلغ عن طراز تلفازك.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5. CHECKLIST ============ -->
 <section class="sheet">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="scale(0.941176) translate(-82 -82)">
   <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
   <g fill="#93441A">
@@ -590,61 +298,11 @@ bdi { unicode-bidi: isolate; }
   <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
   </g>
 </svg>
-
-    <div class="t"><div class="brand">Every TV</div><h2>Test checklist</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">كل أجهزة التلفاز</div><h2>قائمة الفحص</h2></div>
-  </div>
-  <div class="duo legend">
-    <div class="col">Tick <b>OK</b> or <b>✗</b> for each line; skip what you cannot try. Rows marked <span class="tag real">real TV</span> are the most important: nobody has tested them on a real TV yet. Write the number of every ✗ on the report page.</div>
-    <div class="col ar" dir="rtl">ضع علامة في <b>OK</b> أو <b>✗</b> لكل سطر، وتجاوز ما لا تستطيع تجربته. الأسطر المعلَّمة بـ<span class="tag real">تلفاز حقيقي</span> هي الأهم: لم يجرّبها أحد على تلفاز حقيقي بعد. اكتب رقم كل ✗ في صفحة التقرير.</div>
-  </div>
-  <table class="check">
-    <tr class="section-row"><td colspan="2"></td><td>Basics</td><td dir="rtl" style="text-align:right">الأساسيات</td></tr>
-    <tr class="hi"><td class="n">1</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Installs and opens.</b> <span class="tag real">real TV</span> <span class="tag tv">Android: ARM file</span> <span class="tag tv">Samsung</span><span class="how">Sofa Tube appears in the apps list with the orange sofa icon and opens YouTube. Close it and open it again: still fine?</span></td>
-      <td class="ar" dir="rtl"><b>يُثبَّت ويُفتح.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Android</bdi>: ملف ARM</span> <span class="tag tv">سامسونج</span><span class="how">يظهر صوفا تيوب في قائمة التطبيقات بأيقونة الأريكة البرتقالية ويفتح YouTube. أغلقه وافتحه مرة أخرى: هل ما زال يعمل؟</span></td></tr>
-    <tr><td class="n">2</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Start screen.</b> <span class="tag tv">Samsung · Android</span><span class="how">Logo pops in, play button pulses, “Sofa Tube / صوفا تيوب” rises in. Smooth, or jerky / skipped? (LG shows a still picture.)</span></td>
-      <td class="ar" dir="rtl"><b>شاشة البداية.</b> <span class="tag tv">سامسونج · <bdi>Android</bdi></span><span class="how">يظهر الشعار، ثم ينبض زر التشغيل، ثم يرتفع «Sofa Tube / صوفا تيوب». هل الحركة سلسة، أم متقطعة أو لا تظهر؟ (في LG صورة ثابتة.)</span></td></tr>
-    <tr><td class="n">3</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>First-time setup.</b><span class="how">On a new install it asks for language, PIN and kid mode. Easy to follow?</span></td>
-      <td class="ar" dir="rtl"><b>الإعداد الأول.</b><span class="how">في التثبيت الجديد يسأل عن اللغة والرمز السري ووضع الأطفال. هل كان سهلًا؟</span></td></tr>
-    <tr><td class="n">4</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Videos play</b> with picture and sound, good quality, no stutter. Try a long video and a live one.</td>
-      <td class="ar" dir="rtl"><b>تعمل الفيديوهات</b> بالصورة والصوت، بجودة جيدة ودون تقطّع. جرّب فيديو طويلًا وبثًّا مباشرًا.</td></tr>
-    <tr><td class="n">5</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>No ads</b> before or during videos, and no “Sponsored” tile on Home.</td>
-      <td class="ar" dir="rtl"><b>لا إعلانات</b> قبل الفيديو أو أثناءه، ولا مربّع «Sponsored» في الصفحة الرئيسية.</td></tr>
-    <tr><td class="n">6</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>SponsorBlock.</b><span class="how">In a video with a sponsor part (many tech / vlog channels), the part is skipped with a short message.</span></td>
-      <td class="ar" dir="rtl"><b>SponsorBlock.</b><span class="how">في فيديو فيه مقطع رعاية (كثير من قنوات التقنية والمدوّنات المصوّرة)، يُتخطّى المقطع مع رسالة قصيرة.</span></td></tr>
-    <tr><td class="n">7</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Settings open</b> with <b>Green</b>, or with <b>★ Sofa Tube</b> (sidebar, player bar, top of YouTube's Settings page). Back closes them.</td>
-      <td class="ar" dir="rtl"><b>تُفتح الإعدادات</b> بالزر <b>الأخضر</b>، أو بـ<b>★ صوفا تيوب</b> (القائمة الجانبية، وشريط المشغل، وأعلى صفحة إعدادات YouTube). ويغلقها زر الرجوع.</td></tr>
-
-    <tr class="section-row"><td colspan="2"></td><td>Speed and moving around</td><td dir="rtl" style="text-align:right">السرعة والتنقل</td></tr>
-    <tr class="hi"><td class="n">8</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Fast speeds: sound at 1.5× and 2×.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how"><b>Red</b> (or ★ → Change speed) → 1.5×, then 2×. Does the sound keep playing, at normal pitch? Watch 1 minute each.</span></td>
-      <td class="ar" dir="rtl"><b>السرعات العالية: الصوت عند <bdi dir="ltr">1.5×</bdi> و<bdi dir="ltr">2×</bdi>.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv">سامسونج · <bdi>Android</bdi></span><span class="how">الزر <b>الأحمر</b> (أو ★ ← تغيير السرعة) ← <bdi dir="ltr">1.5×</bdi> ثم <bdi dir="ltr">2×</bdi>. هل يستمر الصوت بطبقة الصوت الطبيعية؟ شاهد دقيقة لكل سرعة.</span></td></tr>
-    <tr class="hi"><td class="n">9</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Slow speeds: 0.75× and 0.5×.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how">Sound clear, no crackle, normal pitch? On LG also try Playback → <i>Sound at other speeds</i>: Smooth / Classic.</span></td>
-      <td class="ar" dir="rtl"><b>السرعات البطيئة: <bdi dir="ltr">0.75×</bdi> و<bdi dir="ltr">0.5×</bdi>.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv">سامسونج · <bdi>Android</bdi></span><span class="how">هل الصوت واضح دون طقطقة وبطبقته الطبيعية؟ في LG جرّب أيضًا التشغيل ← <i>الصوت عند السرعات الأخرى</i>: سلس أو كلاسيكي.</span></td></tr>
-    <tr><td class="n">10</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>If the sound cuts out</b> in 8 or 9: Playback → <i>Speed method</i> → <b>Re-timing</b>, try again, and note which method works.</td>
-      <td class="ar" dir="rtl"><b>إذا انقطع الصوت</b> في 8 أو 9: التشغيل ← <i>طريقة تغيير السرعة</i> ← <b>إعادة التوقيت</b>، ثم جرّب مرة أخرى، ودوّن الطريقة التي نجحت.</td></tr>
-    <tr><td class="n">11</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Jump and chapters.</b><span class="how">While watching: ★ → <i>Jump to 0%–90%</i> (◀▶ and OK, or a number key). Number keys 1–9 jump directly. In a video with chapters: ★ → <i>Chapters list</i>; CH+ / CH− skip chapters.</span></td>
-      <td class="ar" dir="rtl"><b>الانتقال والفصول.</b><span class="how">أثناء المشاهدة: ★ ← <i>الانتقال إلى موضع في الفيديو</i> (‎◀▶‎ وOK، أو زر رقم). وأزرار الأرقام من 1 إلى 9 تنتقل مباشرة. في فيديو فيه فصول: ★ ← <i>قائمة الفصول</i>؛ وزرّا القنوات (<bdi dir="ltr">CH</bdi>) ينتقلان بين الفصول.</span></td></tr>
-    <tr><td class="n">12</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Action menu and button guide.</b><span class="how"><b>Yellow</b> while watching opens the Action menu. <b>Hold</b> a colour button: a guide shows what every button does.</span></td>
-      <td class="ar" dir="rtl"><b>قائمة الإجراءات ودليل الأزرار.</b><span class="how">الزر <b>الأصفر</b> أثناء المشاهدة يفتح قائمة الإجراءات. <b>اضغط مطولًا</b> على زر ملوّن: يظهر دليل يشرح عمل كل زر.</span></td></tr>
-  </table>
+<div class="t"><div class="brand">Every TV</div><h2>Test checklist</h2></div><div class="t t-ar" dir="rtl"><div class="brand">كل أجهزة التلفاز</div><h2>قائمة الفحص</h2></div></div>
+<div class="duo legend"><div class="col">Tick <b>OK</b> or <b>✗</b> for each line; skip what you cannot try. Rows marked <span class="tag real">real TV</span> are the most important. Write the number of every ✗ on the report page.</div><div class="col ar" dir="rtl">ضع علامة في <b>OK</b> أو <b>✗</b> لكل سطر، وتجاوز ما لا تستطيع تجربته. الأسطر المعلَّمة بـ<span class="tag real">تلفاز حقيقي</span> هي الأهم. اكتب رقم كل ✗ في صفحة التقرير.</div></div><table class="check"><tr class="section-row"><td colspan="2"></td><td>Basics</td><td dir="rtl" style="text-align:right">الأساسيات</td></tr><tr class="hi"><td class="n">1</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Installs and opens.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · LG</span><span class="how">Install it with the Sofa Tube app on a phone or computer (sofatube.github.io/setup), or yourself (the Install page). Sofa Tube appears in the apps list with the orange sofa icon and opens YouTube. Close it and open it again: still fine?</span></td><td class="ar" dir="rtl"><b>يُثبَّت ويُفتح.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · LG</span><span class="how">ثبّته بتطبيق صوفا تيوب على هاتف أو كمبيوتر (<bdi dir="ltr">sofatube.github.io/setup</bdi>)، أو بنفسك (صفحة التثبيت). يظهر صوفا تيوب في قائمة التطبيقات بأيقونة الأريكة البرتقالية ويفتح YouTube. أغلقه وافتحه مرة أخرى: هل ما زال يعمل؟</span></td></tr><tr><td class="n">2</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Start screen.</b><span class="how">Samsung · Android: logo pops in, play button pulses, “Sofa Tube / صوفا تيوب” rises in. Smooth, or jerky / skipped? (LG shows a still picture.)</span></td><td class="ar" dir="rtl"><b>شاشة البداية.</b><span class="how"><bdi>Samsung</bdi> · <bdi>Android</bdi>: يظهر الشعار، ثم ينبض زر التشغيل، ثم يرتفع «Sofa Tube / صوفا تيوب». هل الحركة سلسة، أم متقطعة أو لا تظهر؟ (في LG صورة ثابتة.)</span></td></tr><tr><td class="n">3</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>First-time setup.</b><span class="how">On a new install it asks for language, PIN and kid mode. Easy to follow?</span></td><td class="ar" dir="rtl"><b>الإعداد الأول.</b><span class="how">في التثبيت الجديد يسأل عن اللغة والرمز السري ووضع الأطفال. هل كان سهلًا؟</span></td></tr><tr><td class="n">4</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Videos play</b><span class="how">with picture and sound, good quality, no stutter. Try a long video and a live one.</span></td><td class="ar" dir="rtl"><b>تعمل الفيديوهات</b><span class="how">بالصورة والصوت، بجودة جيدة ودون تقطّع. جرّب فيديو طويلًا وبثًّا مباشرًا.</span></td></tr><tr><td class="n">5</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>No ads</b><span class="how">before or during videos, and no “Sponsored” tile on Home.</span></td><td class="ar" dir="rtl"><b>لا إعلانات</b><span class="how">قبل الفيديو أو أثناءه، ولا مربّع «Sponsored» في الصفحة الرئيسية.</span></td></tr><tr><td class="n">6</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>SponsorBlock.</b><span class="how">In a video with a sponsor part (many tech / vlog channels), the part is skipped with a short message.</span></td><td class="ar" dir="rtl"><b>SponsorBlock.</b><span class="how">في فيديو فيه مقطع رعاية (كثير من قنوات التقنية والمدوّنات المصوّرة)، يُتخطّى المقطع مع رسالة قصيرة.</span></td></tr><tr><td class="n">7</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Settings open</b><span class="how">with Green, or with ★ Sofa Tube (sidebar, player bar, top of YouTube's Settings page). Back closes them.</span></td><td class="ar" dir="rtl"><b>تُفتح الإعدادات</b><span class="how">بالزر الأخضر، أو بـ★ صوفا تيوب (القائمة الجانبية، وأزرار التحكم، وأعلى صفحة إعدادات YouTube). ويغلقها زر الرجوع.</span></td></tr><tr class="section-row"><td colspan="2"></td><td>Speed and moving around</td><td dir="rtl" style="text-align:right">السرعة والتنقل</td></tr><tr class="hi"><td class="n">8</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Fast speeds: sound at 1.5× and 2×.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how">Red (or ★ → Change speed) → 1.5×, then 2×. Does the sound keep playing, at normal pitch? Watch 1 minute each.</span></td><td class="ar" dir="rtl"><b>السرعات العالية: الصوت عند <bdi>1.5×</bdi> و<bdi>2×</bdi>.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · <bdi>Android</bdi></span><span class="how">الزر الأحمر (أو ★ ← تغيير السرعة) ← <bdi>1.5×</bdi> ثم <bdi>2×</bdi>. هل يستمر الصوت بطبقة الصوت الطبيعية؟ شاهد دقيقة لكل سرعة.</span></td></tr><tr class="hi"><td class="n">9</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Slow speeds: 0.75× and 0.5×.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how">Sound clear, no crackle, normal pitch? On LG also try Playback → Sound at other speeds: Smooth / Classic.</span></td><td class="ar" dir="rtl"><b>السرعات البطيئة: <bdi>0.75×</bdi> و<bdi>0.5×</bdi>.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · <bdi>Android</bdi></span><span class="how">هل الصوت واضح دون طقطقة وبطبقته الطبيعية؟ في LG جرّب أيضًا التشغيل ← الصوت عند السرعات الأخرى: سلس أو كلاسيكي.</span></td></tr><tr><td class="n">10</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>If the sound cuts out in 8 or 9:</b><span class="how">Playback → Speed method → Re-timing, try again, and note which method works.</span></td><td class="ar" dir="rtl"><b>إذا انقطع الصوت في 8 أو 9:</b><span class="how">التشغيل ← طريقة تغيير السرعة ← «عبر التطبيق»، ثم جرّب مرة أخرى، ودوّن الطريقة التي نجحت.</span></td></tr></table>
 </section>
-
-<!-- ============ 6. CHECKLIST (2) ============ -->
 <section class="sheet">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="scale(0.941176) translate(-82 -82)">
   <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
   <g fill="#93441A">
@@ -660,48 +318,11 @@ bdi { unicode-bidi: isolate; }
   <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
   </g>
 </svg>
-
-    <div class="t"><div class="brand">Every TV</div><h2>Test checklist (continued)</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">كل أجهزة التلفاز</div><h2>قائمة الفحص (تتمة)</h2></div>
-  </div>
-  <table class="check">
-    <tr class="section-row"><td colspan="2"></td><td>Locks and kids</td><td dir="rtl" style="text-align:right">القفل والأطفال</td></tr>
-    <tr><td class="n">13</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>PIN and app lock.</b><span class="how">Locks page: set a PIN (entered twice), try <i>Practise entering the PIN</i> with the arrows and OK, turn on <i>Lock the app</i>. Close and reopen the app: the PIN is asked.</span></td>
-      <td class="ar" dir="rtl"><b>الرمز السري وقفل التطبيق.</b><span class="how">صفحة القفل: اضبط رمزًا سريًا (يُدخل مرتين)، وجرّب <i>تدرّب على إدخال الرمز</i> بالأسهم وOK، ثم فعّل <i>قفل التطبيق</i>. أغلق التطبيق وافتحه: يُطلب الرمز.</span></td></tr>
-    <tr class="hi"><td class="n">14</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Locks again after you leave.</b> <span class="tag real">real TV</span><span class="how">With <i>Lock the app</i> on: press <b>Home</b>, wait more than 30 seconds, go back to Sofa Tube: the PIN is asked again. Also try turning the TV off and on.</span></td>
-      <td class="ar" dir="rtl"><b>يُقفل من جديد بعد الخروج.</b> <span class="tag real">تلفاز حقيقي</span><span class="how">مع تفعيل <i>قفل التطبيق</i>: اضغط زر <b>الشاشة الرئيسية</b>، وانتظر أكثر من 30 ثانية، ثم عُد إلى صوفا تيوب: يُطلب الرمز مرة أخرى. وجرّب أيضًا إطفاء التلفاز وتشغيله.</span></td></tr>
-    <tr><td class="n">15</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Kid mode and allowed hours.</b><span class="how">Kids page: turn on <i>Kid mode</i>, set <i>Allowed hours</i> so that now is outside them: a lock screen appears. Extra time with the PIN works?</span></td>
-      <td class="ar" dir="rtl"><b>وضع الأطفال والساعات المسموح بها.</b><span class="how">صفحة الأطفال: فعّل <i>وضع الأطفال</i>، واضبط <i>الساعات المسموح بها</i> بحيث يكون الوقت الحالي خارجها: تظهر شاشة قفل. هل يعمل الوقت الإضافي بالرمز السري؟</span></td></tr>
-
-    <tr class="section-row"><td colspan="2"></td><td>Phone, buttons, language</td><td dir="rtl" style="text-align:right">الهاتف والأزرار واللغة</td></tr>
-    <tr class="hi"><td class="n">16</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Settings from your phone.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung: most important</span><span class="how">LG: open the <b>Sofa Tube Phone</b> app. Samsung / Android: Settings → <i>Phone remote</i> (the first page) or ★ → <i>Connect phone</i>. Scan the QR code with a real phone <b>on the same Wi-Fi</b>, change a setting: does the TV follow at once?</span></td>
-      <td class="ar" dir="rtl"><b>الإعدادات من الهاتف.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv">سامسونج: الأهم</span><span class="how">في LG: افتح تطبيق <b>Sofa Tube Phone</b>. في سامسونج و<bdi>Android</bdi>: الإعدادات ← <i>جهاز التحكم من الهاتف</i> (أول صفحة) أو ★ ← <i>توصيل الهاتف</i>. امسح رمز QR بهاتف حقيقي <b>على شبكة الواي فاي نفسها</b>، وغيّر إعدادًا: هل يتغيّر على التلفاز فورًا؟</span></td></tr>
-    <tr><td class="n">17</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Learned buttons.</b><span class="how">Remote buttons → <i>Learned buttons</i> → <i>Learn a button</i>, press a button you never use (e.g. a media key), pick an action, then try it while watching. Which buttons were refused?</span></td>
-      <td class="ar" dir="rtl"><b>الأزرار المخصّصة.</b><span class="how">أزرار جهاز التحكم ← <i>أزرار مخصّصة</i> ← <i>تخصيص زر</i>، واضغط زرًّا لا تستخدمه (مثل أحد أزرار الوسائط)، واختر إجراءً، ثم جرّبه أثناء المشاهدة. ما الأزرار التي رُفضت؟</span></td></tr>
-    <tr><td class="n">18</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Arabic.</b><span class="how">Backup and about → Language → العربية. Text right-to-left, letters joined, nothing cut off, font easy to read from the sofa?</span></td>
-      <td class="ar" dir="rtl"><b>العربية.</b><span class="how">حول التطبيق والنسخ الاحتياطي ← اللغة ← العربية. هل النص من اليمين إلى اليسار، والحروف متصلة، ولا شيء مقطوع، والخط سهل القراءة من الأريكة؟</span></td></tr>
-    <tr><td class="n">19</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Prayer times</b> (if you use them).<span class="how">Prayer times page: pick your city; today's times are right? A reminder (or pause) comes at the adhan. The TV clock and time zone must be right.</span></td>
-      <td class="ar" dir="rtl"><b>أوقات الصلاة</b> (إن كنت تستخدمها).<span class="how">صفحة أوقات الصلاة: اختر مدينتك؛ هل أوقات اليوم صحيحة؟ يظهر تذكير (أو يتوقف الفيديو) عند الأذان. يجب أن تكون ساعة التلفاز ومنطقته الزمنية صحيحتين.</span></td></tr>
-    <tr><td class="n">20</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>Night dim and screen off.</b><span class="how">Player look: night dim darkens the picture. Screen off (Action menu) keeps the sound; any button brings the picture back.</span></td>
-      <td class="ar" dir="rtl"><b>التعتيم الليلي وإطفاء الشاشة.</b><span class="how">مظهر الفيديو: يُعتِّم التعتيم الليلي الصورة. وإطفاء الشاشة (من قائمة الإجراءات) يُبقي الصوت، ويعيد أي زر الصورة.</span></td></tr>
-    <tr><td class="n">21</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td>
-      <td class="en"><b>An evening of normal use.</b><span class="how">Any freeze, black screen, crash, or the app closing by itself? After the TV wakes from standby, does the video come back?</span></td>
-      <td class="ar" dir="rtl"><b>سهرة استخدام عادي.</b><span class="how">هل حدث تجمّد أو شاشة سوداء أو انهيار أو إغلاق ذاتي للتطبيق؟ بعد خروج التلفاز من وضع الاستعداد، هل يعود الفيديو؟</span></td></tr>
-  </table>
+<div class="t"><div class="brand">Every TV</div><h2>Test checklist (continued)</h2></div><div class="t t-ar" dir="rtl"><div class="brand">كل أجهزة التلفاز</div><h2>قائمة الفحص (تتمة)</h2></div></div>
+<table class="check"><tr><td class="n">11</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Jump and chapters.</b><span class="how">While watching: ★ → Jump to 0%–90% (◀▶ and OK, or a number key). Number keys 1–9 jump directly. In a video with chapters: ★ → Chapters list; CH+ / CH− skip chapters.</span></td><td class="ar" dir="rtl"><b>الانتقال والفصول.</b><span class="how">أثناء المشاهدة: ★ ← الانتقال إلى موضع في الفيديو (‎◀▶‎ وOK، أو زر رقم). وأزرار الأرقام من 1 إلى 9 تنتقل مباشرة. في فيديو فيه فصول: ★ ← قائمة الفصول؛ وزرّا القنوات (<bdi>CH</bdi>) ينتقلان بين الفصول.</span></td></tr><tr><td class="n">12</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Action menu and button guide.</b><span class="how">Yellow while watching opens the Action menu. Hold a colour button: a guide shows what every button does.</span></td><td class="ar" dir="rtl"><b>قائمة الإجراءات ودليل الأزرار.</b><span class="how">الزر الأصفر أثناء المشاهدة يفتح قائمة الإجراءات. اضغط مطولًا على زر ملوّن: يظهر دليل يشرح وظيفة كل زر.</span></td></tr><tr class="section-row"><td colspan="2"></td><td>Locks and kids</td><td dir="rtl" style="text-align:right">القفل والأطفال</td></tr><tr><td class="n">13</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>PIN and app lock.</b><span class="how">Locks page: set a PIN (entered twice), try Practise entering the PIN with the arrows and OK, turn on Lock the app. Close and reopen the app: the PIN is asked.</span></td><td class="ar" dir="rtl"><b>الرمز السري وقفل التطبيق.</b><span class="how">صفحة القفل: اضبط رمزًا سريًا (يُدخل مرتين)، واستخدم «تجربة إدخال الرمز السري» بالأسهم وOK، ثم فعّل قفل التطبيق. أغلق التطبيق وافتحه: يُطلب الرمز.</span></td></tr><tr class="hi"><td class="n">14</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Locks again after you leave.</b> <span class="tag real">real TV</span><span class="how">With Lock the app on: press Home, wait more than 30 seconds, go back to Sofa Tube: the PIN is asked again. Also try turning the TV off and on.</span></td><td class="ar" dir="rtl"><b>يُقفل من جديد بعد الخروج.</b> <span class="tag real">تلفاز حقيقي</span><span class="how">مع تفعيل قفل التطبيق: اضغط زر الشاشة الرئيسية، وانتظر أكثر من 30 ثانية، ثم عُد إلى صوفا تيوب: يُطلب الرمز مرة أخرى. وجرّب أيضًا إطفاء التلفاز وتشغيله.</span></td></tr><tr><td class="n">15</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Kid mode and allowed hours.</b><span class="how">Kids page: turn on Kid mode, set Allowed hours so that now is outside them: a lock screen appears. Extra time with the PIN works?</span></td><td class="ar" dir="rtl"><b>وضع الأطفال والساعات المسموح بها.</b><span class="how">صفحة الأطفال: فعّل وضع الأطفال، واضبط الساعات المسموح بها بحيث يكون الوقت الحالي خارجها: تظهر شاشة قفل. هل يعمل الوقت الإضافي بالرمز السري؟</span></td></tr><tr class="section-row"><td colspan="2"></td><td>Phone, buttons, language</td><td dir="rtl" style="text-align:right">الهاتف والأزرار واللغة</td></tr><tr class="hi"><td class="n">16</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Your phone as the remote.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · LG: most important</span><span class="how">On the TV: Settings → Phone remote, or ★ → Connect phone (on LG also the Sofa Tube Phone app). Scan the code with a phone on the same Wi-Fi: the page opens on Watch, with the tabs Watch, Remote, Show, Family and Settings. Change a setting: does the TV follow at once?</span></td><td class="ar" dir="rtl"><b>هاتفك جهاز التحكم.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · LG: الأهم</span><span class="how">على التلفاز: الإعدادات ← جهاز التحكم من الهاتف، أو ★ ← توصيل الهاتف (وفي LG أيضًا تطبيق <bdi>Sofa Tube Phone</bdi>). امسح الرمز بهاتف على شبكة الواي فاي نفسها: تُفتح الصفحة على «المشاهدة»، وفيها الأقسام: المشاهدة، وجهاز التحكم، والعرض، والعائلة، والإعدادات. غيّر إعدادًا: هل يتغيّر على التلفاز فورًا؟</span></td></tr><tr><td class="n">17</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Learned buttons.</b><span class="how">Remote buttons → Learned buttons → Learn a button, press a button you never use (e.g. a media key), pick an action, then try it while watching. Which buttons were refused?</span></td><td class="ar" dir="rtl"><b>الأزرار المخصّصة.</b><span class="how">أزرار جهاز التحكم ← أزرار مخصّصة ← تخصيص زر، واضغط زرًّا لا تستخدمه (مثل أحد أزرار الوسائط)، واختر إجراءً، ثم جرّبه أثناء المشاهدة. ما الأزرار التي رُفضت؟</span></td></tr><tr><td class="n">18</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Arabic.</b><span class="how">Backup and about → Language → العربية. Text right-to-left, letters joined, nothing cut off, font easy to read from the sofa?</span></td><td class="ar" dir="rtl"><b>العربية.</b><span class="how">حول التطبيق والنسخ الاحتياطي ← اللغة ← العربية. هل النص من اليمين إلى اليسار، والحروف متصلة، ولا شيء مقطوع، والخط سهل القراءة من الأريكة؟</span></td></tr><tr><td class="n">19</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Prayer times (if you use them).</b><span class="how">Prayer times page: pick your city; today's times are right? A reminder (or pause) comes at the adhan. The TV clock and time zone must be right.</span></td><td class="ar" dir="rtl"><b>أوقات الصلاة (إن كنت تستخدمها).</b><span class="how">صفحة أوقات الصلاة: اختر مدينتك؛ هل أوقات اليوم صحيحة؟ يظهر تذكير (أو يتوقف الفيديو) عند الأذان. يجب أن تكون ساعة التلفاز ومنطقته الزمنية صحيحتين.</span></td></tr><tr><td class="n">20</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Night dim and screen off.</b><span class="how">Player look: night dim darkens the picture. Screen off (Action menu) keeps the sound; any button brings the picture back.</span></td><td class="ar" dir="rtl"><b>التعتيم الليلي وإطفاء الشاشة.</b><span class="how">مظهر الفيديو: يُعتِّم التعتيم الليلي الصورة. وإطفاء الشاشة (من قائمة الإجراءات) يُبقي الصوت، ويعيد أي زر الصورة.</span></td></tr></table>
 </section>
-
-<!-- ============ 7. REPORT ============ -->
 <section class="sheet">
-  <div class="band">
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <g transform="scale(0.941176) translate(-82 -82)">
   <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
   <g fill="#93441A">
@@ -717,42 +338,71 @@ bdi { unicode-bidi: isolate; }
   <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
   </g>
 </svg>
-
-    <div class="t"><div class="brand">Report</div><h2>What to send back</h2></div>
-    <div class="t t-ar" dir="rtl"><div class="brand">التقرير</div><h2>ماذا ترسل إلينا</h2></div>
-  </div>
-  <div class="duo">
-    <div class="col en">
-      <p>Send this page (a photo is fine) and, for anything that failed, <b>a photo or short video of the TV screen</b>. Videos help most for sound and speed problems.</p>
-      <p>Where to find the model and version: usually in the TV's <b>Settings → … → About</b> (the name differs by brand).</p>
-    </div>
-    <div class="col ar" dir="rtl" lang="ar">
-      <p>أرسل هذه الصفحة (تكفي صورة لها)، ولكل ما لم ينجح <b>صورة أو فيديو قصيرًا لشاشة التلفاز</b>. الفيديو أنفع لمشكلات الصوت والسرعة.</p>
-      <p>تجد الطراز والإصدار عادةً في <b>الإعدادات ← … ← حول</b> في التلفاز (يختلف الاسم حسب الشركة).</p>
-    </div>
-  </div>
-  <table class="form">
-    <tr><td class="l">Your name <span class="ar" dir="rtl">اسمك</span></td><td class="f"></td></tr>
-    <tr><td class="l">TV brand and model <span class="ar" dir="rtl">شركة التلفاز وطرازه</span></td><td class="f"></td></tr>
-    <tr><td class="l">Year of the TV <span class="ar" dir="rtl">سنة صنع التلفاز</span></td><td class="f"></td></tr>
-    <tr><td class="l">System version (webOS / Tizen / Android / Fire OS) <span class="ar" dir="rtl">إصدار النظام</span></td><td class="f"></td></tr>
-    <tr><td class="l">Remote (colour buttons? Magic Remote?) <span class="ar" dir="rtl">جهاز التحكم (أزرار ملونة؟ Magic Remote؟)</span></td><td class="f"></td></tr>
-    <tr><td class="l">Install went OK? <span class="ar" dir="rtl">هل نجح التثبيت؟</span></td><td class="f"></td></tr>
-    <tr><td class="l">Numbers with ✗ <span class="ar" dir="rtl">أرقام الأسطر التي عليها ✗</span></td><td class="f"></td></tr>
-  </table>
-  <h3>What went wrong, in your words · <span dir="rtl">ما الذي لم ينجح، بكلماتك</span></h3>
-  <div class="duo legend"><div class="col">For each problem: the line number, what you did, what you expected, what happened.</div><div class="col ar" dir="rtl">لكل مشكلة: رقم السطر، وما فعلته، وما توقعته، وما حدث.</div></div>
-  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-  <h3>What did you like? What should change? · <span dir="rtl">ما الذي أعجبك؟ وما الذي يجب تغييره؟</span></h3>
-  <div class="lines"><div></div><div></div><div></div><div></div></div>
-
-  <div class="sendto">
-    <span style="flex:1 1 100%">Send results to: <b>sofatube.app@proton.me</b><br><span style="font-size:9.5pt">or open an issue: github.com/sofatube/sofatube.github.io/issues</span></span>
-    <span dir="rtl" style="flex:1 1 100%;text-align:right;font-size:14pt;line-height:1.4">أرسل النتائج إلى: <b><bdi dir="ltr">sofatube.app@proton.me</bdi></b><br><span style="font-size:10pt">أو افتح بلاغًا: <bdi dir="ltr">github.com/sofatube/sofatube.github.io/issues</bdi></span></span>
-  </div>
-  <p class="foot">Sofa Tube (صوفا تيوب) is a free GPL-3.0 project built on webosbrew/youtube-webos, TizenBrew and TizenTube Cobalt. Not affiliated with YouTube, Google, LG or Samsung. YouTube is a trademark of Google LLC.</p>
+<div class="t"><div class="brand">Every TV</div><h2>Test checklist (continued)</h2></div><div class="t t-ar" dir="rtl"><div class="brand">كل أجهزة التلفاز</div><h2>قائمة الفحص (تتمة)</h2></div></div>
+<table class="check"><tr><td class="n">21</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>An evening of normal use.</b><span class="how">Any freeze, black screen, crash, or the app closing by itself? After the TV wakes from standby, does the video come back?</span></td><td class="ar" dir="rtl"><b>سهرة استخدام عادي.</b><span class="how">هل حدث تجمّد أو شاشة سوداء أو انهيار أو إغلاق ذاتي للتطبيق؟ بعد خروج التلفاز من وضع الاستعداد، هل يعود الفيديو؟</span></td></tr><tr class="section-row"><td colspan="2"></td><td>Sharing</td><td dir="rtl" style="text-align:right">المشاركة</td></tr><tr class="hi"><td class="n">22</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Share a phone’s screen.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how">In the Sofa Tube app on an Android phone: Show → Share this phone’s screen. Is the picture on the TV smooth and sharp? Stop it from the phone.</span></td><td class="ar" dir="rtl"><b>مشاركة شاشة الهاتف.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · <bdi>Android</bdi></span><span class="how">في تطبيق صوفا تيوب على هاتف <bdi>Android</bdi>: العرض ← مشاركة شاشة هذا الهاتف. هل الصورة على التلفاز سلسة وواضحة؟ أوقفها من الهاتف.</span></td></tr><tr class="hi"><td class="n">23</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Share a computer’s screen.</b> <span class="tag real">real TV</span> <span class="tag tv">Samsung · Android</span><span class="how">Sofa Tube for Windows, or Chrome or Edge on any computer (sofatube.github.io/remote): Show → Share screen. Does it keep up for 10 minutes, with sound?</span></td><td class="ar" dir="rtl"><b>مشاركة شاشة الكمبيوتر.</b> <span class="tag real">تلفاز حقيقي</span> <span class="tag tv"><bdi>Samsung</bdi> · <bdi>Android</bdi></span><span class="how">صوفا تيوب لنظام <bdi>Windows</bdi>، أو Chrome أو Edge على أي كمبيوتر (<bdi dir="ltr">sofatube.github.io/remote</bdi>): العرض ← مشاركة الشاشة. هل تستمر 10 دقائق دون تأخّر، ومعها الصوت؟</span></td></tr><tr><td class="n">24</td><td class="bx"><span class="sq"></span> OK<br><span class="sq"></span> ✗</td><td class="en"><b>Send a video from the phone.</b><span class="how">In YouTube on an Android phone: Share → Sofa Tube. The video plays on the TV.</span></td><td class="ar" dir="rtl"><b>إرسال فيديو من الهاتف.</b><span class="how">في YouTube على هاتف <bdi>Android</bdi>: «مشاركة» ← <bdi>Sofa Tube</bdi>. يُشغَّل الفيديو على التلفاز.</span></td></tr></table>
 </section>
-
+<section class="sheet">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <g transform="scale(0.941176) translate(-82 -82)">
+  <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
+  <g fill="#93441A">
+    <path d="M342 870 L410 870 L380 940 C372 958 345 962 330 950 C322 943 321 935 324 928 Z"/>
+    <path d="M910 870 L842 870 L872 940 C880 958 907 962 922 950 C930 943 931 935 928 928 Z"/>
+  </g>
+  <path d="M315 720 V500 C315 410 380 352 520 352 H732 C872 352 937 410 937 500 V720 Z" fill="#FBF4E8"/>
+  <g fill="#FBF4E8" stroke="#FF8A00" stroke-width="14" stroke-linejoin="round">
+    <path d="M165 620 C165 570 205 541 255 541 C300 541 335 565 345 612 L364 718 L318 872 L300 872 C250 872 215 840 205 790 L185 715 C175 680 165 655 165 620 Z"/>
+    <path d="M1087 620 C1087 570 1047 541 997 541 C952 541 917 565 907 612 L888 718 L934 872 L952 872 C1002 872 1037 840 1047 790 L1067 715 C1077 680 1087 655 1087 620 Z"/>
+    <path d="M370 720 H882 C922 720 947 760 947 810 C947 850 927 875 892 875 H360 C325 875 305 850 305 810 C305 760 330 720 370 720 Z"/>
+  </g>
+  <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
+  </g>
+</svg>
+<div class="t"><div class="brand">Report</div><h2>What to send back</h2></div><div class="t t-ar" dir="rtl"><div class="brand">التقرير</div><h2>ماذا ترسل إلينا</h2></div></div>
+<div class="duo">
+<div class="col en"><p>Send this page (a photo is fine) and, for anything that failed, <b>a photo or short video of the TV screen</b>. Videos help most for sound and speed problems.</p><p>Where to find the model and version: usually in the TV's <b>Settings → … → About</b> (the name differs by brand).</p></div>
+<div class="col ar" dir="rtl" lang="ar"><p>أرسل هذه الصفحة (تكفي صورة لها)، ولكل ما لم ينجح <b>صورة أو فيديو قصيرًا لشاشة التلفاز</b>. الفيديو أنفع لمشكلات الصوت والسرعة.</p><p>تجد الطراز والإصدار عادةً في <b>الإعدادات ← … ← حول</b> في التلفاز (يختلف الاسم حسب الشركة).</p></div>
+</div>
+<table class="form">
+<tr><td class="l">TV brand and model <span class="ar" dir="rtl">شركة التلفاز وطرازه</span></td><td class="f"></td></tr>
+<tr><td class="l">Year of the TV <span class="ar" dir="rtl">سنة صنع التلفاز</span></td><td class="f"></td></tr>
+<tr><td class="l">System version (webOS / Tizen / Android / Fire OS) <span class="ar" dir="rtl">إصدار النظام</span></td><td class="f"></td></tr>
+<tr><td class="l">Remote (colour buttons? Magic Remote?) <span class="ar" dir="rtl">جهاز التحكم (أزرار ملونة؟ <bdi>Magic Remote</bdi>؟)</span></td><td class="f"></td></tr>
+<tr><td class="l">Phone or computer you used <span class="ar" dir="rtl">الهاتف أو الكمبيوتر الذي استخدمته</span></td><td class="f"></td></tr>
+<tr><td class="l">Install went OK? How? <span class="ar" dir="rtl">هل نجح التثبيت؟ وبأي طريقة؟</span></td><td class="f"></td></tr>
+<tr><td class="l">Numbers with ✗ <span class="ar" dir="rtl">أرقام الأسطر التي عليها ✗</span></td><td class="f"></td></tr>
+</table>
+<h3>What went wrong, in your words · <span dir="rtl">ما الذي لم ينجح، بكلماتك</span></h3>
+<div class="duo legend"><div class="col">For each problem: the line number, what you did, what you expected, what happened.</div><div class="col ar" dir="rtl">لكل مشكلة: رقم السطر، وما فعلته، وما توقعته، وما حدث.</div></div>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<h3>What did you like? What should change? · <span dir="rtl">ما الذي أعجبك؟ وما الذي يجب تغييره؟</span></h3>
+<div class="lines"><div></div><div></div><div></div></div>
+<div class="sendto">
+<span style="flex:1 1 100%">Send results to: <b>sofatube.app@proton.me</b><br><span style="font-size:9.5pt">or open an issue: github.com/sofatube/sofatube.github.io/issues</span></span>
+<span dir="rtl" style="flex:1 1 100%;text-align:right;font-size:14pt;line-height:1.4">أرسل النتائج إلى: <b><bdi dir="ltr">sofatube.app@proton.me</bdi></b><br><span style="font-size:10pt">أو افتح بلاغًا: <bdi dir="ltr">github.com/sofatube/sofatube.github.io/issues</bdi></span></span>
+</div>
+</section>
+<section class="sheet">
+<div class="band"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <g transform="scale(0.941176) translate(-82 -82)">
+  <rect x="82" y="82" width="1088" height="1088" rx="232" fill="#FF8A00"/>
+  <g fill="#93441A">
+    <path d="M342 870 L410 870 L380 940 C372 958 345 962 330 950 C322 943 321 935 324 928 Z"/>
+    <path d="M910 870 L842 870 L872 940 C880 958 907 962 922 950 C930 943 931 935 928 928 Z"/>
+  </g>
+  <path d="M315 720 V500 C315 410 380 352 520 352 H732 C872 352 937 410 937 500 V720 Z" fill="#FBF4E8"/>
+  <g fill="#FBF4E8" stroke="#FF8A00" stroke-width="14" stroke-linejoin="round">
+    <path d="M165 620 C165 570 205 541 255 541 C300 541 335 565 345 612 L364 718 L318 872 L300 872 C250 872 215 840 205 790 L185 715 C175 680 165 655 165 620 Z"/>
+    <path d="M1087 620 C1087 570 1047 541 997 541 C952 541 917 565 907 612 L888 718 L934 872 L952 872 C1002 872 1037 840 1047 790 L1067 715 C1077 680 1087 655 1087 620 Z"/>
+    <path d="M370 720 H882 C922 720 947 760 947 810 C947 850 927 875 892 875 H360 C325 875 305 850 305 810 C305 760 330 720 370 720 Z"/>
+  </g>
+  <path d="M520 462 C520 435 545 422 568 434 L728 525 C748 537 748 562 728 574 L568 664 C545 677 520 663 520 637 Z" fill="#EF4A04"/>
+  </g>
+</svg>
+<div class="t"><div class="brand">0.9.7</div><h2>What has been tested</h2></div><div class="t t-ar" dir="rtl"><div class="brand"><bdi dir="ltr">0.9.7</bdi></div><h2>ما الذي جُرِّب</h2></div></div>
+<table class="status"><tr><td><b>Android TV / Google TV</b><span class="how">The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. <b>Other brands untested.</b></span></td><td class="ar" dir="rtl"><b><bdi>Android TV</bdi> و<bdi>Google TV</bdi></b><span class="how">أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. <b>لم يُجرَّب على الشركات الأخرى.</b></span></td></tr><tr><td><b>Samsung app (<code>.wgt</code>)</b><span class="how">During 0.9.7 development, real TVs in Samsung's Remote Test Lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV. <b>The final 0.9.7 build is not yet on a real Samsung TV.</b> Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home.</span></td><td class="ar" dir="rtl"><b>تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)</b><span class="how">أثناء تطوير <bdi>0.9.7</bdi>، أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز. <b>لم تُجرَّب نسخة <bdi>0.9.7</bdi> النهائية بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</b> والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل.</span></td></tr><tr><td><b>Samsung (TizenBrew, npm <code>sofatube</code>)</b><span class="how">Samsung emulator only. <b>Never tried on a real Samsung TV.</b></span></td><td class="ar" dir="rtl"><b><bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>)</b><span class="how">محاكي <bdi>Samsung</bdi> فقط. <b>لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.</b></span></td></tr><tr><td><b>LG webOS</b><span class="how">LG emulator (webOS 4), including installing Sofa Tube from the Sofa Tube Phone app; earlier versions on a real LG TV. <b>0.9.7 not yet on a real LG TV</b>, so screen sharing stays off on LG.</span></td><td class="ar" dir="rtl"><b>LG ‏(webOS)</b><span class="how">محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب من تطبيق <bdi>Sofa Tube Phone</bdi>؛ والإصدارات السابقة على تلفاز LG حقيقي. <b>لم يُجرَّب <bdi>0.9.7</bdi> بعد على تلفاز LG حقيقي</b>، ولهذا تبقى مشاركة الشاشة متوقفة على LG.</span></td></tr><tr><td><b>Fire TV</b><span class="how"><b>Untested.</b></span></td><td class="ar" dir="rtl"><b>Fire TV</b><span class="how"><b>لم يُجرَّب.</b></span></td></tr><tr><td><b>Sofa Tube for Windows</b><span class="how">One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer’s sound in a share is not yet checked on a real TV.</span></td><td class="ar" dir="rtl"><b>صوفا تيوب لنظام <bdi>Windows</bdi></b><span class="how">كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي.</span></td></tr><tr><td><b>Sharing from an iPhone, a Mac or Linux</b><span class="how"><b>Not tried yet.</b></span></td><td class="ar" dir="rtl"><b>المشاركة من آيفون أو <bdi>Mac</bdi> أو لينكس</b><span class="how"><b>لم تُجرَّب بعد.</b></span></td></tr><tr><td><b>Install with webOS Dev Manager on a phone</b><span class="how"><b>Not tried by us yet.</b></span></td><td class="ar" dir="rtl"><b>التثبيت بـwebOS Dev Manager من الهاتف</b><span class="how"><b>لم نجرّبه بعد.</b></span></td></tr></table>
+<p class="foot">Sofa Tube (صوفا تيوب) is a free GPL-3.0 project built on webosbrew/youtube-webos, TizenBrew and TizenTube Cobalt. Not affiliated with YouTube, Google, LG or Samsung. YouTube is a trademark of Google LLC.</p>
+</section>
 </div>
 </body>
 </html>

@@ -27,7 +27,7 @@ None of them puts "what's new" at the top.
 1. **Hero:** what it is, which TVs (Android TV, Google TV, Fire TV, Samsung 2018 or newer, LG webOS), free, no account. One primary button, **Install on your TV** (to `#install`), and **What it does**. The 1-minute video. The version stays as a small badge.
 2. **What it does:** the six main feature cards with six real TV screenshots under them.
 3. **Whole TV:** the differentiator, with the phone pictures and the videos 18, 19 and 46.
-4. **Install:** Sofa Tube Setup first (`/setup`, the main route since 0.9.6), with what it asks on each brand and the USB route (`/usb`). Then "Or install it yourself" with the three per-brand cards (`#download` kept) and the test-version note.
+4. **Install:** the Sofa Tube app first (`/setup`, the main route since 0.9.6; since 0.9.7 Setup is part of the one Sofa Tube app on the phone and on Windows), with what it asks on each brand and the USB route (`/usb`). Then "Or install it yourself" with the three per-brand cards (`#download` kept) and the test-version note.
 5. **Phone remote:** connecting the phone after installing (`/remote`, video 45).
 6. **The rest:** more features, remote buttons, more screenshots.
 7. **Closing:** Install and All videos buttons, then one line: "This is Sofa Tube 0.9.6, a test version. What's new and earlier versions · What has been tested".
