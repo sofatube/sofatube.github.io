@@ -8,17 +8,17 @@
 # marked; every other way stays visible (works without JavaScript too).
 
 
-# Real screens (0.9.6): Setup on Windows (its page in Chrome) and the Android phone app (emulator), both
-# driving LG's webOS TV Emulator, which is why the addresses are 127.0.0.1 / 10.0.2.2. A real TV's address
-# in the TV list was blurred. Files in docs/assets/shots/{en,ar}/setup_*.jpg; how they were made:
-# site/NOTES-newcomer.md.
+# Real screens (0.9.7): Setup in the Sofa Tube Windows app (its page rendered in headless Chromium from the
+# app's own states, example addresses 192.168.1.20-22) and the released Android phone app on an emulator
+# driving LG's webOS TV Emulator (address 10.0.2.2). Files in docs/assets/shots/{en,ar}/setup_*.jpg; how
+# they were made: site/NOTES-newcomer.md.
 PICS = {
-    'pc': [('setup_pc_tvs', 720, 642, '1. Pick your TV, or type its address', '1. اختر تلفازك أو اكتب عنوانه'),
-           ('setup_pc_yes', 720, 770, '2. The app says what to press on the TV', '2. يقول التطبيق ما تضغطه على التلفاز'),
-           ('setup_pc_done', 720, 979, '3. Done: scan the code for the phone remote', '3. انتهى: امسح الرمز لجهاز التحكم من الهاتف')],
-    'phone': [('setup_phone_address', 390, 663, "Type the TV's address if it is not in the list", 'اكتب عنوان التلفاز إن لم يكن في القائمة'),
-              ('setup_phone_yes', 390, 782, 'Press YES on the TV when it asks', 'اضغط YES على التلفاز حين يسأل'),
-              ('setup_phone_done', 390, 664, 'Sofa Tube runs: open the phone remote', 'صوفا تيوب يعمل: افتح جهاز التحكم من الهاتف')],
+    'pc': [('setup_pc_tvs', 720, 796, '1. Pick your TV, or type its address', '1. اختر تلفازك أو اكتب عنوانه'),
+           ('setup_pc_yes', 720, 1287, '2. The app says what to do on the TV, here: type the code it shows', '2. يقول التطبيق ما تفعله على التلفاز، هنا: اكتب الرمز الذي يعرضه'),
+           ('setup_pc_done', 720, 1267, '3. Done: scan the code for the phone remote', '3. انتهى: امسح الرمز لجهاز التحكم من الهاتف')],
+    'phone': [('setup_phone_address', 390, 701, "Type the TV's address if it is not in the list", 'اكتب عنوان التلفاز إن لم يكن في القائمة'),
+              ('setup_phone_yes', 390, 816, 'Press YES on the TV when it asks', 'اضغط YES على التلفاز حين يسأل'),
+              ('setup_phone_done', 390, 671, 'Sofa Tube runs: open the phone remote', 'صوفا تيوب يعمل: افتح جهاز التحكم من الهاتف')],
 }
 
 
