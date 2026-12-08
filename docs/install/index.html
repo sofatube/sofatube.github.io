@@ -41,8 +41,56 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>Install</h1>
+<style>
+#start { margin: 0 0 28px; }
+#start[hidden] { display: none; }
+#start fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 14px; padding: 10px 14px 12px; }
+#start legend { font-weight: 700; padding: 0 6px; }
+#start .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+#start .opts label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 999px; cursor: pointer; background: var(--surface); }
+#start .opts input { accent-color: var(--orange); width: 18px; height: 18px; margin: 0; }
+#start .opts label:has(input:checked) { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
+#start .opts label:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+#start-out { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+#start-out h3 { margin-top: 0; }
+#start-out .code { font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; }
+#start-out .alt { margin-top: 10px; }
+</style>
+<section id="start" hidden aria-labelledby="start-h">
+<h2 id="start-h">Set up your TV</h2>
+<p>Two questions, then the one way that fits.</p>
+<fieldset><legend>Which TV?</legend><div class="opts"><label><input type="radio" name="tv" value="atv"> <span>Android TV · Google TV · Fire TV</span></label><label><input type="radio" name="tv" value="ss-old"> <span>Samsung, 2018 to 2023</span></label><label><input type="radio" name="tv" value="ss-new"> <span>Samsung, 2024 or newer</span></label><label><input type="radio" name="tv" value="lg"> <span>LG</span></label><label><input type="radio" name="tv" value="unsure"> <span>Not sure</span></label></div></fieldset>
+<fieldset><legend>What do you have with you?</legend><div class="opts"><label><input type="radio" name="have" value="android"> <span>An Android phone</span></label><label><input type="radio" name="have" value="iphone"> <span>An iPhone</span></label><label><input type="radio" name="have" value="win"> <span>A Windows computer</span></label><label><input type="radio" name="have" value="mac"> <span>A Mac</span></label><label><input type="radio" name="have" value="pc"> <span>Another computer (Chromebook, Linux)</span></label></div></fieldset>
+<div id="start-out" aria-live="polite" hidden></div>
+<template id="start-atv-tv"><h3>On the TV itself, with the remote (about 5 minutes)</h3><p>Install <b>Downloader</b> from the TV’s app store, open it and type:</p><p class="code"><code>sofatube.github.io/tv</code></p><p>It installs <b>Sofa Tube Installer</b>, which gets the full Sofa Tube. <a href="/install/#android">The steps, with a video</a>.</p></template><template id="start-usb"><p class="alt"><b>A box with a USB port</b> (Chromecast with Google TV, Nvidia Shield)? From Chrome or Edge on this computer: <a href="/usb/">install over a USB cable</a>, no app needed.</p></template><template id="start-app-atv"><p class="alt">Or with <a href="/setup/">the Sofa Tube app</a> on this device: it finds the TV on your Wi-Fi and installs Sofa Tube.</p></template><template id="start-app"><h3>With the Sofa Tube app (about 10 minutes)</h3><p>Get <a href="/setup/">the Sofa Tube app</a> on this device, on the same Wi-Fi as the TV, and choose <b>Add a TV</b>: it finds the TV and does the steps; you answer a few questions on the TV with the remote. The same app is then your remote.</p></template><template id="start-ss-new"><h3>With Apps2Samsung, on an Android phone</h3><p>Samsung TVs from 2024 on accept only an app signed for that TV. On a real TV at home the Sofa Tube app’s setup for them does not work yet; it is being fixed. Until then, <a href="/install/#samsung">Apps2Samsung</a> on an Android phone signs and installs Sofa Tube (about 15 minutes, one free Samsung sign-in on the phone).</p></template><template id="start-ss-new-nophone"><h3>This needs an Android phone for now</h3><p>Samsung TVs from 2024 on accept only an app signed for that TV. Apps2Samsung, which does that today, runs on an Android phone; the Sofa Tube app’s own setup for these TVs is being fixed. Borrow an Android phone once, or see <a href="/install/#samsung">the other Samsung routes</a>.</p></template><template id="start-no-app"><h3>The Sofa Tube app is not on this device</h3><p>The app that installs on the TV runs on an Android phone, a Windows computer or a Mac. Use one of them once, on the same Wi-Fi as the TV; after that, the phone remote works on any phone in the browser. Or install it yourself: <a href="{brand}">the written steps</a>.</p></template><template id="start-unsure"><h3>Find out which TV you have</h3><p>The brand is on the front of the TV and on its remote; Android TV and Google TV show “Google” or “Android TV” in their settings. <a href="/videos/#v27">Which video fits me?</a></p></template>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('start'), out = document.getElementById('start-out');
+  if (!box || !out) return;
+  box.hidden = false;
+  function val(n) { var e = box.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
+  function part(id) { var t = document.getElementById('start-' + id); return t ? t.innerHTML : ''; }
+  function pick() {
+    var tv = val('tv'), have = val('have'), html = '';
+    if (!tv || !have) { out.hidden = true; return; }
+    var computer = have === 'win' || have === 'mac' || have === 'pc';
+    var appHere = have === 'android' || have === 'win' || have === 'mac';
+    var brand = {'atv': '#android', 'ss-old': '#samsung', 'ss-new': '#samsung', 'lg': '#lg'}[tv] || '';
+    if (tv === 'unsure') html = part('unsure');
+    else if (tv === 'atv') html = part('atv-tv') + (computer ? part('usb') : '') + (appHere ? part('app-atv') : '');
+    else if (tv === 'ss-new') html = have === 'android' ? part('ss-new') : part('ss-new-nophone');
+    else html = appHere ? part('app') : part('no-app').replace('{brand}', brand);
+    out.innerHTML = html;
+    out.hidden = false;
+  }
+  box.addEventListener('change', pick);
+  pick();
+})();
+</script>
 <p>Pick your TV. Each one has a short video, then the written steps.</p>
-<p class="note"><b>Easiest:</b> <a href="/setup/">the Sofa Tube app</a> on an Android phone or a computer installs Sofa Tube on Android TV, LG and Samsung TVs (Samsung from 2024 on too), with nothing typed on the TV. The steps below are for installing it yourself.</p>
+<p class="note"><b>Easiest:</b> <a href="/setup/">the Sofa Tube app</a> on an Android phone or a computer installs Sofa Tube on Android TV, LG and Samsung TVs (Samsung from 2024 on: Apps2Samsung for now, the app’s setup for them is being fixed), with nothing typed on the TV. The steps below are for installing it yourself.</p>
 <nav class="pick" aria-label="Pick your TV">
 <a href="#android"><b>Android TV · Google TV · Fire TV</b><span>Remote only · about 5 minutes</span></a>
 <a href="#lg"><b>LG TV</b><span>Android phone or computer · about 15 minutes</span></a>
@@ -120,7 +168,7 @@
 
 <section class="tv-section" id="samsung">
 <h2>Samsung TV (Tizen)</h2>
-<div class="note"><p><b>Easiest, 2024 and newer too:</b> <a href="/setup/#setup-samsung">the Sofa Tube app</a> on a phone or computer turns on Developer mode and installs Sofa Tube; for TVs from 2024 on it gets the TV’s own Samsung certificate after one sign-in. The steps below are the Apps2Samsung route, to install it yourself.</p><p><b>Status:</b> Sofa Tube is its own app on the TV (an icon in Apps). Installed and tested with Apps2Samsung from an Android phone on three real Samsung TVs (2025, 2022 and 2020) in Samsung's Remote Test Lab. <a href="/testers/#report">Tell us how it went on yours</a>.</p></div>
+<div class="note"><p><b>Up to 2023:</b> <a href="/setup/#setup-samsung">the Sofa Tube app</a> on a phone or computer turns on Developer mode and installs Sofa Tube. <b>2024 and newer:</b> use the Apps2Samsung route below; the app’s setup for these TVs does not work yet on a real TV at home and is being fixed.</p><p><b>Status:</b> Sofa Tube is its own app on the TV (an icon in Apps). Installed and tested with Apps2Samsung from an Android phone on three real Samsung TVs (2025, 2022 and 2020) in Samsung's Remote Test Lab. <a href="/testers/#report">Tell us how it went on yours</a>.</p></div>
 <div class="howto">
 <video controls preload="none" playsinline poster="/videos/en/SofaTube-EN-30-Install-Samsung.jpg" width="1280" height="720" aria-label="Install · Samsung"><source src="/videos/en/SofaTube-EN-30-Install-Samsung.mp4" type="video/mp4"><a href="/videos/en/SofaTube-EN-30-Install-Samsung.mp4">Download the video (MP4)</a></video>
 <div><p class="kicker">▶ Video · <bdi>3:00</bdi></p><h3>Install · Samsung</h3><p>Watch it once, then follow the written steps below; pause the video at each step if you like.</p></div>

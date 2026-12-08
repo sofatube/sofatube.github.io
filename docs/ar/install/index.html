@@ -41,8 +41,56 @@
 </div></header>
 <main id="main"><div class="wrap">
 <h1>التثبيت</h1>
+<style>
+#start { margin: 0 0 28px; }
+#start[hidden] { display: none; }
+#start fieldset { border: 1px solid var(--line); border-radius: 12px; margin: 0 0 14px; padding: 10px 14px 12px; }
+#start legend { font-weight: 700; padding: 0 6px; }
+#start .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+#start .opts label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line);
+  border-radius: 999px; cursor: pointer; background: var(--surface); }
+#start .opts input { accent-color: var(--orange); width: 18px; height: 18px; margin: 0; }
+#start .opts label:has(input:checked) { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
+#start .opts label:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+#start-out { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+#start-out h3 { margin-top: 0; }
+#start-out .code { font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; }
+#start-out .alt { margin-top: 10px; }
+</style>
+<section id="start" hidden aria-labelledby="start-h">
+<h2 id="start-h">جهّز تلفازك</h2>
+<p>سؤالان، ثم الطريقة التي تناسبك.</p>
+<fieldset><legend>أي تلفاز؟</legend><div class="opts"><label><input type="radio" name="tv" value="atv"> <span><bdi>Android TV</bdi> · <bdi>Google TV</bdi> · <bdi>Fire TV</bdi></span></label><label><input type="radio" name="tv" value="ss-old"> <span><bdi>Samsung</bdi>، من 2018 إلى 2023</span></label><label><input type="radio" name="tv" value="ss-new"> <span><bdi>Samsung</bdi>، من 2024 أو أحدث</span></label><label><input type="radio" name="tv" value="lg"> <span>LG</span></label><label><input type="radio" name="tv" value="unsure"> <span>لا أعرف</span></label></div></fieldset>
+<fieldset><legend>ما الذي معك؟</legend><div class="opts"><label><input type="radio" name="have" value="android"> <span>هاتف <bdi>Android</bdi></span></label><label><input type="radio" name="have" value="iphone"> <span>آيفون</span></label><label><input type="radio" name="have" value="win"> <span>كمبيوتر <bdi>Windows</bdi></span></label><label><input type="radio" name="have" value="mac"> <span>كمبيوتر <bdi>Mac</bdi></span></label><label><input type="radio" name="have" value="pc"> <span>كمبيوتر آخر (Chromebook، لينكس)</span></label></div></fieldset>
+<div id="start-out" aria-live="polite" hidden></div>
+<template id="start-atv-tv"><h3>على التلفاز نفسه، بجهاز التحكم (نحو 5 دقائق)</h3><p>ثبّت <bdi>Downloader</bdi> من متجر التطبيقات في التلفاز، وافتحه واكتب:</p><p class="code"><code dir="ltr">sofatube.github.io/tv</code></p><p>يثبّت <bdi>Sofa Tube Installer</bdi>، وهو ينزّل صوفا تيوب الكامل. <a href="/ar/install/#android">الخطوات مع فيديو</a>.</p></template><template id="start-usb"><p class="alt"><b>جهاز فيه منفذ USB</b> (Chromecast with Google TV أو Nvidia Shield)؟ من Chrome أو Edge على هذا الكمبيوتر: <a href="/ar/usb/">ثبّته عبر كابل USB</a>، دون أي تطبيق.</p></template><template id="start-app-atv"><p class="alt">أو بـ<a href="/ar/setup/">تطبيق صوفا تيوب</a> على هذا الجهاز: يجد التلفاز على الواي فاي ويثبّت صوفا تيوب.</p></template><template id="start-app"><h3>بتطبيق صوفا تيوب (نحو 10 دقائق)</h3><p>نزّل <a href="/ar/setup/">تطبيق صوفا تيوب</a> على هذا الجهاز، على شبكة الواي فاي نفسها التي عليها التلفاز، واختر <b>«إضافة تلفاز»</b>: يجد التلفاز وينفّذ الخطوات، وتجيب عن بضعة أسئلة على التلفاز بجهاز التحكم. ثم يصبح التطبيق نفسه جهاز التحكم.</p></template><template id="start-ss-new"><h3>بـ<bdi>Apps2Samsung</bdi> على هاتف <bdi>Android</bdi></h3><p>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها لا تقبل إلا تطبيقًا موقَّعًا لذلك التلفاز. وعلى تلفاز حقيقي في المنزل لم ينجح إعداد تطبيق صوفا تيوب لها بعد، ونحن نُصلحه. وإلى ذلك الحين يوقّع <a href="/ar/install/#samsung"><bdi>Apps2Samsung</bdi></a> على هاتف <bdi>Android</bdi> صوفا تيوب ويثبّته (نحو 15 دقيقة، وتسجيل دخول واحد بحساب <bdi>Samsung</bdi> مجاني على الهاتف).</p></template><template id="start-ss-new-nophone"><h3>يلزم هاتف <bdi>Android</bdi> حاليًا</h3><p>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها لا تقبل إلا تطبيقًا موقَّعًا لذلك التلفاز. و<bdi>Apps2Samsung</bdi>، الذي يفعل ذلك اليوم، يعمل على هاتف <bdi>Android</bdi>؛ ونحن نُصلح إعداد تطبيق صوفا تيوب لهذه الأجهزة. استعر هاتف <bdi>Android</bdi> مرة واحدة، أو اطّلع على <a href="/ar/install/#samsung">طرق <bdi>Samsung</bdi> الأخرى</a>.</p></template><template id="start-no-app"><h3>تطبيق صوفا تيوب غير متاح على هذا الجهاز</h3><p>التطبيق الذي يثبّت على التلفاز يعمل على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi> أو <bdi>Mac</bdi>. استخدم أحدها مرة واحدة على شبكة الواي فاي نفسها؛ وبعدها يعمل جهاز التحكم من أي هاتف في المتصفح. أو ثبّته بنفسك: <a href="{brand}">الخطوات المكتوبة</a>.</p></template><template id="start-unsure"><h3>اعرف نوع تلفازك</h3><p>اسم الشركة على واجهة التلفاز وعلى جهاز التحكم؛ وتعرض أجهزة <bdi>Android TV</bdi> و<bdi>Google TV</bdi> كلمة «Google» أو «Android TV» في إعداداتها. <a href="/ar/videos/#v27">أي فيديو يناسبني؟</a></p></template>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('start'), out = document.getElementById('start-out');
+  if (!box || !out) return;
+  box.hidden = false;
+  function val(n) { var e = box.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
+  function part(id) { var t = document.getElementById('start-' + id); return t ? t.innerHTML : ''; }
+  function pick() {
+    var tv = val('tv'), have = val('have'), html = '';
+    if (!tv || !have) { out.hidden = true; return; }
+    var computer = have === 'win' || have === 'mac' || have === 'pc';
+    var appHere = have === 'android' || have === 'win' || have === 'mac';
+    var brand = {'atv': '#android', 'ss-old': '#samsung', 'ss-new': '#samsung', 'lg': '#lg'}[tv] || '';
+    if (tv === 'unsure') html = part('unsure');
+    else if (tv === 'atv') html = part('atv-tv') + (computer ? part('usb') : '') + (appHere ? part('app-atv') : '');
+    else if (tv === 'ss-new') html = have === 'android' ? part('ss-new') : part('ss-new-nophone');
+    else html = appHere ? part('app') : part('no-app').replace('{brand}', brand);
+    out.innerHTML = html;
+    out.hidden = false;
+  }
+  box.addEventListener('change', pick);
+  pick();
+})();
+</script>
 <p>اختر تلفازك. لكل تلفاز فيديو قصير، ثم الخطوات مكتوبة.</p>
-<p class="note"><b>الأسهل:</b> <a href="/ar/setup/">تطبيق صوفا تيوب</a> على هاتف <bdi>Android</bdi> أو كمبيوتر يثبّت صوفا تيوب على أجهزة <bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi> (ومنها أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها)، دون كتابة شيء على التلفاز. والخطوات أدناه لمن يريد التثبيت بنفسه.</p>
+<p class="note"><b>الأسهل:</b> <a href="/ar/setup/">تطبيق صوفا تيوب</a> على هاتف <bdi>Android</bdi> أو كمبيوتر يثبّت صوفا تيوب على أجهزة <bdi>Android TV</bdi> و<bdi>LG</bdi> و<bdi>Samsung</bdi> (ولأجهزة <bdi>Samsung</bdi> من 2024 وما بعدها: <bdi>Apps2Samsung</bdi> حاليًا، ونُصلح إعداد التطبيق لها)، دون كتابة شيء على التلفاز. والخطوات أدناه لمن يريد التثبيت بنفسه.</p>
 <nav class="pick" aria-label="اختر تلفازك">
 <a href="#android"><b><bdi>Android TV</bdi> · <bdi>Google TV</bdi> · <bdi>Fire TV</bdi></b><span>جهاز التحكم فقط · نحو 5 دقائق</span></a>
 <a href="#lg"><b>تلفاز LG</b><span>هاتف <bdi>Android</bdi> أو كمبيوتر · نحو 15 دقيقة</span></a>
@@ -120,7 +168,7 @@
 
 <section class="tv-section" id="samsung">
 <h2>تلفاز <bdi>Samsung</bdi> ‏(Tizen)</h2>
-<div class="note"><p><b>الأسهل، ومنه أجهزة 2024 وما بعدها:</b> <a href="/ar/setup/#setup-samsung">تطبيق صوفا تيوب</a> على الهاتف أو الكمبيوتر يفعّل وضع المطوّر ويثبّت صوفا تيوب، ويحصل لأجهزة 2024 وما بعدها على شهادة <bdi>Samsung</bdi> الخاصة بالتلفاز بعد تسجيل الدخول مرة واحدة. أما الخطوات أدناه فهي طريقة <bdi>Apps2Samsung</bdi> لمن يريد التثبيت بنفسه.</p><p><b>الحالة:</b> صوفا تيوب تطبيق مستقل على التلفاز (أيقونة في «التطبيقات»). ثُبّت وجُرِّب بـ<bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi> على ثلاثة أجهزة تلفاز <bdi>Samsung</bdi> حقيقية (من 2025 و2022 و2020) في مختبر <bdi>Samsung</bdi> عن بُعد. <a href="/ar/testers/#report">أخبرنا كيف جرى على تلفازك</a>.</p></div>
+<div class="note"><p><b>حتى 2023:</b> <a href="/ar/setup/#setup-samsung">تطبيق صوفا تيوب</a> على الهاتف أو الكمبيوتر يفعّل وضع المطوّر ويثبّت صوفا تيوب. <b>من 2024 وما بعدها:</b> استخدم طريقة <bdi>Apps2Samsung</bdi> أدناه؛ فإعداد التطبيق لهذه الأجهزة لم ينجح بعد على تلفاز حقيقي في المنزل، ونحن نُصلحه.</p><p><b>الحالة:</b> صوفا تيوب تطبيق مستقل على التلفاز (أيقونة في «التطبيقات»). ثُبّت وجُرِّب بـ<bdi>Apps2Samsung</bdi> من هاتف <bdi>Android</bdi> على ثلاثة أجهزة تلفاز <bdi>Samsung</bdi> حقيقية (من 2025 و2022 و2020) في مختبر <bdi>Samsung</bdi> عن بُعد. <a href="/ar/testers/#report">أخبرنا كيف جرى على تلفازك</a>.</p></div>
 <div class="howto">
 <video controls preload="none" playsinline poster="/videos/ar/SofaTube-AR-30-Install-Samsung.jpg" width="1280" height="720" aria-label="التثبيت · Samsung"><source src="/videos/ar/SofaTube-AR-30-Install-Samsung.mp4" type="video/mp4"><a href="/videos/ar/SofaTube-AR-30-Install-Samsung.mp4">تنزيل الفيديو (MP4)</a></video>
 <div><p class="kicker">▶ فيديو · <bdi>3:26</bdi></p><h3>التثبيت · Samsung</h3><p>شاهده مرة، ثم اتبع الخطوات المكتوبة أدناه؛ ويمكنك إيقافه مؤقتًا عند كل خطوة.</p></div>
