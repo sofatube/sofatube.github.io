@@ -15,7 +15,7 @@ YouTube without ads, your phone as the remote, screen sharing, rules for the kid
 </p>
 
 > [!NOTE]
-> **0.9.7 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested) and [Known limits](#known-limits).
+> **0.9.8 is a test version.** It has run on TV emulators and a few real TVs, not yet on every brand and model. See [What has been tested](#what-has-been-tested) and [Known limits](#known-limits).
 
 **[English](#english) · [العربية](#العربية)**
 
@@ -34,16 +34,16 @@ YouTube without ads, your phone as the remote, screen sharing, rules for the kid
 - **Muslim homes:** prayer times with the video able to pause at the adhan, Ramadan mode, Quran mode, and the whole app in Arabic.
 - **The computer:** share a window or a screen up to 4K where the TV can take it, or use the TV as an extra screen (Sofa Tube for Windows).
 
-Sofa Tube opens YouTube's own TV page and adds its features on top. Screen sharing works on Android TV and Samsung (a phone's screen from the Android app: Android TV for now) and stays off on LG until it is checked on a real LG TV.
+Sofa Tube opens YouTube's own TV page and adds its features on top. Screen sharing works on Android TV and Samsung (also a phone's screen from the Android app) and stays off on LG until it is checked on a real LG TV.
 
 ### Supported TVs
 
-| TV | How Sofa Tube runs | Install |
-| --- | --- | --- |
-| Android TV, Google TV | Its own app (`.apk`, ARM; 32- and 64-bit devices) | The Sofa Tube app, or Downloader + `sofatube.github.io/tv`, or [USB](https://sofatube.github.io/usb/) |
-| Fire TV | Same app (untested) | Downloader + `sofatube.github.io/tv` |
-| Samsung (Tizen 4.0+, 2018 or newer) | Its own app (`.wgt`); 2024+ need an app signed for that TV | The Sofa Tube app (2024+ too), or Apps2Samsung, or the TizenBrew module `sofatube` |
-| LG (webOS) | Developer Mode app (`.ipk`) plus _Sofa Tube Phone_ | The Sofa Tube app, or webOS Dev Manager + `sofatube.github.io/lg-phone` |
+| TV                                  | How Sofa Tube runs                                         | Install                                                                                               |
+| ----------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Android TV, Google TV               | Its own app (`.apk`, ARM; 32- and 64-bit devices)          | The Sofa Tube app, or Downloader + `sofatube.github.io/tv`, or [USB](https://sofatube.github.io/usb/) |
+| Fire TV                             | Same app (untested)                                        | Downloader + `sofatube.github.io/tv`                                                                  |
+| Samsung (Tizen 4.0+, 2018 or newer) | Its own app (`.wgt`); 2024+ need an app signed for that TV | The Sofa Tube app (2024+ too), or Apps2Samsung, or the TizenBrew module `sofatube`                    |
+| LG (webOS)                          | Developer Mode app (`.ipk`), one Sofa Tube icon            | The Sofa Tube app, or webOS Dev Manager + `sofatube.github.io/lg-phone`                               |
 
 ### Install: the easy way
 
@@ -53,12 +53,12 @@ Sofa Tube opens YouTube's own TV page and adds its features on top. Screen shari
 
 Short links (type them in the TV's **Downloader** app or on your phone):
 
-| Link                              | File                                                  |
-| --------------------------------- | ----------------------------------------------------- |
+| Link                          | File                                                                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `sofatube.github.io/tv`       | Sofa Tube Installer for Android TV / Google TV / Fire TV (`.apk`, small; it downloads the ~95 MB app and installs it) |
-| `sofatube.github.io/lg`       | LG main app (`.ipk`)                                  |
-| `sofatube.github.io/lg-phone` | LG _Sofa Tube Phone_ app (`.ipk`): install this one, it installs Sofa Tube |
-| `sofatube.github.io/samsung`  | Samsung app (`.wgt`, install with Apps2Samsung; from 2024 on the Sofa Tube app is easier) |
+| `sofatube.github.io/lg`       | LG: the YouTube part only (`.ipk`)                                                                                    |
+| `sofatube.github.io/lg-phone` | Sofa Tube for LG (`.ipk`): install this one, it installs the rest                                                     |
+| `sofatube.github.io/samsung`  | Samsung app (`.wgt`, install with Apps2Samsung; from 2024 on the Sofa Tube app is easier)                             |
 
 #### Android TV · Google TV · Fire TV (no computer)
 
@@ -77,7 +77,7 @@ Fallback: copy the `.apk` from the [release](https://github.com/sofatube/sofatub
 2. Create a free LG developer account at [webostv.developer.lge.com](https://webostv.developer.lge.com/).
 3. On the TV, install **Developer Mode** from the LG Content Store, open it and sign in. Turn **Dev Mode Status** on (the TV restarts), open it again and turn **Key Server** on. Note the **IP address** and the **passphrase**.
 4. On an Android phone on the same Wi-Fi, install **webOS Dev Manager** (Android `.apk` on its [GitHub releases page](https://github.com/webosbrew/dev-manager-desktop/releases/latest)), and add the TV with that IP and passphrase.
-5. On the phone, download **`sofatube.github.io/lg-phone`** and install it from webOS Dev Manager. On the TV, open **Sofa Tube Phone** and press **OK** at "Install Sofa Tube": it downloads, checks, installs and opens Sofa Tube (the TV needs internet). To install Sofa Tube yourself instead: `sofatube.github.io/lg`.
+5. On the phone, download **`sofatube.github.io/lg-phone`** and install it from webOS Dev Manager. On the TV, open **Sofa Tube** from the Home screen and press **OK** at "Install Sofa Tube": it downloads, checks, installs and opens it (the TV needs internet). To install the YouTube part yourself instead: `sofatube.github.io/lg`.
 6. On the TV, open **Sofa Tube**.
 
 Developer Mode sessions **expire**: open the Developer Mode app now and then and extend the session, or the developer apps stop working.
@@ -98,16 +98,16 @@ Already use TizenBrew? Add the NPM module **`sofatube`** instead (Green → NPM)
 
 ### What has been tested
 
-| TV | Status for 0.9.7 |
-| --- | --- |
-| Android TV / Google TV | The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. **Other brands untested.** |
-| Samsung app (`.wgt`) | During 0.9.7 development, real TVs in Samsung's Remote Test Lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV. **The final 0.9.7 build is not yet on a real Samsung TV.** Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home. |
-| Samsung (TizenBrew, npm `sofatube`) | Samsung emulator only. **Never tried on a real Samsung TV.** |
-| LG webOS | LG emulator (webOS 4), including installing Sofa Tube from the Sofa Tube Phone app; earlier versions on a real LG TV. **0.9.7 not yet on a real LG TV**, so screen sharing stays off on LG. |
-| Fire TV | **Untested.** |
-| Sofa Tube for Windows | One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer's sound in a share is not yet checked on a real TV. |
-| Sharing from an iPhone, a Mac or Linux | **Not tried yet.** |
-| Install with webOS Dev Manager on a phone | **Not tried by us yet.** |
+| TV                                        | Status for 0.9.8                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android TV / Google TV                    | The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. 0.9.8 on the same TV on 2026-12-10: installed over 0.9.7 with the settings kept, playback, the phone remote, and sharing from the Sofa Tube app. **Other brands untested.**                                                                                                                                                                                                                                           |
+| Samsung app (`.wgt`)                      | During 0.9.7 development, real TVs in Samsung's Remote Test Lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV. **The final 0.9.7 and 0.9.8 builds are not yet on a real Samsung TV.** Since then: sharing from the Sofa Tube app and Sofa Tube for Windows checked on a 2022 TV (Tizen 6.5) in the lab; the reworked setup, Whole TV and updates for 2024 and newer TVs are **not yet tried on a real TV at home**. Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home. |
+| Samsung (TizenBrew, npm `sofatube`)       | Samsung emulator only. **Never tried on a real Samsung TV.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| LG webOS                                  | LG emulator (webOS 4), including installing Sofa Tube as one app with one icon; earlier versions on a real LG TV. **0.9.7 and later not yet on a real LG TV**, so screen sharing stays off on LG.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Fire TV                                   | **Untested.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Sofa Tube for Windows                     | One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer's sound in a share is not yet checked on a real TV. Sharing to a Samsung TV checked in Samsung's test lab (a 2022 TV), not yet on a home network; LG TVs can't receive it yet.                                                                                                                                                                                                                                                                                                                                     |
+| Sharing from an iPhone, a Mac or Linux    | **Not tried yet.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Install with webOS Dev Manager on a phone | **Not tried by us yet.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 Please report what works and what does not: [open an issue](https://github.com/sofatube/sofatube.github.io/issues) or write to **sofatube.app@proton.me**.
 
@@ -122,8 +122,8 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 
 ### Known limits
 
-- LG: screen sharing stays off until it is checked on a real LG TV. After a TV restart, open _Sofa Tube Phone_ once for the phone, Control from away and the family plan's bedtime and allowed apps. Developer Mode sessions expire.
-- The Android phone app shares its screen to Android TV only for now; a computer's browser and Sofa Tube for Windows share to Android TV and Samsung.
+- LG: screen sharing stays off until it is checked on a real LG TV. After a TV restart, open _Sofa Tube_ once from its icon for the phone, Control from away and the family plan's bedtime and allowed apps. Developer Mode sessions expire.
+- The Android phone app, a computer's browser and Sofa Tube for Windows share to Android TV and Samsung; sharing to Samsung from the phone app and Windows is checked in Samsung's test lab (a 2022 TV), not yet on a home network.
 - An iPhone or iPad can't share its screen from a browser; its photos and videos still go to the TV.
 - Samsung's whole-TV features have limits (allowed apps for the common apps only, no rules for HDMI inputs).
 - Sofa Tube for Windows is not signed, so Windows SmartScreen warns once (More info → Run anyway); Android asks once to allow installing apps from your browser.
@@ -146,7 +146,7 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 - **الضيوف والأصدقاء:** ليلة الألعاب (الانضمام من رمز QR على التلفاز، دون تطبيق)، ومشاركة الشاشة بعد أن يسأل التلفاز.
 - **الكمبيوتر:** شارك نافذة أو شاشة حتى دقة <bdi>4K</bdi> حيث يستطيع التلفاز، أو اجعل التلفاز شاشة إضافية (صوفا تيوب لنظام <bdi>Windows</bdi>).
 
-يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها ميزاته. ومشاركة الشاشة تعمل على <bdi>Android TV</bdi> و<bdi>Samsung</bdi> (وشاشة الهاتف من تطبيق <bdi>Android</bdi> على <bdi>Android TV</bdi> فقط حاليًا)، وتبقى متوقفة على <bdi>LG</bdi> إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي.
+يفتح صوفا تيوب صفحة YouTube الخاصة بالتلفاز ويضيف إليها ميزاته. ومشاركة الشاشة تعمل على <bdi>Android TV</bdi> و<bdi>Samsung</bdi> (وشاشة الهاتف من تطبيق <bdi>Android</bdi> أيضًا)، وتبقى متوقفة على <bdi>LG</bdi> إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي.
 
 ### التثبيت: أسهل طريقة
 
@@ -156,12 +156,12 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 
 روابط قصيرة (اكتبها في تطبيق **Downloader** على التلفاز أو في هاتفك):
 
-| الرابط | الملف |
-| --- | --- |
-| <code dir="ltr">sofatube.github.io/tv</code> | مثبّت صوفا تيوب لـAndroid TV وGoogle TV وFire TV (ملف apk صغير، ينزّل التطبيق بحجم نحو 95 ميغابايت ويثبّته) |
-| <code dir="ltr">sofatube.github.io/lg</code> | تطبيق LG الرئيسي (ملف ipk) |
-| <code dir="ltr">sofatube.github.io/lg-phone</code> | تطبيق <bdi>Sofa Tube Phone</bdi> لـLG (ملف ipk): ثبّته وحده، وهو يثبّت صوفا تيوب |
-| <code dir="ltr">sofatube.github.io/samsung</code> | تطبيق <bdi>Samsung</bdi> (ملف wgt، يُثبَّت بـ<bdi>Apps2Samsung</bdi>؛ ومن 2024 وما بعدها تطبيق صوفا تيوب أسهل) |
+| الرابط                                             | الملف                                                                                                       |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| <code dir="ltr">sofatube.github.io/tv</code>       | مثبّت صوفا تيوب لـAndroid TV وGoogle TV وFire TV (ملف apk صغير، ينزّل التطبيق بحجم نحو 95 ميغابايت ويثبّته)    |
+| <code dir="ltr">sofatube.github.io/lg</code>       | LG: جزء YouTube وحده (ملف ipk)                                                                              |
+| <code dir="ltr">sofatube.github.io/lg-phone</code> | صوفا تيوب لـLG (ملف ipk): ثبّته وحده، وهو يثبّت الباقي                                                        |
+| <code dir="ltr">sofatube.github.io/samsung</code>  | تطبيق <bdi>Samsung</bdi> (ملف wgt، يُثبَّت بـ<bdi>Apps2Samsung</bdi>؛ ومن 2024 وما بعدها تطبيق صوفا تيوب أسهل) |
 
 #### <bdi>Android TV</bdi> · <bdi>Google TV</bdi> · <bdi>Fire TV</bdi> (دون كمبيوتر)
 
@@ -180,7 +180,7 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 2. أنشئ حساب مطوّر مجانيًا من LG في <a href="https://webostv.developer.lge.com/">webostv.developer.lge.com</a>.
 3. على التلفاز، ثبّت تطبيق **Developer Mode** من متجر LG Content Store، وافتحه وسجّل الدخول. فعّل **Dev Mode Status** (يُعاد تشغيل التلفاز)، ثم افتحه مجددًا وفعّل **Key Server**. دوّن **عنوان IP** و**عبارة المرور** (Passphrase).
 4. على هاتف <bdi>Android</bdi> متصل بالواي فاي نفسه، ثبّت **webOS Dev Manager** (ملف apk لأجهزة <bdi>Android</bdi> في <a href="https://github.com/webosbrew/dev-manager-desktop/releases/latest">صفحة إصداراته على GitHub</a>)، وأضف التلفاز بعنوان IP وعبارة المرور.
-5. على الهاتف، نزّل <code dir="ltr">sofatube.github.io/lg-phone</code> وثبّته من webOS Dev Manager. وعلى التلفاز، افتح **<bdi>Sofa Tube Phone</bdi>** واضغط **OK** عند «ثبّت صوفا تيوب»: ينزّل صوفا تيوب ويتحقق منه ويثبّته ويفتحه (يحتاج التلفاز إلى الإنترنت). وإن أردت تثبيت صوفا تيوب بنفسك: <code dir="ltr">sofatube.github.io/lg</code>.
+5. على الهاتف، نزّل <code dir="ltr">sofatube.github.io/lg-phone</code> وثبّته من webOS Dev Manager. وعلى التلفاز، افتح **صوفا تيوب** من الشاشة الرئيسية واضغط **OK** عند «ثبّت صوفا تيوب»: ينزّل صوفا تيوب ويتحقق منه ويثبّته ويفتحه (يحتاج التلفاز إلى الإنترنت). وإن أردت تثبيت جزء YouTube بنفسك: <code dir="ltr">sofatube.github.io/lg</code>.
 6. على التلفاز، افتح **Sofa Tube**.
 
 لجلسة وضع المطوّر مدة **تنتهي**: افتح تطبيق Developer Mode من حين لآخر ومدّد الجلسة، وإلا توقفت تطبيقات المطوّر عن العمل.
@@ -201,16 +201,16 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 
 ### ما الذي جُرِّب
 
-| التلفاز | الحالة في <bdi>0.9.7</bdi> |
-| --- | --- |
-| Android TV وGoogle TV | أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. **لم يُجرَّب على الشركات الأخرى.** |
-| تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>) | أثناء تطوير <bdi>0.9.7</bdi>، أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز. **لم تُجرَّب نسخة <bdi>0.9.7</bdi> النهائية بعد على تلفاز <bdi>Samsung</bdi> حقيقي.** والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل. |
-| <bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>) | محاكي <bdi>Samsung</bdi> فقط. **لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.** |
-| LG ‏(webOS) | محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب من تطبيق <bdi>Sofa Tube Phone</bdi>؛ والإصدارات السابقة على تلفاز LG حقيقي. **لم يُجرَّب <bdi>0.9.7</bdi> بعد على تلفاز LG حقيقي**، ولهذا تبقى مشاركة الشاشة متوقفة على LG. |
-| Fire TV | **لم يُجرَّب.** |
-| صوفا تيوب لنظام <bdi>Windows</bdi> | كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي. |
-| المشاركة من آيفون أو <bdi>Mac</bdi> أو لينكس | **لم تُجرَّب بعد.** |
-| التثبيت بـwebOS Dev Manager من الهاتف | **لم نجرّبه بعد.** |
+| التلفاز                                                              | الحالة في <bdi>0.9.8</bdi>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android TV وGoogle TV                                                | أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. و<bdi>0.9.8</bdi> على التلفاز نفسه في 2026-12-10: ثُبّت فوق <bdi>0.9.7</bdi> مع بقاء الإعدادات، والتشغيل، وجهاز التحكم من الهاتف، والمشاركة من تطبيق صوفا تيوب. **لم يُجرَّب على الشركات الأخرى.**                                                                                                                                                                                                                                                                                                                                                                  |
+| تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)           | أثناء تطوير <bdi>0.9.7</bdi>، أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز. **لم تُجرَّب نسختا <bdi>0.9.7</bdi> و<bdi>0.9.8</bdi> النهائيتان بعد على تلفاز <bdi>Samsung</bdi> حقيقي.** وبعدها: جُرِّبت المشاركة من تطبيق صوفا تيوب ومن صوفا تيوب لنظام <bdi>Windows</bdi> على تلفاز من 2022 (<bdi>Tizen 6.5</bdi>) في المختبر؛ أما الإعداد الجديد و«التلفاز كله» والتحديثات لأجهزة 2024 وما بعدها فـ**لم تُجرَّب بعد على تلفاز حقيقي في المنزل**. والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل. |
+| <bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>) | محاكي <bdi>Samsung</bdi> فقط. **لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| LG ‏(webOS)                                                          | محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب تطبيقًا واحدًا بأيقونة واحدة؛ والإصدارات السابقة على تلفاز LG حقيقي. **لم يُجرَّب <bdi>0.9.7</bdi> وما بعده على تلفاز LG حقيقي**، ولهذا تبقى مشاركة الشاشة متوقفة على LG.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Fire TV                                                              | **لم يُجرَّب.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| صوفا تيوب لنظام <bdi>Windows</bdi>                                   | كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي. وجُرِّبت المشاركة على تلفاز <bdi>Samsung</bdi> في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم تُجرَّب بعد على شبكة منزلية؛ ولا تستقبله أجهزة <bdi>LG</bdi> بعد.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| المشاركة من آيفون أو <bdi>Mac</bdi> أو لينكس                         | **لم تُجرَّب بعد.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| التثبيت بـwebOS Dev Manager من الهاتف                                | **لم نجرّبه بعد.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 أخبرنا بما نجح وما لم ينجح: <a href="https://github.com/sofatube/sofatube.github.io/issues">افتح بلاغًا (Issue)</a> أو راسلنا على <bdi>sofatube.app@proton.me</bdi>.
 
@@ -220,8 +220,8 @@ The Sofa Tube app checks the signed release list and each file's checksum before
 
 ### الحدود المعروفة
 
-- <bdi>LG</bdi>: تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي. وبعد إعادة تشغيل التلفاز افتح <bdi>Sofa Tube Phone</bdi> مرة واحدة. ولجلسة وضع المطوّر مدة تنتهي.
-- تطبيق <bdi>Android</bdi> على الهاتف يشارك شاشته مع <bdi>Android TV</bdi> فقط حاليًا؛ ومتصفح الكمبيوتر وصوفا تيوب لنظام <bdi>Windows</bdi> يشاركان مع <bdi>Android TV</bdi> و<bdi>Samsung</bdi>.
+- <bdi>LG</bdi>: تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي. وبعد إعادة تشغيل التلفاز افتح صوفا تيوب مرة واحدة من أيقونته. ولجلسة وضع المطوّر مدة تنتهي.
+- تطبيق <bdi>Android</bdi> على الهاتف ومتصفح الكمبيوتر وصوفا تيوب لنظام <bdi>Windows</bdi> تشارك مع <bdi>Android TV</bdi> و<bdi>Samsung</bdi>؛ وقد جُرِّبت المشاركة إلى <bdi>Samsung</bdi> من تطبيق الهاتف ومن <bdi>Windows</bdi> في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم تُجرَّب بعد على شبكة منزلية.
 - لا يستطيع آيفون أو آيباد مشاركة شاشته من المتصفح؛ لكن صوره وفيديوهاته تصل إلى التلفاز.
 - لميزات التلفاز كله على <bdi>Samsung</bdi> حدود (التطبيقات المسموح بها للتطبيقات الشائعة فقط، ولا قواعد لمصادر HDMI).
 - صوفا تيوب لنظام <bdi>Windows</bdi> غير موقَّع، فيحذّر <bdi>Windows SmartScreen</bdi> مرة واحدة («مزيد من المعلومات» ثم «التشغيل على أي حال»)؛ ويطلب <bdi>Android</bdi> مرة واحدة السماح للمتصفح بتثبيت التطبيقات.

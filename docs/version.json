@@ -1,37 +1,37 @@
 {
   "schema": 1,
-  "version": "0.9.7",
-  "date": "2026-12-07",
-  "notes": "https://github.com/sofatube/sofatube.github.io/releases/tag/v0.9.7",
+  "version": "0.9.8",
+  "date": "2026-12-11",
+  "notes": "https://github.com/sofatube/sofatube.github.io/releases/tag/v0.9.8",
   "android": {
-    "version": "0.9.7",
-    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.7/SofaTube-0.9.7-AndroidTV-arm.apk",
-    "sha256": "bae8ea40f56c4913df2e792f0f7b144beff67f5a83e08b0f928bcfd5f1f5de0c",
-    "size": 98010891,
+    "version": "0.9.8",
+    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.8/SofaTube-0.9.8-AndroidTV-arm.apk",
+    "sha256": "b431735525b6b0b2212508e913337a14a0c837c98bc93ef95a60147da89684a5",
+    "size": 98026890,
     "minSdk": 24
   },
   "lg": {
-    "version": "0.9.7",
-    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.7/SofaTube-0.9.7-LG.ipk",
-    "sha256": "f548930180f21a4a006cff6732f0a0207712ec25a91788cc2f78622c61fdeb82",
-    "size": 2859604,
+    "version": "0.9.8",
+    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.8/SofaTube-0.9.8-LG.ipk",
+    "sha256": "932bdb18ea1b6f10e4d0b10e36499b02b30217160d96904e77fd1b697ff882e2",
+    "size": 2864174,
     "minOs": "webOS 4"
   },
   "lgPhone": {
-    "version": "1.1.8",
-    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.7/SofaTube-Phone-1.1.8-LG.ipk",
-    "sha256": "981e69f34ebe037f3a00505eed014daca9992c28c448bf3f19648a2a62161181",
-    "size": 820364
+    "version": "1.2.0",
+    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.8/SofaTube-Phone-1.2.0-LG.ipk",
+    "sha256": "f03393bf5370c3f132b25cd6a3113a27c335faf0a8bf1d89e3a185705bdf0cb7",
+    "size": 970906
   },
   "samsung": {
-    "version": "0.9.7",
+    "version": "0.9.8",
     "npm": "sofatube"
   },
   "samsungWgt": {
-    "version": "0.9.7",
-    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.7/SofaTube-0.9.7-Samsung.wgt",
-    "sha256": "aad489a3a0544cc0066d80ced9bcec8f807c8428b6d910e8b11ddaab167b8bdf",
-    "size": 1608310
+    "version": "0.9.8",
+    "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.8/SofaTube-0.9.8-Samsung.wgt",
+    "sha256": "938e6dca16ec00db5d4ab8b263fbd26574cb6d5756c8bd420799fd3370a67a8c",
+    "size": 1617340
   },
-  "sig": {"alg":"ed25519","key":"st1","value":"O20QYN5M/z7LWJAcQLZv/E4RKLdgjuOdkExGzbUEL+S7HDMyZAB6XhCzeMvCcPlhbWm3DeQyMo9t+BrmzAIuAw=="}
+  "sig": {"alg":"ed25519","key":"st1","value":"MpONuHn6OtHlDFNwOEeSK7vp3ozu2b6SQEh4XIykpdrbmqC2v3OALKHLCCSxVl/vDEc2JfDuZEHgLVIBujAWCQ=="}
 }
