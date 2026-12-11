@@ -49,11 +49,11 @@
 <ul class="ticks">
 <li><b>Android TV and Google TV:</b> type the code the TV shows into the app, then press Install on the TV once.</li>
 <li><b>LG:</b> press YES on the TV; the app turns on Developer Mode and installs Sofa Tube itself (a free LG developer account is needed).</li>
-<li><b>Samsung, 2018 to today:</b> the app turns on Developer mode and installs Sofa Tube. Samsung TVs from 2024 on accept only an app signed for that TV: on a real TV at home the app’s setup for them does not work yet and is being fixed; until then, install with Apps2Samsung.</li>
+<li><b>Samsung, 2018 to today:</b> the app turns on Developer mode and installs Sofa Tube. Samsung TVs from 2024 on accept only an app signed for that TV: the app makes the TV’s own Samsung certificate after you sign in once with a free Samsung account, then signs and installs Sofa Tube.</li>
 <li><b>Updates:</b> one tap on <b>Update the TV</b> on the phone.</li>
 </ul>
 <div class="row"><a class="btn" href="#setup-ways">Get the Sofa Tube app</a> <a class="btn ghost" href="/install/">Install it yourself</a></div>
-<p class="meta">The Samsung certificate route worked only in Samsung’s Remote Test Lab (a 2024 TV, Tizen 8, installed from a computer). On a real 2025 Samsung at home, the phone app neither opened Developer mode nor made the certificate by itself; this is being fixed. Only an iPhone? Use a computer once. Fire TV: the Downloader app (<a href="/install/#android">install steps</a>).</p>
+<p class="meta">The Samsung certificate route worked on a real 2024 Samsung TV (Tizen 8) in Samsung’s Remote Test Lab; the setup for 2024 and newer TVs is not yet confirmed on a real TV at home. If it stops, Apps2Samsung on an Android phone also installs Sofa Tube. Only an iPhone? Use a computer once. Fire TV: the Downloader app (<a href="/install/#android">install steps</a>).</p>
 </div>
 <div class="phones app-shots"><figure><img src="/assets/shots/en/n97_add.jpg" alt="Add a TV: does it have Sofa Tube yet?" width="424" height="320" loading="lazy" decoding="async"><figcaption>1. Add a TV</figcaption></figure><figure><img src="/assets/shots/en/n97_installing.jpg" alt="Installing on the living room TV, step by step" width="424" height="581" loading="lazy" decoding="async"><figcaption>2. The app does the steps</figcaption></figure></div>
 </section>
@@ -110,21 +110,20 @@
 <li>Press <b>YES</b> on the TV when it asks to allow Sofa Tube (once).</li>
 <li>The app opens the <b>Developer Mode</b> app (or its LG Content Store page, to install it). Sign in with your free LG developer account (made in a browser at <a href="https://webostv.developer.lge.com/">webostv.developer.lge.com</a>): select the field on the TV with OK and type in the app.</li>
 <li>Turn on <b>Dev Mode Status</b> (the TV restarts), then <b>Key Server</b>.</li>
-<li>Type the Passphrase the TV shows in the app: it installs Sofa Tube and Sofa Tube Phone itself and opens Sofa Tube.</li>
+<li>Type the Passphrase the TV shows in the app: it installs Sofa Tube (both of its parts) itself and opens it.</li>
 </ol>
-<p class="meta">Not yet tried on a real LG TV (only the LG emulator). LG needs two apps: Sofa Tube and Sofa Tube Phone. After the TV restarts, the away and family features wait until Sofa Tube Phone runs again.</p>
+<p class="meta">Not yet tried on a real LG TV (only the LG emulator). On LG, Sofa Tube is one icon that starts a small helper part, then the YouTube part. After the TV restarts, the away and family features wait until Sofa Tube is opened from its icon again.</p>
 <div class="shots free one"><figure><img src="/assets/shots/en/setup_lg_yes.jpg" alt="On the TV: LG asks once, press YES" width="980" height="316" loading="lazy" decoding="async"><figcaption>On the TV: LG asks once, press YES</figcaption></figure></div>
 <p class="meta">The Developer Mode session runs out: <a href="/install/#lg-update">how to keep it</a>.</p></section>
 <section class="tv-section" id="setup-samsung">
 <h3>Samsung TV (Tizen)</h3>
-<div class="note" role="note"><p><b>2024 and newer:</b> on a real 2025 Samsung at home, the app did not yet open Developer mode or make the certificate by itself; this is being fixed. Until then, install Sofa Tube with the <a href="/install/#samsung">Apps2Samsung route</a>. The app’s steps below work on 2018 to 2023 TVs.</p></div>
 <ol class="steps">
 <li>Choose <b>Allow</b> on the TV when it asks about Sofa Tube (once).</li>
-<li>The app opens Apps and presses 1 2 3 4 5. In the <b>Developer mode</b> window switch it on, select the <b>Host PC IP</b> field with OK (the app types the phone's or computer's address), press OK and restart the TV (hold the Power button).</li>
+<li>The app opens Apps and presses 1 2 3 4 5 only once it knows Apps is open; otherwise it shows you the steps to do with the remote. In the <b>Developer mode</b> window switch it on, select the <b>Host PC IP</b> field with OK (the app types the phone's or computer's address), press OK and restart the TV: unplug it for 60 seconds (standby is not enough).</li>
 <li>The app installs Sofa Tube, repeats the step above with <b>127.0.0.1</b> (Sofa Tube needs it to start) and opens it.</li>
-<li>Samsung TVs from 2024 on (Tizen 8 and newer) take only an app signed for that TV. The app gets that certificate from Samsung: tap <b>Sign in with Samsung</b> and sign in once with a free Samsung account on Samsung's own page (Sofa Tube never sees the password), then confirm it is your account. The app signs Sofa Tube for this TV and installs it. The certificate stays on your phone or computer, so updates need no sign-in for a year; save a <b>Samsung backup</b> from More options. If a step fails, the app shows the <a href="/install/#samsung">Apps2Samsung route</a>.</li>
+<li>Samsung TVs from 2024 on (Tizen 8 and newer) take only an app signed for that TV. The app gets that certificate from Samsung: tap <b>Sign in with Samsung</b> and sign in once with a free Samsung account on Samsung's own page (Sofa Tube never sees the password), then confirm it is your account. The app signs Sofa Tube for this TV and installs it. The certificate stays on your phone or computer, so updates need no sign-in for a year: on an Android phone the app signs and installs them (<b>Updates</b> → <b>Sign and install from this phone</b>); save a <b>Samsung backup</b> from More options. If a step fails, the app says why in plain words, with <b>Start again</b> and <b>Copy details</b>; the <a href="/install/#samsung">Apps2Samsung route</a> is under More options.</li>
 </ol>
-<p class="meta">The certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung's Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. The route up to 2023 was tried from a computer on the lab's TVs. On a real 2025 TV at home it did not work yet from the phone app; this is being fixed.</p></section>
+<p class="meta">The certificate route was proven on a real 2024 Samsung TV (Tizen 8) in Samsung's Remote Test Lab: install, the phone remote, a 1080p share, whole-screen live view and the TV health check. The route up to 2023 was tried from a computer on the lab's TVs. The phone app's setup for 2024 and newer TVs is not yet confirmed on a real TV at home.</p></section>
 
 <h2>Privacy</h2>
 <ul>
