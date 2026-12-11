@@ -237,8 +237,10 @@
   let appSays = false;
   let appUps = false; // sends a video's bytes to the TV itself (tv-direct.js)
   let appConverts = false; // makes what the TV can't play playable (tv-convert.js)
+  let appSigns = false; // signs a Samsung 2024+ update with its keys (tv-sign.js)
   let appBuzz = false; // plays the taps' buzz itself (Buzz.java)
   let appBuzzOff = false; // ...and the phone's touch vibration is off
+  let appTvSock = false; // a Samsung TV's remote socket (tv-sock.js)
   let nextId = 1e9;
   const appEv = {};
   window.addEventListener('message', function (e) {
@@ -256,8 +258,10 @@
     appSays = d.can.indexOf('say') >= 0;
     appUps = d.can.indexOf('serve') >= 0;
     appConverts = d.can.indexOf('convert') >= 0;
+    appSigns = d.can.indexOf('tvsign') >= 0;
     appBuzz = d.can.indexOf('buzz') >= 0;
     appBuzzOff = d.buzzOff === true;
+    appTvSock = d.can.indexOf('tvsock') >= 0;
     appPort.addEventListener('message', function (m) {
       let a;
       try {
@@ -511,6 +515,24 @@
         id: () => nextId++
       })
     : null;
+  // tv-sock.js: a Samsung TV's remote socket through the app (0.9.8)
+  const tvSock = self.sofaTvSock
+    ? self.sofaTvSock({
+        port: () => appPort,
+        on: () => appTvSock,
+        ev: appEv,
+        id: () => nextId++
+      })
+    : null;
+  // tv-sign.js: a Samsung 2024+ update signed by the app (gap 8)
+  const sign = self.sofaTvSign
+    ? self.sofaTvSign({
+        port: () => appPort,
+        signs: () => appSigns,
+        ev: appEv,
+        id: () => nextId++
+      })
+    : null;
   // tv-list.js: the app's one TV list for the page (0.9.7 part E)
   const tvList = self.sofaTvList || null;
   let shareAt = 0;
@@ -541,6 +563,8 @@
     } else if (more && more.msg(me, f, d, live)) return true;
     else if (direct && direct.msg(me, f, d, live)) return true;
     else if (convert && convert.msg(me, f, d, live)) return true;
+    else if (tvSock && tvSock.msg(me, f, d, live)) return true;
+    else if (sign && sign.msg(me, f, d, live)) return true;
     else if (tvList && tvList.msg(me, f, d, live)) return true;
     else if (d.kind === 'closed') {
       // Disconnect is a tap in the page: a page can't send the app back to
@@ -558,6 +582,8 @@
       share: !!(appPort && appShares),
       say: !!(appPort && appSays),
       convert: !!(appPort && appConverts),
+      tvsock: !!(appPort && appTvSock),
+      sign: !!(appPort && appSigns),
       // the app's one TV list (tv-list.js; part E): {tvs, setup}
       ...(tvList ? tvList.caps() : {})
     });
@@ -578,6 +604,10 @@
       (direct ? direct.shim : 'function () {}') +
       ')(cfg, caps);(' +
       (convert ? convert.shim : 'function () {}') +
+      ')(cfg, caps);(' +
+      (tvSock ? tvSock.shim : 'function () {}') +
+      ')(cfg, caps);(' +
+      (sign ? sign.shim : 'function () {}') +
       ')(cfg, caps);(' +
       (tvList ? tvList.shim : 'function () {}') +
       ')(cfg, caps);}'
