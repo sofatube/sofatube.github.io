@@ -172,7 +172,7 @@ def footer(lang):
 <p>صوفا تيوب مشروع مجاني برخصة <a href="{REPO}/blob/main/LICENSE"><bdi>GPL-3.0</bdi></a>، مبني على <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a> و<a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> (لمطوّره <bdi>Reis Can</bdi>) و<a href="https://github.com/reisxd/TizenTube">TizenTube</a> و<a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (المبني على <bdi>Cobalt</bdi> من Google برخصة <bdi>Apache-2.0</bdi>)، ويستخدم <a href="https://sponsor.ajay.app/">SponsorBlock</a>. خط العناوين <bdi>Baloo Bhaijaan 2</bdi> برخصة <a href="/assets/fonts/OFL.txt">SIL OFL</a>.</p>
 <p>صوفا تيوب غير تابع لـYouTube أو Google أو LG أو <bdi>Samsung</bdi>. YouTube علامة تجارية لشركة <bdi>Google LLC</bdi>.</p>
 <p><a href="/ar/family/">العائلة</a> · <a href="/ar/features/">الميزات</a> · <a href="/ar/sharing/">المشاركة</a> · <a href="/ar/setup/">تطبيق صوفا تيوب</a> · <a href="/ar/faq/">الأسئلة الشائعة</a></p>
-<p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="/ar/news/">سجل الإصدارات</a> · <a href="{RELEASES}">كل الملفات</a></p>
+<p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="{RELEASES}">كل الملفات</a></p>
 </div></footer>'''
     return f'''<footer class="site-foot"><div class="wrap">
 {share_block(lang, 'foot')}
@@ -180,7 +180,7 @@ def footer(lang):
 <p>Sofa Tube is a free <a href="{REPO}/blob/main/LICENSE">GPL-3.0</a> project built on <a href="https://github.com/webosbrew/youtube-webos">webosbrew/youtube-webos</a>, <a href="https://github.com/reisxd/TizenBrew">TizenBrew</a> by Reis Can, <a href="https://github.com/reisxd/TizenTube">TizenTube</a> and <a href="https://github.com/reisxd/TizenTubeCobalt">TizenTube Cobalt</a> (based on Google's Cobalt, Apache-2.0), and uses <a href="https://sponsor.ajay.app/">SponsorBlock</a>. Headings use Baloo Bhaijaan 2 (<a href="/assets/fonts/OFL.txt">SIL OFL</a>).</p>
 <p>Not affiliated with YouTube, Google, LG or Samsung. YouTube is a trademark of Google LLC; Sofa Tube (صوفا تيوب) is not a Google product.</p>
 <p><a href="/family/">Family</a> · <a href="/features/">Features</a> · <a href="/sharing/">Sharing</a> · <a href="/setup/">The Sofa Tube app</a> · <a href="/faq/">FAQ</a></p>
-<p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="/news/">Version history</a> · <a href="{RELEASES}">All files (releases)</a></p>
+<p><a href="{REPO}">github.com/sofatube/sofatube.github.io</a> · <a href="{RELEASES}">All files (releases)</a></p>
 </div></footer>'''
 
 
@@ -188,8 +188,8 @@ def footer(lang):
 
 def test_note(lang):
     return L(lang,
-             f'<div class="note" role="note"><p><b>{VER} is a test version.</b> It was tried on TV emulators (software copies of a TV) and on a few real TVs (one Android TV with the final build, Samsung TVs in Samsung’s test lab during development), not yet on every brand and model. <a href="/testers/#status">What has been tested</a>.</p></div>',
-             f'<div class="note" role="note"><p><b>هذه نسخة تجريبية (<bdi>{VER}</bdi>).</b> جُرِّبت على محاكيات التلفاز (نسخ برمجية من التلفاز) وعلى بضعة أجهزة حقيقية (تلفاز <bdi>Android</bdi> واحد بالنسخة النهائية، وأجهزة <bdi>Samsung</bdi> في مختبر <bdi>Samsung</bdi> للاختبار أثناء التطوير)، ولم تُجرَّب بعد على كل الأنواع والطرازات. <a href="/ar/testers/#status">ما الذي جُرِّب</a>.</p></div>')
+             f'<div class="note" role="note"><p><b>{VER} is a test version.</b> It was tried on TV emulators (software copies of a TV) and on a few real TVs (one Android TV at home; Samsung TVs from 2021 to 2026 in Samsung’s test lab), not yet on every brand and model. <a href="/testers/#status">What has been tested</a>.</p></div>',
+             f'<div class="note" role="note"><p><b>هذه نسخة تجريبية (<bdi>{VER}</bdi>).</b> جُرِّبت على محاكيات التلفاز (نسخ برمجية من التلفاز) وعلى بضعة أجهزة حقيقية (تلفاز <bdi>Android</bdi> واحد في المنزل، وأجهزة <bdi>Samsung</bdi> من 2021 إلى 2026 في مختبر <bdi>Samsung</bdi> للاختبار)، ولم تُجرَّب بعد على كل الأنواع والطرازات. <a href="/ar/testers/#status">ما الذي جُرِّب</a>.</p></div>')
 
 
 def mp4_seconds(path):
@@ -371,7 +371,7 @@ SHOTS_WHOLE_TV = [
 ]
 
 
-# What 0.9.5 adds, grouped for the home page (from the code repo's CHANGELOG, "Unreleased (0.9.5)").
+# More for the family (features page), grouped (from the code repo's CHANGELOG, "Unreleased (0.9.5)").
 # Arabic terms are the app's own (src/config.js, src/strings-away.js, the phone page).
 NEW_095 = [
     ('⏻', 'Family plan for the whole TV', 'خطة العائلة للتلفاز كله',
@@ -422,13 +422,10 @@ SHOT_INSIDE = ('n96_inside', 'The TV’s page inside the Sofa Tube app, no brows
 SHOT_AWAY = ('n96_away', 'From away: the whole page, the parent PIN first', 'من خارج المنزل: الصفحة كاملة، والرمز السري لولي الأمر أولًا')
 SHOT_UPD = ('n96_updates', 'Updates card: one tap updates the TV (a sample version)', 'بطاقة «التحديثات»: لمسة واحدة تحدّث التلفاز (رقم إصدار للمثال)')
 SHOT_CHANNEL = ('n96_channel', 'On the TV: Update channel (Stable, Testing, Experimental)', 'على التلفاز: «قناة التحديثات» («المستقر» و«الاختبار» و«التجريبي»)')
-SHOTS_096_TV = [SHOT_TVASK, SHOT_CHANNEL]
-SHOTS_096_PHONE = [
-    SHOT_FIND, SHOT_INSIDE, SHOT_AWAY,
+# the ones not shown in a section elsewhere: the features page's "More screenshots"
+SHOTS_096_EXTRA = [
     ('n96_pin', 'Live view pinned while you use the remote (Android TV)', 'العرض المباشر مثبّتًا أثناء استخدام جهاز التحكم (Android TV)'),
-    ('n96_pointer', 'Pointer: touchpad, hold to aim, keys under the thumb', 'المؤشر: لوحة لمس، والتوجيه بالضغط المطوّل، والأزرار تحت الإبهام'),
     ('n96_more', 'More on this TV: the one step that turns a feature on', '«المزيد على هذا التلفاز»: الخطوة الواحدة التي تفعّل الميزة'),
-    SHOT_UPD,
     ('n96_seek', 'Show on the TV: a seek bar for videos from the phone', '«العرض على التلفاز»: شريط الموضع لفيديوهات الهاتف'),
 ]
 
@@ -449,8 +446,8 @@ def join_shots(lang):
             f'<div class="shots two">{shot(lang, *SHOT_TVASK)}</div>')
 
 
-def updates_096(lang):
-    # Update channels and one-tap updates (0.9.6; code repo CHANGELOG "Updates (every TV)", docs/steps/update-channels.md)
+def updates_section(lang):
+    # Update channels and one-tap updates (features page; since 0.9.6: code repo CHANGELOG "Updates (every TV)", docs/steps/update-channels.md)
     pics = f'<div class="phones">{shot(lang, *SHOT_UPD, phone=True)}</div><div class="shots two">{shot(lang, *SHOT_CHANNEL)}</div>'
     v = video_len(lang, '47')
     if lang == 'ar':
@@ -458,13 +455,13 @@ def updates_096(lang):
 <div class="spot-txt">
 <p class="kicker">التحديثات</p>
 <h2>ثلاث قنوات للتحديثات، ولمسة واحدة من الهاتف</h2>
-<p class="lead">جديد في <bdi>0.9.6</bdi>: اختر متى يصل الإصدار الجديد إلى تلفازك، وحدّثه من الهاتف دون أن تقوم إلى التلفاز.</p>
+<p class="lead">اختر متى يصل الإصدار الجديد إلى تلفازك، وحدّثه من الهاتف دون أن تقوم إلى التلفاز.</p>
 <ul class="ticks">
 <li><b>«المستقر»</b> (ما يصل إلى الجميع)، و<b>«الاختبار»</b> (الإصدار القادم قبل الجميع بأيام قليلة، للمساعدة في اكتشاف الأخطاء)، و<b>«التجريبي»</b> (تجارب مبكرة لميزات جديدة، قد يتعطّل فيها شيء). على التلفاز: الإعدادات ← «حول التطبيق والنسخ الاحتياطي» ← «قناة التحديثات».</li>
 <li><b>لا يتأخر التلفاز عن «المستقر» أبدًا:</b> يأخذ أحدث إصدار من قناته ومن القنوات الأكثر استقرارًا منها. وتغيير القناة لا يثبّت إصدارًا أقدم من تلقاء نفسه.</li>
 <li><b>«التجريبي» يحتاج إلى أحد الوالدين:</b> تحذير أولًا، ثم الرمز السري إن كان مضبوطًا، على التلفاز أو على هاتف أحد الوالدين.</li>
 <li><b>لمسة واحدة على الهاتف:</b> بطاقة «التحديثات» (لأحد الوالدين فقط: الإعدادات ← التطبيق ← حول التطبيق والنسخ الاحتياطي، وفي «قيد التشغيل» حين يكون التحديث جاهزًا) تقول «صوفا تيوب جاهز لهذا التلفاز» مع رقم الإصدار، و<b>«تحديث التلفاز»</b> يشغّل أداة التثبيت في التلفاز نفسه، وتُظهر البطاقة مدى تقدّمه. وفي <bdi>Android</bdi> من 9 إلى 11 يسأل التلفاز: اضغط OK عليه (أو من الهاتف عبر «التلفاز كله»).</li>
-<li><b>ملف موقَّع:</b> ملف التحديثات موقَّع بمفتاح صوفا تيوب المحفوظ خارج الإنترنت، وترفض أجهزة التلفاز من <bdi>0.9.6</bdi> أي ملف غير موقَّع. ولا يُبحث عن شيء إلا حين يطلب أحد ذلك أو يكون البحث الأسبوعي مفعّلًا، وتبقى إعداداتك.</li>
+<li><b>ملف موقَّع:</b> ملف التحديثات موقَّع بمفتاح صوفا تيوب المحفوظ خارج الإنترنت، ويرفض التلفاز أي ملف غير موقَّع. ولا يُبحث عن شيء إلا حين يطلب أحد ذلك أو يكون البحث الأسبوعي مفعّلًا، وتبقى إعداداتك.</li>
 </ul>
 <div class="row"><a class="btn ghost" href="/ar/videos/#v47">▶ تحديث التلفاز من الهاتف · <bdi>{v}</bdi></a> <a class="btn ghost" href="/ar/faq/#updates">كل الطرق</a></div>
 </div>
@@ -474,13 +471,13 @@ def updates_096(lang):
 <div class="spot-txt">
 <p class="kicker">Updates</p>
 <h2>Three update channels, one tap from the phone</h2>
-<p class="lead">New in 0.9.6: choose how early your TV gets new versions, and update it from the phone without getting up.</p>
+<p class="lead">Choose how early your TV gets new versions, and update it from the phone without getting up.</p>
 <ul class="ticks">
 <li><b>Stable</b> (what everyone gets), <b>Testing</b> (the next version a few days early, to help find bugs) and <b>Experimental</b> (early tries of new features; things may break). On the TV: Settings → Backup and about → Update channel.</li>
 <li><b>Never behind Stable:</b> a TV takes the newest version of its channel and of the more stable ones. Changing the channel never installs an older version by itself.</li>
 <li><b>Experimental needs a parent:</b> a warning first, then the PIN when one is set, on the TV or on a parent's phone.</li>
 <li><b>One tap on the phone:</b> the Updates card (parents only: Settings → App → Backup and about, and on Now playing while an update is ready) says “Sofa Tube … is ready for this TV”; <b>Update the TV</b> starts the TV's own installer and the card shows how far it got. Android 9 to 11 ask on the TV: press OK there (or from the phone, through Whole TV).</li>
-<li><b>Signed:</b> the update file is signed with Sofa Tube's own key, kept offline; TVs from 0.9.6 refuse a file that is not. Nothing is checked unless someone asks or the weekly check is on, and your settings stay.</li>
+<li><b>Signed:</b> the update file is signed with Sofa Tube's own key, kept offline; the TV refuses a file that is not. Nothing is checked unless someone asks or the weekly check is on, and your settings stay.</li>
 </ul>
 <div class="row"><a class="btn ghost" href="/videos/#v47">▶ Update the TV from the phone · {v}</a> <a class="btn ghost" href="/faq/#updates">All the ways</a></div>
 </div>
@@ -629,60 +626,20 @@ def phone_app(lang, short=False):
 </section>'''
 
 
-def news(lang):
-    # Version history, newest first. It was the home page's "New in 0.9.6 and 0.9.5" and #updates parts; moved
-    # here because almost every visitor is new (site/NOTES-newcomer.md). The home page links here in one line.
+def family_tools(lang):
+    # More for the family (the feature cards and screenshots that were the home page's "0.9.5" part, then the
+    # version-history page; the site describes what is available now, no per-version sections)
     cards = ''.join(
         f'<div class="card feature"><span class="ico" aria-hidden="true">{ico}</span><h3>{L(lang, te, ta)}</h3><p>{L(lang, de, da)}</p></div>'
         for ico, te, ta, de, da in NEW_095)
-    # TV shots in the 16:9 row, phone shots in their own row (like whole_tv)
     tv_shots = ''.join(shot(lang, *x) for x in SHOTS_095 if len(x) < 4)
     ph_shots = ''.join(shot(lang, *x[:3], phone=True) for x in SHOTS_095 if len(x) > 3)
     row = (f'<div class="shots">{tv_shots}</div>' if tv_shots else '') + (f'<div class="phones">{ph_shots}</div>' if ph_shots else '')
-    row096 = ('<div class="shots two">' + ''.join(shot(lang, *x) for x in SHOTS_096_TV) + '</div>'
-              '<div class="phones">' + ''.join(shot(lang, *x, phone=True) for x in SHOTS_096_PHONE) + '</div>')
-    rel = REPO + '/releases'
-    if lang == 'ar':
-        return f'''<h1>سجل إصدارات صوفا تيوب</h1>
-<p class="lead">ما أضافه كل إصدار، الأحدث أولًا. جديد هنا؟ ابدأ من <a href="/ar/">الصفحة الرئيسية</a>، أو ثبّته بـ<a href="/ar/setup/">تطبيق صوفا تيوب</a>.</p>
-<h2 id="v098">الإصدار <bdi>0.9.8</bdi></h2>
-<p>في <bdi>0.9.8</bdi> يشارك تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> وصوفا تيوب لنظام <bdi>Windows</bdi> الشاشة على أجهزة <bdi>Samsung</bdi> أيضًا؛ وإعداد <bdi>Samsung</bdi> من تطبيق الهاتف أوضح؛ والتحكم في التلفاز كله يعمل على أجهزة <bdi>Samsung</bdi> من 2024 وأحدث، وتحديثاتها يوقّعها تطبيق الهاتف الذي أعدّها؛ ولـ LG أيقونة واحدة؛ والماوس الهوائي يعمل في تطبيق الهاتف؛ والمشاركة التي تُنهى بزر الرجوع على التلفاز لا ترجع وحدها؛ وهاتف الطفل يبقى هاتف طفل؛ ويُطلب الرمز السري من جديد بعد 30 دقيقة؛ والتثبيت الجديد على <bdi>Android TV</bdi> يفتح إعداد البداية. وتبقى مشاركة الشاشة متوقفة على LG.</p>
-<p class="meta">الملاحظات كاملة في <a href="{rel}/tag/v0.9.8">صفحة الإصدار</a>.</p>
-<h2 id="v097">الإصدار <bdi>0.9.7</bdi> «المشاركة»</h2>
-<p>أضاف إصدار <bdi>0.9.7</bdi> <a href="/ar/sharing/#share">مشاركة الشاشة</a>: شاشة هاتف <bdi>Android</bdi> (تطبيق صوفا تيوب الجديد للهاتف)، أو نافذة أو شاشة من صوفا تيوب لنظام <bdi>Windows</bdi> (ويثبّت أيضًا صوفا تيوب على التلفاز، ويجعل التلفاز شاشة إضافية)، أو علامة تبويب في Chrome أو Edge، والصور والفيديوهات من الهاتف، ويسأل التلفاز أولًا والمشاركة مشفّرة؛ وجهاز التحكم من الهاتف بخمسة تبويبات (المشاهدة · جهاز التحكم · العرض · العائلة · الإعدادات)؛ و«ليلة الألعاب»؛ والتحكم بالصوت؛ و«وضع رمضان» و«وضع القرآن الكريم»؛ وعدة أجهزة تلفاز من خارج المنزل؛ والعرض المباشر للشاشة كلها على <bdi>Samsung</bdi> (<bdi>Tizen 6.5</bdi> وأحدث)؛ وتثبيت صوفا تيوب على أجهزة <bdi>Samsung</bdi> من تطبيقَي الهاتف و<bdi>Windows</bdi>، ومنها طرازات 2024، بشهادة <bdi>Samsung</bdi> الخاصة بالتلفاز. وصار الإعداد جزءًا من تطبيق صوفا تيوب على <bdi>Android</bdi> و<bdi>Windows</bdi> («إضافة تلفاز»). وأصلح ظهور بطاقة «إعلان» في أول صفحة رئيسية بعد التشغيل. على LG تبقى مشاركة الشاشة متوقفة إلى أن تُجرَّب على تلفاز LG حقيقي.</p>
-<p class="meta">على LG حدّث «صوفا تيوب للهاتف» إلى <bdi>1.1.8</bdi> أيضًا: <a href="/ar/install/#lg-update">كيف</a>. الملاحظات كاملة في <a href="{rel}/tag/v0.9.7">صفحة الإصدار</a>.</p>
-<h2 id="new">الإصدار <bdi>0.9.6</bdi></h2>
-<p>أضاف إصدار <bdi>0.9.6</bdi> <a href="/ar/setup/">تطبيقًا للإعداد</a> للتثبيت الأول دون كتابة شيء على التلفاز، و<a href="/ar/usb/">التثبيت عبر USB</a>، و«ابحث عن التلفاز» ثم OK على التلفاز (دون رمز QR)، وصفحة الهاتف كاملة داخل تطبيق صوفا تيوب دون شريط المتصفح، في المنزل ومن خارجه (بالرمز السري لولي الأمر)، والعرض المباشر للتلفاز مثبّتًا أثناء استخدام بقية الصفحة، وثلاث قنوات للتحديثات مع التحديث بلمسة من الهاتف (<a href="#updates">كيف</a>)، وشريط الموضع في «العرض على التلفاز»، وشاشة واحدة للمؤشر.</p>
-{row096}
-{updates_096(lang)}
-<p class="meta">على LG حدّث تطبيق «صوفا تيوب للهاتف» أيضًا: <a href="/ar/install/#lg-update">كيف</a>.</p>
-<h2 id="v095">الإصدار <bdi>0.9.5</bdi></h2>
-<p>أضاف إصدار <bdi>0.9.5</bdi> قواعد للعائلة على التلفاز كله، والتحكم من خارج المنزل، والهاتف شاشة ثانية، والمساعدة عن بُعد، وشاشات أسهل لكبار السن.</p>
-<div class="grid">{cards}</div>
-{row}
-<p class="meta">بعض الأجزاء لم يُتأكَّد منها بعدُ على كل أنواع التلفاز الحقيقية، وما يقدر عليه كل نوع يختلف: <a href="/ar/faq/#limits">الحدود المعروفة</a>.</p>
-<h2 id="older">الإصدارات السابقة</h2>
-<p>ملاحظات كل إصدار وملفاته في <a href="{rel}">صفحة الإصدارات على GitHub</a>.</p>'''
-    return f'''<h1>Sofa Tube version history</h1>
-<p class="lead">What each version added, newest first. New here? Start at the <a href="/">home page</a>, or install it with <a href="/setup/">the Sofa Tube app</a>.</p>
-<h2 id="v098">Version 0.9.8</h2>
-<p>In 0.9.8 the Sofa Tube app on an Android phone and Sofa Tube for Windows share a screen to Samsung TVs too; Samsung setup in the phone app is clearer; Whole TV works on Samsung TVs from 2024 on, and their updates are signed by the phone app that set them up; LG has one Sofa Tube icon; the air mouse works in the phone app; a share ended with Back on the TV doesn't come back by itself; a child's phone stays a child's phone; the PIN is asked again after 30 minutes; and a fresh install on Android TV opens the first-start setup. Screen sharing stays off on LG.</p>
-<p class="meta">The full notes are on the <a href="{rel}/tag/v0.9.8">release page</a>.</p>
-<h2 id="v097">Version 0.9.7 "Share"</h2>
-<p>0.9.7 added <a href="/sharing/#share">screen sharing</a>: an Android phone's screen (the new Sofa Tube app for phones), a window or a screen from Sofa Tube for Windows (it also installs Sofa Tube on the TV, and can make the TV an extra screen), or a tab in Chrome or Edge, plus photos and videos from the phone; the TV asks first and every share is encrypted. It also added the phone remote's five tabs (Watch · Remote · Show · Family · Settings), Game night, voice control, Ramadan mode and Quran mode, several TVs from away, whole-screen live view on Samsung (Tizen 6.5 and newer), and installing on Samsung TVs from the phone and Windows apps, 2024 models too, with the TV’s own Samsung certificate. Setup became part of the Sofa Tube app on Android and Windows (Add a TV). It fixed a "Sponsored" tile that could show on the first Home after a start. On LG, screen sharing stays off until it is checked on a real LG TV.</p>
-<p class="meta">On LG, update Sofa Tube Phone to 1.1.8 too: <a href="/install/#lg-update">how</a>. The full notes are on the <a href="{rel}/tag/v0.9.7">release page</a>.</p>
-<h2 id="new">Version 0.9.6</h2>
-<p>0.9.6 added <a href="/setup/">a setup app</a> for the first install with nothing typed on the TV, <a href="/usb/">install over USB</a>, Find my TV with OK on the TV (no QR code), the TV's whole phone page inside the Sofa Tube app with no browser bar, at home and from away (parent PIN first), a live view of the TV pinned while you use the rest, three update channels with one-tap updates from the phone (<a href="#updates">how</a>), a seek bar for Show on the TV, and one Pointer screen.</p>
-{row096}
-{updates_096(lang)}
-<p class="meta">On LG, update the Sofa Tube Phone app too: <a href="/install/#lg-update">how</a>.</p>
-<h2 id="v095">Version 0.9.5</h2>
-<p>0.9.5 added family rules for the whole TV, control from away, the phone as a second screen, remote help, and easier screens for elderly viewers.</p>
-<div class="grid">{cards}</div>
-{row}
-<p class="meta">Some parts are not yet confirmed on every real TV, and what each brand can do differs: <a href="/faq/#limits">known limits</a>.</p>
-<h2 id="older">Earlier versions</h2>
-<p>The notes and files of every version are on the <a href="{rel}">GitHub releases page</a>.</p>'''
+    head = L(lang, '<h2 id="family-tools">For the whole family</h2>\n<p>Rules for the whole TV, control from away, the phone as a second screen, remote help and easier screens.</p>',
+             '<h2 id="family-tools">للعائلة كلها</h2>\n<p>قواعد للتلفاز كله، والتحكم من خارج المنزل، والهاتف شاشة ثانية، والمساعدة عن بُعد، وشاشات أسهل.</p>')
+    note = L(lang, '<p class="meta">What each brand can do differs: <a href="/faq/#limits">known limits</a>.</p>',
+             '<p class="meta">ما يقدر عليه كل نوع من التلفاز يختلف: <a href="/ar/faq/#limits">الحدود المعروفة</a>.</p>')
+    return f'{head}\n<div class="grid">{cards}</div>\n{row}\n{note}'
 
 
 # ------------------------------------------------------------------ home (2026-12-07 positioning)
@@ -1051,7 +1008,7 @@ def home(lang):
 <p>روابط قصيرة (اكتبها في تطبيق <b>Downloader</b> على التلفاز أو في هاتفك):</p>
 {download_cards(lang)}
 {test_note(lang)}
-<p class="meta ver-line">هذا صوفا تيوب <bdi>{VER}</bdi>، نسخة تجريبية. <a href="/ar/news/">سجل الإصدارات</a> · <a href="/ar/testers/#status">ما الذي جُرِّب</a> · <a href="/ar/videos/">كل الفيديوهات ({len(VIDEOS)})</a></p>
+<p class="meta ver-line">هذا صوفا تيوب <bdi>{VER}</bdi>، نسخة تجريبية. <a href="/ar/testers/#status">ما الذي جُرِّب</a> · <a href="/ar/videos/">كل الفيديوهات ({len(VIDEOS)})</a></p>
 """
     else:
         hero = f"""<section class="hero split">
@@ -1072,7 +1029,7 @@ def home(lang):
 <p>Short links (type them in the TV’s <b>Downloader</b> app or on your phone):</p>
 {download_cards(lang)}
 {test_note(lang)}
-<p class="meta ver-line">This is Sofa Tube {VER}, a test version. <a href="/news/">Version history</a> · <a href="/testers/#status">What has been tested</a> · <a href="/videos/">All {len(VIDEOS)} videos</a></p>
+<p class="meta ver-line">This is Sofa Tube {VER}, a test version. <a href="/testers/#status">What has been tested</a> · <a href="/videos/">All {len(VIDEOS)} videos</a></p>
 """
     return (hero + install_short(lang) + everyone_short(lang) + away_short(lang) + strip(lang)
             + trust_short(lang) + tail)
@@ -1125,7 +1082,7 @@ def features_page(lang):
     shots = ''.join(shot(lang, *x) for x in SHOTS_TV[:6])
     later = SHOTS_TV[6:]
     shots_more = ''.join(shot(lang, *x) for x in later)
-    phones = ''.join(shot(lang, *x, phone=True) for x in SHOTS_PHONE)
+    phones = ''.join(shot(lang, *x, phone=True) for x in SHOTS_PHONE + SHOTS_096_EXTRA)
     tour = f'{url(lang, "videos/")}#v26'
     tour_t = L(lang, VNAME['26'][1], VNAME['26'][2])
     if lang == 'ar':
@@ -1137,8 +1094,10 @@ def features_page(lang):
 <div class="shots" id="screens">{shots}</div>
 <p class="meta">من فيديوهات الشرح لإصدار <bdi>0.9.4</bdi>، على محاكي تلفاز <bdi>LG</bdi> ‏(webOS)؛ وصفحة الهاتف واحدة على كل أجهزة التلفاز.</p>
 {whole_tv(lang)}
+{family_tools(lang)}
 <h2 id="more">ميزات أخرى</h2>
 <ul class="feat-list">{more}</ul>
+{updates_section(lang)}
 <h2 id="remote">أزرار جهاز التحكم</h2>
 {remote_keys(lang)}
 <h2 id="more-screens">لقطات أخرى</h2>
@@ -1154,8 +1113,10 @@ def features_page(lang):
 <div class="shots" id="screens">{shots}</div>
 <p class="meta">From the 0.9.4 how-to videos, on LG’s webOS TV Emulator; the phone page is the same on every TV.</p>
 {whole_tv(lang)}
+{family_tools(lang)}
 <h2 id="more">More features</h2>
 <ul class="feat-list">{more}</ul>
+{updates_section(lang)}
 <h2 id="remote">Remote buttons</h2>
 {remote_keys(lang)}
 <h2 id="more-screens">More screenshots</h2>
@@ -1582,8 +1543,8 @@ def videos(lang):
                     note = L(lang, '<p class="meta">Made for 0.9.5, updated for 0.9.6 (Control from away is now its own page in Settings) · text on the screen, no voice</p>',
                              '<p class="meta">صُنع لإصدار <bdi>0.9.5</bdi>، ومحدَّث لـ<bdi>0.9.6</bdi> (صار «التحكم من خارج المنزل» صفحة خاصة في «الإعدادات») · نصّ على الشاشة دون تعليق صوتي</p>')
             if n == '33':
-                note = L(lang, '<p class="warn">Made for 0.9.4. What 0.9.5 adds online (Control from away, remote help, lyrics) is in the FAQ: <a href="/faq/#privacy">What goes online?</a></p>',
-                         '<p class="warn">صُنع لإصدار <bdi>0.9.4</bdi>. وما يضيفه <bdi>0.9.5</bdi> من اتصال بالإنترنت («التحكم من خارج المنزل» و«المساعدة عن بُعد» وكلمات الأغنية) في الأسئلة الشائعة: <a href="/ar/faq/#privacy">ما الذي يتصل بالإنترنت؟</a></p>')
+                note = L(lang, '<p class="warn">Made for 0.9.4. What goes online now (Control from away, remote help, lyrics) is in the FAQ: <a href="/faq/#privacy">What goes online?</a></p>',
+                         '<p class="warn">صُنع لإصدار <bdi>0.9.4</bdi>. وما يتصل بالإنترنت اليوم («التحكم من خارج المنزل» و«المساعدة عن بُعد» وكلمات الأغنية) في الأسئلة الشائعة: <a href="/ar/faq/#privacy">ما الذي يتصل بالإنترنت؟</a></p>')
             if n == '29':
                 note = L(lang, '<p class="warn">Shows the older way with two files and two apps. Now install one file and open Sofa Tube; it installs the rest.</p>',
                          '<p class="warn">يُظهر الطريقة السابقة بملفين وتطبيقين. أما الآن فثبّت ملفًا واحدًا وافتح صوفا تيوب، فيثبّت الباقي.</p>')
@@ -1684,8 +1645,8 @@ STATUS = [
     # 0.9.7 (code repo tools/release/notes-0.9.7.md "Checked on real TVs", docs/steps/status-097.md; TCL recheck 2026-12-07)
     ('Android TV / Google TV', 'The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. 0.9.8 on the same TV on 2026-12-10: installed over 0.9.7 with the settings kept, playback, the phone remote, and sharing from the Sofa Tube app. <b>Other brands untested.</b>',
      '<bdi>Android TV</bdi> و<bdi>Google TV</bdi>', 'أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. و<bdi>0.9.8</bdi> على التلفاز نفسه في 2026-12-10: ثُبّت فوق <bdi>0.9.7</bdi> مع بقاء الإعدادات، والتشغيل، وجهاز التحكم من الهاتف، والمشاركة من تطبيق صوفا تيوب. <b>لم يُجرَّب على الشركات الأخرى.</b>'),
-    ('Samsung app (<code>.wgt</code>)', "During 0.9.7 development, real TVs in Samsung's Remote Test Lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV. <b>The final 0.9.7 and 0.9.8 builds are not yet on a real Samsung TV.</b> Since then: sharing from the Sofa Tube app and Sofa Tube for Windows checked on a 2022 TV (Tizen 6.5) in the lab; the reworked setup, Whole TV and updates for 2024 and newer TVs are <b>not yet tried on a real TV at home</b>. Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home.",
-     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'أثناء تطوير <bdi>0.9.7</bdi>، أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز. <b>لم تُجرَّب نسختا <bdi>0.9.7</bdi> و<bdi>0.9.8</bdi> النهائيتان بعد على تلفاز <bdi>Samsung</bdi> حقيقي.</b> وبعدها: جُرِّبت المشاركة من تطبيق صوفا تيوب ومن صوفا تيوب لنظام <bdi>Windows</bdi> على تلفاز من 2022 (<bdi>Tizen 6.5</bdi>) في المختبر؛ أما الإعداد الجديد و«التلفاز كله» والتحديثات لأجهزة 2024 وما بعدها فـ<b>لم تُجرَّب بعد على تلفاز حقيقي في المنزل</b>. والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل.'),
+    ('Samsung app (<code>.wgt</code>)', "The final 0.9.8 build on real TVs in Samsung's Remote Test Lab on 2026-12-12: a 2021 QA80 (Tizen 6.0) updated in the app from 0.9.7 to 0.9.8 and passed the start, the ★ menu, settings, the phone page, SponsorBlock and screen sharing (11 of 12 checks; 1080p at about 60 frames a second). A 2026 QN80H (Tizen 10) installed and ran it (Arabic, the ★ menu and the phone page passed), but <b>screen sharing did not start on it</b>; the fix comes with the next version. During 0.9.7 development, in the same lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV; later, sharing from the Sofa Tube app and Sofa Tube for Windows on a 2022 TV. <b>Not yet tried:</b> 0.9.7 and 0.9.8 on a 2025 Samsung TV, and the setup, Whole TV and updates for 2024 and newer TVs on a real TV at home. Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home.",
+     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'جُرِّبت نسخة <bdi>0.9.8</bdi> النهائية على أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد في 2026-12-12: حُدِّث <bdi>QA80</bdi> من 2021 (<bdi>Tizen 6.0</bdi>) من داخل التطبيق من <bdi>0.9.7</bdi> إلى <bdi>0.9.8</bdi>، ونجح في شاشة البداية وقائمة ★ والإعدادات وصفحة الهاتف وSponsorBlock ومشاركة الشاشة (11 فحصًا من 12؛ بدقة <bdi>1080p</bdi> ونحو 60 إطارًا في الثانية). وثُبّتت على <bdi>QN80H</bdi> من 2026 (<bdi>Tizen 10</bdi>) وعملت (نجحت العربية وقائمة ★ وصفحة الهاتف)، لكن <b>مشاركة الشاشة لم تبدأ عليه</b>؛ ويصل الإصلاح مع الإصدار القادم. وأثناء تطوير <bdi>0.9.7</bdi>، في المختبر نفسه: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز؛ وبعدها المشاركة من تطبيق صوفا تيوب ومن صوفا تيوب لنظام <bdi>Windows</bdi> على تلفاز من 2022. <b>لم يُجرَّب بعد:</b> <bdi>0.9.7</bdi> و<bdi>0.9.8</bdi> على تلفاز <bdi>Samsung</bdi> من 2025، والإعداد و«التلفاز كله» والتحديثات لأجهزة 2024 وما بعدها على تلفاز حقيقي في المنزل. والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل.'),
     ('Samsung (TizenBrew, npm <code>sofatube</code>)', 'Samsung emulator only. <b>Never tried on a real Samsung TV.</b>',
      '<bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>)', 'محاكي <bdi>Samsung</bdi> فقط. <b>لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.</b>'),
     ('LG webOS', 'LG emulator (webOS 4), including installing Sofa Tube as one app with one icon; earlier versions on a real LG TV. <b>0.9.7 and later not yet on a real LG TV</b>, so screen sharing stays off on LG.',
@@ -1806,7 +1767,7 @@ EN_LIMITS = """<p><b>Screen sharing</b></p>
 <li>Sharing from away is for a parent's phone only, over the family's Tailscale or bridge; everyone else shares on the home network.</li>
 <li>An iPhone or iPad can't share its screen from a browser (Safari has no screen capture there); its photos and videos still go to the TV.</li>
 <li>Samsung TVs from 2024 on install only an app signed for that TV. The Sofa Tube app gets that certificate and signs the whole-screen helper too; Apps2Samsung likely re-signs only the app, so whole-screen live view may not work after an Apps2Samsung install (not checked yet).</li>
-<li>The Sofa Tube app on an Android phone and Sofa Tube for Windows share to Samsung TVs too: checked in Samsung's test lab (a 2022 TV), not yet on a home network or on a 2024 or newer TV. Nothing reaches an LG TV yet, and Chrome on an Android phone and an iPhone can't share a screen.</li>
+<li>The Sofa Tube app on an Android phone and Sofa Tube for Windows share to Samsung TVs too: checked in Samsung's test lab (a 2022 TV), not yet on a home network. On a 2026 Samsung TV (Tizen 10) in the lab, sharing did not start in 0.9.8; the fix comes with the next version. Nothing reaches an LG TV yet, and Chrome on an Android phone and an iPhone can't share a screen.</li>
 <li>Sofa Tube for Windows is not signed, so Windows shows SmartScreen once; the computer's sound in a share is not yet checked on a real TV.</li>
 </ul>
 <p><b>LG</b></p>
@@ -1867,7 +1828,7 @@ AR_LIMITS = """<p><b>مشاركة الشاشة</b></p>
 <li>المشاركة من خارج المنزل لهاتف ولي الأمر فقط، عبر <bdi>Tailscale</bdi> الخاص بالعائلة أو الجسر؛ ويشارك غيره على شبكة المنزل.</li>
 <li>لا يستطيع آيفون أو آيباد مشاركة شاشته من المتصفح (لا يلتقط Safari الشاشة هناك)؛ لكن الصور والفيديوهات منه تصل إلى التلفاز.</li>
 <li>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها لا تثبّت إلا تطبيقًا موقَّعًا لذلك التلفاز. يحصل تطبيق صوفا تيوب على تلك الشهادة ويوقّع بها أداة التقاط الشاشة أيضًا؛ أما <bdi>Apps2Samsung</bdi> فيعيد على الأرجح توقيع التطبيق وحده، فقد لا يعمل العرض المباشر للشاشة كلها بعد التثبيت به (لم يُجرَّب بعد).</li>
-<li>يشارك تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> وصوفا تيوب لنظام <bdi>Windows</bdi> على أجهزة <bdi>Samsung</bdi> أيضًا: جُرِّب ذلك في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم يُجرَّب بعد على شبكة منزلية ولا على تلفاز من 2024 أو أحدث. ولا تصل أي مشاركة إلى تلفاز <bdi>LG</bdi> بعد، ولا يستطيع <bdi>Chrome</bdi> على هاتف <bdi>Android</bdi> ولا الآيفون مشاركة الشاشة.</li>
+<li>يشارك تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> وصوفا تيوب لنظام <bdi>Windows</bdi> على أجهزة <bdi>Samsung</bdi> أيضًا: جُرِّب ذلك في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم يُجرَّب بعد على شبكة منزلية. وعلى تلفاز <bdi>Samsung</bdi> من 2026 (<bdi>Tizen 10</bdi>) في المختبر لم تبدأ المشاركة في <bdi>0.9.8</bdi>؛ ويصل الإصلاح مع الإصدار القادم. ولا تصل أي مشاركة إلى تلفاز <bdi>LG</bdi> بعد، ولا يستطيع <bdi>Chrome</bdi> على هاتف <bdi>Android</bdi> ولا الآيفون مشاركة الشاشة.</li>
 <li>صوفا تيوب لنظام <bdi>Windows</bdi> غير موقَّع، فيعرض Windows تحذير SmartScreen مرة واحدة؛ ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي.</li>
 </ul>
 <p><b>LG</b></p>
@@ -1908,7 +1869,7 @@ def faq(lang):
             ('لماذا لا أجده في متجر تطبيقات التلفاز؟',
              '<p>صوفا تيوب يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها ميزات (منها حجب الإعلانات)، فيُثبَّت من خارج المتجر: أسهل طريقة <a href="/ar/setup/">تطبيق صوفا تيوب</a> على الهاتف أو الكمبيوتر، أو تطبيق Downloader في <bdi>Android</bdi>، و<bdi>Apps2Samsung</bdi> (أو TizenBrew) في <bdi>Samsung</bdi>، ووضع المطوّر في LG.</p>'),
             ('كيف أحدّث التطبيق؟',
-             '<p><b>من الهاتف أو التلفاز:</b> ثلاث قنوات للتحديثات («المستقر» و«الاختبار» و«التجريبي»؛ الإعدادات ← «حول التطبيق والنسخ الاحتياطي» ← «قناة التحديثات»)، وبطاقة «التحديثات» على هاتف أحد الوالدين: لمسة على «تحديث التلفاز» تشغّل التحديث على التلفاز نفسه (على <bdi>LG</bdi> بعد فتح صوفا تيوب من أيقونته، وعلى <bdi>Samsung</bdi> قد يلزم تثبيت الملف من جديد). <a href="/ar/news/#updates">التفاصيل</a>.</p><ul><li><b><bdi>Android</bdi>:</b> ثبّت ملف apk الجديد فوق هذا بالطريقة نفسها، وتبقى الإعدادات.</li><li><b><bdi>Samsung</bdi>:</b> الإعدادات ← «حول التطبيق والنسخ الاحتياطي» ← البحث عن تحديثات (يُحدَّث على التلفاز حين يمكن ذلك، وتبقى الإعدادات). وأجهزة 2024 وما بعدها لا تثبّت إلا تحديثًا موقَّعًا بمفاتيح <bdi>Samsung</bdi> الخاصة بك: على هاتف <bdi>Android</bdi> الذي أعدّ التلفاز يعرض تطبيق صوفا تيوب «التوقيع والتثبيت من هذا الهاتف»؛ ومع <bdi>Windows</bdi> أعِد إعداد التلفاز في صوفا تيوب لنظام <bdi>Windows</bdi>؛ وبعد التثبيت بـ<bdi>Apps2Samsung</bdi> ثبّت الملف الجديد به بالطريقة نفسها. أما وحدة TizenBrew فتتحدّث تلقائيًا.</li><li><b>LG:</b> الإعدادات ← حول التطبيق والنسخ الاحتياطي ← البحث عن تحديثات (يثبّت الجزأين كليهما)، أو ثبّت ملفَّي ipk الجديدين بالطريقة نفسها، وتبقى إعداداتك كما هي: <a href="/ar/install/#lg-update">كيف</a>.</li></ul><p>لا يُفحص شيء إلا إذا طلبت ذلك (أو فعّلت الفحص الأسبوعي). والروابط القصيرة (<code dir="ltr">sofatube.github.io/tv</code> و<code dir="ltr">/lg</code> و<code dir="ltr">/lg-phone</code> و<code dir="ltr">/samsung</code>) تشير دائمًا إلى أحدث إصدار.</p>', 'updates'),
+             '<p><b>من الهاتف أو التلفاز:</b> ثلاث قنوات للتحديثات («المستقر» و«الاختبار» و«التجريبي»؛ الإعدادات ← «حول التطبيق والنسخ الاحتياطي» ← «قناة التحديثات»)، وبطاقة «التحديثات» على هاتف أحد الوالدين: لمسة على «تحديث التلفاز» تشغّل التحديث على التلفاز نفسه (على <bdi>LG</bdi> بعد فتح صوفا تيوب من أيقونته، وعلى <bdi>Samsung</bdi> قد يلزم تثبيت الملف من جديد). <a href="/ar/features/#updates">التفاصيل</a>.</p><ul><li><b><bdi>Android</bdi>:</b> ثبّت ملف apk الجديد فوق هذا بالطريقة نفسها، وتبقى الإعدادات.</li><li><b><bdi>Samsung</bdi>:</b> الإعدادات ← «حول التطبيق والنسخ الاحتياطي» ← البحث عن تحديثات (يُحدَّث على التلفاز حين يمكن ذلك، وتبقى الإعدادات). وأجهزة 2024 وما بعدها لا تثبّت إلا تحديثًا موقَّعًا بمفاتيح <bdi>Samsung</bdi> الخاصة بك: على هاتف <bdi>Android</bdi> الذي أعدّ التلفاز يعرض تطبيق صوفا تيوب «التوقيع والتثبيت من هذا الهاتف»؛ ومع <bdi>Windows</bdi> أعِد إعداد التلفاز في صوفا تيوب لنظام <bdi>Windows</bdi>؛ وبعد التثبيت بـ<bdi>Apps2Samsung</bdi> ثبّت الملف الجديد به بالطريقة نفسها. أما وحدة TizenBrew فتتحدّث تلقائيًا.</li><li><b>LG:</b> الإعدادات ← حول التطبيق والنسخ الاحتياطي ← البحث عن تحديثات (يثبّت الجزأين كليهما)، أو ثبّت ملفَّي ipk الجديدين بالطريقة نفسها، وتبقى إعداداتك كما هي: <a href="/ar/install/#lg-update">كيف</a>.</li></ul><p>لا يُفحص شيء إلا إذا طلبت ذلك (أو فعّلت الفحص الأسبوعي). والروابط القصيرة (<code dir="ltr">sofatube.github.io/tv</code> و<code dir="ltr">/lg</code> و<code dir="ltr">/lg-phone</code> و<code dir="ltr">/samsung</code>) تشير دائمًا إلى أحدث إصدار.</p>', 'updates'),
             ('هل أحتاج إلى حساب؟ وأين تُحفظ إعداداتي؟',
              '<p>لا حاجة إلى حساب: تابع القنوات دون تسجيل الدخول («قنواتي»). تبقى الإعدادات وسجل مشاهدة الأطفال على التلفاز. صفحة الهاتف يقدّمها التلفاز نفسه عبر شبكة الواي فاي في بيتك، ويبقى الرمز السري على التلفاز، ولا تتضمن النسخة الاحتياطية الرمز السري أبدًا.</p><p>ما الذي يتصل بالإنترنت ومتى: <a href="#privacy">ما الذي يتصل بالإنترنت؟</a></p>'),
             ('ما الذي يتصل بالإنترنت؟', AR_PRIVACY, 'privacy'),
@@ -1934,7 +1895,7 @@ def faq(lang):
             ('Why is it not in the TV\'s app store?',
              '<p>Sofa Tube opens YouTube\'s own TV page and adds features on top (ad blocking among them), so it is installed from outside the store: most easily with <a href="/setup/">the Sofa Tube app</a> on a phone or computer; or with the Downloader app on Android, Apps2Samsung (or TizenBrew) on Samsung and Developer Mode on LG.</p>'),
             ('How do updates work?',
-             '<p><b>From the phone or the TV:</b> three update channels (Stable, Testing, Experimental; Settings → Backup and about → Update channel) and the Updates card on a parent\'s phone: one tap on <b>Update the TV</b> starts the update on the TV itself (on LG once Sofa Tube was opened from its icon; on a Samsung TV it can fall back to installing the file again). <a href="/news/#updates">Details</a>.</p><ul><li><b>Android:</b> install the new .apk over this one the same way; settings stay.</li><li><b>Samsung:</b> Settings → Backup and about → Check for updates (it updates on the TV when it can; settings stay). TVs from 2024 on install only updates signed with your own Samsung keys: on the Android phone that set the TV up, the Sofa Tube app offers <b>Sign and install from this phone</b>; with Windows, set up the TV again in Sofa Tube for Windows; after an Apps2Samsung install, install the new file with Apps2Samsung the same way. The TizenBrew module updates itself.</li><li><b>LG:</b> Settings → Backup and about → Check for updates (it installs both parts), or install the two new .ipk files the same way; your settings stay: <a href="/install/#lg-update">how</a>.</li></ul><p>Nothing is checked unless you ask (or turn on the weekly check). The short links (<code>sofatube.github.io/tv</code>, <code>/lg</code>, <code>/lg-phone</code>, <code>/samsung</code>) always point to the latest release.</p>', 'updates'),
+             '<p><b>From the phone or the TV:</b> three update channels (Stable, Testing, Experimental; Settings → Backup and about → Update channel) and the Updates card on a parent\'s phone: one tap on <b>Update the TV</b> starts the update on the TV itself (on LG once Sofa Tube was opened from its icon; on a Samsung TV it can fall back to installing the file again). <a href="/features/#updates">Details</a>.</p><ul><li><b>Android:</b> install the new .apk over this one the same way; settings stay.</li><li><b>Samsung:</b> Settings → Backup and about → Check for updates (it updates on the TV when it can; settings stay). TVs from 2024 on install only updates signed with your own Samsung keys: on the Android phone that set the TV up, the Sofa Tube app offers <b>Sign and install from this phone</b>; with Windows, set up the TV again in Sofa Tube for Windows; after an Apps2Samsung install, install the new file with Apps2Samsung the same way. The TizenBrew module updates itself.</li><li><b>LG:</b> Settings → Backup and about → Check for updates (it installs both parts), or install the two new .ipk files the same way; your settings stay: <a href="/install/#lg-update">how</a>.</li></ul><p>Nothing is checked unless you ask (or turn on the weekly check). The short links (<code>sofatube.github.io/tv</code>, <code>/lg</code>, <code>/lg-phone</code>, <code>/samsung</code>) always point to the latest release.</p>', 'updates'),
             ('Do I need an account? Where are my settings kept?',
              '<p>No account is needed: follow channels without signing in (My channels). Settings and the kids\' watch history stay on the TV. The phone page is served by the TV itself on your Wi-Fi; the PIN stays on the TV and is never in a backup.</p><p>What goes online, and when: <a href="#privacy">What goes online?</a></p>'),
             ('What goes online?', EN_PRIVACY, 'privacy'),
@@ -1976,7 +1937,7 @@ def not_found():
 </section></div></main></body></html>
 '''
     (DOCS / '404.html').write_text(doc, encoding='utf-8', newline='\n')
-    urls = [f'{SITE}{url(lang, s)}' for s, _, _ in PAGES for lang in ('en', 'ar')] + [f'{SITE}/testers/guide.html', f'{SITE}/remote/', f'{SITE}/setup/', f'{SITE}/ar/setup/', f'{SITE}/usb/', f'{SITE}/ar/usb/', f'{SITE}/news/', f'{SITE}/ar/news/',
+    urls = [f'{SITE}{url(lang, s)}' for s, _, _ in PAGES for lang in ('en', 'ar')] + [f'{SITE}/testers/guide.html', f'{SITE}/remote/', f'{SITE}/setup/', f'{SITE}/ar/setup/', f'{SITE}/usb/', f'{SITE}/ar/usb/',
                                                                                        f'{SITE}/remote/away-help.html', f'{SITE}/help/', f'{SITE}/try/', f'{SITE}/ar/try/']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n'
@@ -2026,8 +1987,6 @@ def main():
              L(lang, 'Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.',
                'ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.'),
              usb_page(lang, VER, L, url))
-        page(lang, 'news/', L(lang, 'Version history', 'سجل الإصدارات'),
-             L(lang, 'What each Sofa Tube version added, newest first.', 'ما أضافه كل إصدار من صوفا تيوب، الأحدث أولًا.'), news(lang))
         page(lang, 'faq/', L(lang, 'FAQ', 'الأسئلة الشائعة'),
              L(lang, 'Sofa Tube questions: which TVs, cost, updates, privacy, troubleshooting.', 'أسئلة شائعة عن صوفا تيوب: الأجهزة المدعومة، والتكلفة، والتحديث، والخصوصية، وحل المشكلات.'), faq(lang) + trust(lang))
     write_guide(DOCS, VER, MAIL, ISSUES, CHECK, STATUS)
