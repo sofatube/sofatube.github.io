@@ -7,6 +7,13 @@
 #   3. Push the branch. This workflow verifies the checksums and creates the
 #      release (or updates it if the tag already has one), tagging main.
 #   4. Delete the `release-staging` branch afterwards.
+#
+# npm (TizenBrew module): also put the `npm pack` file under release/npm/ with
+# its sha256 in release/npm/sums.txt. After the release, this job publishes it
+# to npm through npm's trusted publishing (OIDC: no token stored anywhere; the
+# package `sofatube` trusts this repo's release.yml, set up 2026-12-13). A
+# version npm already has is skipped. Without release/assets/ only npm runs
+# (release.env with TAG still needed; notes.md and sums.txt are not).
 name: release
 
 on:
@@ -15,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm trusted publishing only
 
 concurrency:
   group: release
@@ -32,19 +40,35 @@ jobs:
         run: |
           set -euo pipefail
           test -f release/release.env
-          test -f release/notes.md
-          test -f release/sums.txt
           # shellcheck disable=SC1091
           . release/release.env
           : "${TAG:?TAG missing in release/release.env}"
-          : "${TITLE:?TITLE missing in release/release.env}"
+          has_assets=false
+          has_npm=false
+          if [ -d release/assets ]; then
+            has_assets=true
+            test -f release/notes.md
+            test -f release/sums.txt
+            : "${TITLE:?TITLE missing in release/release.env}"
+          fi
+          if ls release/npm/*.tgz >/dev/null 2>&1; then
+            has_npm=true
+            test -f release/npm/sums.txt
+            test "$(ls release/npm/*.tgz | wc -l)" -eq 1 || { echo "one .tgz in release/npm"; exit 1; }
+          fi
+          if [ "$has_assets" = false ] && [ "$has_npm" = false ]; then
+            echo "nothing to publish: no release/assets and no release/npm/*.tgz"; exit 1
+          fi
           {
             echo "TAG=$TAG"
-            echo "TITLE=$TITLE"
+            echo "TITLE=${TITLE:-}"
             echo "PRERELEASE=${PRERELEASE:-false}"
+            echo "HAS_ASSETS=$has_assets"
+            echo "HAS_NPM=$has_npm"
           } >> "$GITHUB_ENV"
 
       - name: Verify checksums
+        if: env.HAS_ASSETS == 'true'
         working-directory: release/assets
         run: |
           set -euo pipefail
@@ -65,9 +89,13 @@ jobs:
           test -f release/zip.mjs
           # private words only from the secret; none set: stop here
           test -n "${SCAN_WORDS:-}" || { echo "SCAN_WORDS secret not set"; exit 1; }
-          node release/scan-assets.mjs release/assets release/notes.md
+          paths=()
+          if [ "$HAS_ASSETS" = true ]; then paths+=(release/assets release/notes.md); fi
+          if [ "$HAS_NPM" = true ]; then paths+=(release/npm); fi
+          node release/scan-assets.mjs "${paths[@]}"
 
       - name: Create or update release
+        if: env.HAS_ASSETS == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -83,6 +111,7 @@ jobs:
           fi
 
       - name: Check uploaded files
+        if: env.HAS_ASSETS == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -91,3 +120,48 @@ jobs:
           gh release download "$TAG" -R "$GITHUB_REPOSITORY"
           sed 's/\r$//' "$GITHUB_WORKSPACE/release/sums.txt" | sha256sum -c -
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json author,url -q '"\(.url) by \(.author.login)"'
+
+      - name: Verify npm package
+        if: env.HAS_NPM == 'true'
+        working-directory: release/npm
+        run: |
+          set -euo pipefail
+          sed 's/\r$//' sums.txt | sha256sum -c -
+          tgz=$(ls *.tgz)
+          name=$(tar -xOzf "$tgz" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
+          ver=$(tar -xOzf "$tgz" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')
+          test "$name" = sofatube || { echo "package name is $name, not sofatube"; exit 1; }
+          test "v$ver" = "$TAG" || { echo "package version $ver does not match $TAG"; exit 1; }
+          {
+            echo "NPM_TGZ=$GITHUB_WORKSPACE/release/npm/$tgz"
+            echo "NPM_VER=$ver"
+          } >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_NPM == 'true'
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npm (trusted publishing)
+        if: env.HAS_NPM == 'true'
+        run: |
+          set -euo pipefail
+          # trusted publishing needs npm 11.5.1 or newer
+          if ! node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"; then
+            npm install -g npm@^11.5.1
+          fi
+          npm --version
+          if [ "$(npm view "sofatube@$NPM_VER" version 2>/dev/null || true)" = "$NPM_VER" ]; then
+            echo "sofatube@$NPM_VER is already on npm: skipped"
+          else
+            npm publish "$NPM_TGZ" --access public
+          fi
+          # npm's registry can take a moment to show a new version
+          for i in 1 2 3 4 5 6; do
+            got=$(npm view "sofatube@$NPM_VER" version 2>/dev/null || true)
+            [ "$got" = "$NPM_VER" ] && { echo "npm has sofatube@$got"; break; }
+            sleep 10
+          done
+          test "$got" = "$NPM_VER"
+          curl -fsS "https://purge.jsdelivr.net/npm/sofatube" >/dev/null && echo "jsDelivr purged" || echo "jsDelivr purge failed (not fatal)"
