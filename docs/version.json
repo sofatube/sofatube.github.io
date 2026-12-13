@@ -6,7 +6,7 @@
   "android": {
     "version": "0.9.9",
     "url": "https://github.com/sofatube/sofatube.github.io/releases/download/v0.9.9/SofaTube-0.9.9-AndroidTV-arm.apk",
-    "sha256": "735bbf62a8ce920c6e545746ff45047aceb36b5aeb24fced09a9599fd5077e88",
+    "sha256": "4bd6e9c29b0bad0985fa937eda3c2ec6ecc2075695e8d8d78cf7d03fa648f392",
     "size": 97815420,
     "minSdk": 24
   },
@@ -33,5 +33,5 @@
     "sha256": "f95c534565bb0d11f6239be454c9920ce6892f7880b9571afcfe66800dc60764",
     "size": 1587830
   },
-  "sig": {"alg":"ed25519","key":"st1","value":"LOxL7AoHZ0+ZA1pIdIA+q/8D7OpXvwRt2P1hq4fO1z5vHnLTv2HccEcHOtMA3Ve+UbUJE+WqNLWsUJ+HxlqzBw=="}
+  "sig": {"alg":"ed25519","key":"st1","value":"x6zPDhFj+NwHtfb159UPnHXJlTou7xZk2TzNrclBm7JFq3uTQxdFs59Bxj6RlIVoEMKFB+CcX2V28Jb05tIIAw=="}
 }
