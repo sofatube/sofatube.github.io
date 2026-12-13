@@ -152,6 +152,7 @@
         margin: 0;
         color: var(--title);
         flex: 1;
+        text-wrap: balance;
       }
       h2 {
         font-size: 16px;
@@ -322,6 +323,8 @@
         padding: 6px 10px;
         font: inherit;
         font-size: 14px;
+        /* a 44 px target, as the theme button beside it */
+        min-height: 44px;
       }
       /* 0.9.6: the TV's whole phone page inside the app (home channel) */
       #full {
@@ -599,7 +602,8 @@
         'use strict';
         var T = {
           en: {
-            title: 'Sofa Tube remote',
+            // (a no-break space: the app's name never splits over two lines)
+            title: 'Sofa\u00a0Tube remote',
             other: 'العربية',
             lead: 'Opens the Sofa Tube remote on this phone, even after the TV’s address on your Wi-Fi changes.',
             saved:
@@ -767,7 +771,7 @@
               'Private: your TV’s address is kept only in this app. To find a new TV, the app reads the sealed note the TV leaves on a free message server (ntfy.sh); only phones on your Wi-Fi can open it. Sofa Tube has no server of its own.'
           },
           ar: {
-            title: 'جهاز التحكم من صوفا تيوب',
+            title: 'جهاز التحكم من صوفا\u00a0تيوب',
             other: 'English',
             lead: 'يفتح جهاز التحكم من صوفا تيوب على هذا الهاتف، حتى بعد تغيّر عنوان التلفاز في شبكة الواي فاي.',
             saved:
@@ -905,7 +909,7 @@
             connecting: 'جارٍ الاتصال بالتلفاز…',
             lost: 'انقطع الاتصال بالتلفاز. جارٍ الاتصال من جديد…',
             reopen: 'افتح جهاز التحكم',
-            offNow: 'تم قطع الاتصال بالتلفاز.',
+            offNow: 'فُصل هذا الهاتف عن التلفاز.',
             notHome: 'التلفاز ليس على شبكة الواي فاي هذه.',
             notHomeAway: 'جارٍ فتحه من خارج المنزل…',
             pickHomeAway:

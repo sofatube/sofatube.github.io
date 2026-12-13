@@ -18,7 +18,7 @@ REPO = 'https://github.com/sofatube/sofatube.github.io'
 ISSUES = REPO + '/issues'
 RELEASES = REPO + '/releases/latest'
 MAIL = 'sofatube.app@proton.me'
-VER = '0.9.8'
+VER = '0.9.9'
 
 PAGES = [('', 'Home', 'الرئيسية'), ('family/', 'Family', 'العائلة'), ('features/', 'Features', 'الميزات'),
          ('sharing/', 'Sharing', 'المشاركة'), ('install/', 'Install', 'التثبيت'), ('videos/', 'Videos', 'الفيديوهات'),
@@ -553,7 +553,7 @@ def share_screen(lang):
 <li><b>أنت تتحكم:</b> «إيقاف مؤقت» على المُرسِل يغطي الصورة، والضغط على زر الرجوع مرتين في جهاز تحكم التلفاز ينهي المشاركة. وفي وضع الأطفال يطلب التلفاز الرمز السري أو يرفض، كما يحدد الوالدان.</li>
 </ul>
 <div class="row"><a class="btn" href="{app}">تطبيق صوفا تيوب لهواتف <bdi>Android</bdi> (ملف apk، نحو <bdi>0.5 MB</bdi>)</a> <a class="btn ghost" href="{win}">صوفا تيوب لنظام <bdi>Windows</bdi> (ملف exe، نحو <bdi>1 MB</bdi>)</a> <a class="btn ghost" href="{ext}">إضافة المتصفح (ملف zip)</a></div>
-<p class="meta">على أجهزة <bdi>Android TV</bdi> و<bdi>Samsung</bdi>؛ وتبقى المشاركة متوقفة على <bdi>LG</bdi> إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي. وجُرِّبت المشاركة على <bdi>Samsung</bdi> من تطبيق الهاتف ومن صوفا تيوب لنظام <bdi>Windows</bdi> في مختبر <bdi>Samsung</bdi> للاختبار، ولم تُجرَّب بعد على شبكة منزلية. تطبيق <bdi>Android</bdi> لنظام <bdi>Android 7</bdi> وأحدث. صوفا تيوب لنظام <bdi>Windows</bdi> لنظامي <bdi>Windows 10</bdi> و11، وغير موقَّع (يعرض Windows تحذيرًا مرة واحدة: «مزيد من المعلومات» ثم «التشغيل على أي حال»)، ويحتاج إلى <bdi>.NET 8 Desktop Runtime</bdi> المجاني. إضافة المتصفح لـChrome وEdge (الإصدار <bdi>111</bdi> وأحدث). لا يستطيع آيفون مشاركة شاشته من المتصفح، لكن صوره وفيديوهاته تصل إلى التلفاز.</p>
+<p class="meta">على أجهزة <bdi>Android TV</bdi> و<bdi>Samsung</bdi>، وأجهزة <bdi>LG</bdi> من 2018 وأحدث (لم تُجرَّب بعد على تلفاز <bdi>LG</bdi> حقيقي؛ ويتحقق التلفاز أولًا من أنه يستطيع عرضها). وجُرِّبت المشاركة على <bdi>Samsung</bdi> من تطبيق الهاتف ومن صوفا تيوب لنظام <bdi>Windows</bdi> في مختبر <bdi>Samsung</bdi> للاختبار، ولم تُجرَّب بعد على شبكة منزلية. تطبيق <bdi>Android</bdi> لنظام <bdi>Android 7</bdi> وأحدث. صوفا تيوب لنظام <bdi>Windows</bdi> لنظامي <bdi>Windows 10</bdi> و11، وغير موقَّع (يعرض Windows تحذيرًا مرة واحدة: «مزيد من المعلومات» ثم «التشغيل على أي حال»)، ويحتاج إلى <bdi>.NET 8 Desktop Runtime</bdi> المجاني. إضافة المتصفح لـChrome وEdge (الإصدار <bdi>111</bdi> وأحدث). لا يستطيع آيفون مشاركة شاشته من المتصفح، لكن صوره وفيديوهاته تصل إلى التلفاز.</p>
 </div>
 {pic}
 </section>'''
@@ -570,7 +570,7 @@ def share_screen(lang):
 <li><b>You stay in control:</b> <b>Pause</b> on the sender covers the picture, and Back twice on the TV's remote ends the share. In kid mode the TV asks for the PIN or says no, as the parents set it.</li>
 </ul>
 <div class="row"><a class="btn" href="{app}">Sofa Tube app for Android (.apk, about 0.5 MB)</a> <a class="btn ghost" href="{win}">Sofa Tube for Windows (.exe, about 1 MB)</a> <a class="btn ghost" href="{ext}">Browser extension (.zip)</a></div>
-<p class="meta">On Android TV and Samsung TVs; off on LG until it is checked on a real LG TV. Sharing to Samsung from the phone app and from Sofa Tube for Windows was checked in Samsung’s test lab, not yet on a home network. The Android app needs Android 7 or newer. Sofa Tube for Windows runs on Windows 10 and 11, is not signed (Windows warns once: More info, then Run anyway) and needs Microsoft's free .NET 8 Desktop Runtime. The extension is for Chrome and Edge 111 or newer. An iPhone can't share its screen from a browser, but its photos and videos still go to the TV.</p>
+<p class="meta">On Android TV, Samsung, and LG TVs from 2018 on (not yet tried on a real LG TV; the TV first checks that it can show a share). Sharing to Samsung from the phone app and from Sofa Tube for Windows was checked in Samsung’s test lab, not yet on a home network. The Android app needs Android 7 or newer. Sofa Tube for Windows runs on Windows 10 and 11, is not signed (Windows warns once: More info, then Run anyway) and needs Microsoft's free .NET 8 Desktop Runtime. The extension is for Chrome and Edge 111 or newer. An iPhone can't share its screen from a browser, but its photos and videos still go to the TV.</p>
 </div>
 {pic}
 </section>'''
@@ -657,8 +657,8 @@ def fig(lang, f, alt_en, alt_ar, w, h, cls=''):
 
 
 # (id, phone shot?, (file, w, h, alt EN, alt AR), kicker EN, h3 EN, bullets EN, meta EN, kicker AR, h3 AR, bullets AR, meta AR, link)
-NO_LG_SHARE = ('Screen sharing works on Android TV and Samsung; it stays off on LG until it is checked on a real LG TV.',
-               'مشاركة الشاشة تعمل على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>، وتبقى متوقفة على <bdi>LG</bdi> إلى أن تُجرَّب على تلفاز <bdi>LG</bdi> حقيقي.')
+NO_LG_SHARE = ('Screen sharing works on Android TV, Samsung, and LG TVs from 2018 on (on LG not yet tried on a real TV).',
+               'مشاركة الشاشة تعمل على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>، وأجهزة <bdi>LG</bdi> من 2018 وأحدث (لم تُجرَّب بعد على تلفاز <bdi>LG</bdi> حقيقي).')
 WHO = {
     'setup': (False, ('n97_add', 424, 320, 'The Sofa Tube app: Add a TV', 'تطبيق صوفا تيوب: إضافة تلفاز'),
               'The one who sets it up', 'Installs Android TV, Samsung and LG from a phone',
@@ -963,7 +963,7 @@ def strip(lang):
     sh, fe = url(lang, 'sharing/'), url(lang, 'features/')
     if lang == 'ar':
         items = [
-            ('share', 'مشاركة الشاشة', 'شاشة الهاتف أو الكمبيوتر، أو الصور والفيديوهات، على التلفاز، ويسأل التلفاز أولًا. على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>؛ وغير مفعّلة على LG حتى تُجرَّب على تلفاز حقيقي.', f'{sh}#share', 'المشاركة ←'),
+            ('share', 'مشاركة الشاشة', 'شاشة الهاتف أو الكمبيوتر، أو الصور والفيديوهات، على التلفاز، ويسأل التلفاز أولًا. على <bdi>Android TV</bdi> و<bdi>Samsung</bdi>، و<bdi>LG</bdi> من 2018 وأحدث.', f'{sh}#share', 'المشاركة ←'),
             ('whole-tv', 'التلفاز كله من الهاتف', 'الأزرار والتطبيقات ومصادر الإدخال والكتابة والمؤشر، حتى وصوفا تيوب في الخلفية. لأحد الوالدين، وغير مفعّل في البداية.', f'{fe}#whole-tv', 'التلفاز كله ←'),
             ('phone-remote', 'جهاز التحكم على هاتفك', 'تطبيق ويب دون متجر تطبيقات، بتبويباته الخمسة: المشاهدة وجهاز التحكم والعرض والعائلة والإعدادات.', f'{sh}#phone-remote', 'جهاز التحكم ←'),
             ('watch', 'YouTube: ما يضيفه', 'يفتح صفحة YouTube الخاصة بالتلفاز ويضيف إليها: دون إعلانات، وSponsorBlock، والسرعة الحقيقية، و«قنواتي» دون حساب.', f'{fe}#watch', 'كل الميزات ←'),
@@ -971,7 +971,7 @@ def strip(lang):
         h = '<h2 id="more-things">وأيضًا</h2>'
     else:
         items = [
-            ('share', 'Screen sharing', 'A phone’s or computer’s screen, photos and videos on the TV; the TV asks first. Android TV and Samsung; off on LG until checked on a real LG TV.', f'{sh}#share', 'Sharing →'),
+            ('share', 'Screen sharing', 'A phone’s or computer’s screen, photos and videos on the TV; the TV asks first. Android TV, Samsung, and LG from 2018 on.', f'{sh}#share', 'Sharing →'),
             ('whole-tv', 'The whole TV from the phone', 'Keys, apps, inputs, typing and a pointer, even with Sofa Tube in the background. For parents, off at first.', f'{fe}#whole-tv', 'Whole TV →'),
             ('phone-remote', 'The remote on your phone', 'A web app, no app store, with five tabs: Watch, Remote, Show, Family and Settings.', f'{sh}#phone-remote', 'Phone remote →'),
             ('watch', 'YouTube: what it adds', 'It opens YouTube’s own TV page and adds: no ads, SponsorBlock, real speed, My channels without an account.', f'{fe}#watch', 'All features →'),
@@ -1649,15 +1649,15 @@ STATUS = [
     # 0.9.7 (code repo tools/release/notes-0.9.7.md "Checked on real TVs", docs/steps/status-097.md; TCL recheck 2026-12-07)
     ('Android TV / Google TV', 'The final 0.9.7 build fully rechecked on one real Android TV (TCL, Android 11) on 2026-12-07, including screen sharing from Chrome, Sofa Tube for Windows and the Sofa Tube app; also the Google TV emulator. 0.9.8 on the same TV on 2026-12-10: installed over 0.9.7 with the settings kept, playback, the phone remote, and sharing from the Sofa Tube app. <b>Other brands untested.</b>',
      '<bdi>Android TV</bdi> و<bdi>Google TV</bdi>', 'أُعيد فحص نسخة <bdi>0.9.7</bdi> النهائية كاملةً على تلفاز <bdi>Android</bdi> حقيقي واحد (TCL، بنظام <bdi>Android 11</bdi>) في 2026-12-07، ومنها مشاركة الشاشة من Chrome ومن صوفا تيوب لنظام <bdi>Windows</bdi> ومن تطبيق صوفا تيوب؛ وأيضًا محاكي Google TV. و<bdi>0.9.8</bdi> على التلفاز نفسه في 2026-12-10: ثُبّت فوق <bdi>0.9.7</bdi> مع بقاء الإعدادات، والتشغيل، وجهاز التحكم من الهاتف، والمشاركة من تطبيق صوفا تيوب. <b>لم يُجرَّب على الشركات الأخرى.</b>'),
-    ('Samsung app (<code>.wgt</code>)', "The final 0.9.8 build on real TVs in Samsung's Remote Test Lab on 2026-12-12: a 2021 QA80 (Tizen 6.0) updated in the app from 0.9.7 to 0.9.8 and passed the start, the ★ menu, settings, the phone page, SponsorBlock and screen sharing (11 of 12 checks; 1080p at about 60 frames a second). A 2026 QN80H (Tizen 10) installed and ran it (Arabic, the ★ menu and the phone page passed), but <b>screen sharing did not start on it</b>; the fix comes with the next version. During 0.9.7 development, in the same lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV; later, sharing from the Sofa Tube app and Sofa Tube for Windows on a 2022 TV. <b>Not yet tried:</b> 0.9.7 and 0.9.8 on a 2025 Samsung TV, and the setup, Whole TV and updates for 2024 and newer TVs on a real TV at home. Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home.",
-     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'جُرِّبت نسخة <bdi>0.9.8</bdi> النهائية على أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد في 2026-12-12: حُدِّث <bdi>QA80</bdi> من 2021 (<bdi>Tizen 6.0</bdi>) من داخل التطبيق من <bdi>0.9.7</bdi> إلى <bdi>0.9.8</bdi>، ونجح في شاشة البداية وقائمة ★ والإعدادات وصفحة الهاتف وSponsorBlock ومشاركة الشاشة (11 فحصًا من 12؛ بدقة <bdi>1080p</bdi> ونحو 60 إطارًا في الثانية). وثُبّتت على <bdi>QN80H</bdi> من 2026 (<bdi>Tizen 10</bdi>) وعملت (نجحت العربية وقائمة ★ وصفحة الهاتف)، لكن <b>مشاركة الشاشة لم تبدأ عليه</b>؛ ويصل الإصلاح مع الإصدار القادم. وأثناء تطوير <bdi>0.9.7</bdi>، في المختبر نفسه: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز؛ وبعدها المشاركة من تطبيق صوفا تيوب ومن صوفا تيوب لنظام <bdi>Windows</bdi> على تلفاز من 2022. <b>لم يُجرَّب بعد:</b> <bdi>0.9.7</bdi> و<bdi>0.9.8</bdi> على تلفاز <bdi>Samsung</bdi> من 2025، والإعداد و«التلفاز كله» والتحديثات لأجهزة 2024 وما بعدها على تلفاز حقيقي في المنزل. والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل.'),
+    ('Samsung app (<code>.wgt</code>)', "The final 0.9.8 build on real TVs in Samsung's Remote Test Lab on 2026-12-12: a 2021 QA80 (Tizen 6.0) updated in the app from 0.9.7 to 0.9.8 and passed the start, the ★ menu, settings, the phone page, SponsorBlock and screen sharing (11 of 12 checks; 1080p at about 60 frames a second). A 2026 QN80H (Tizen 10) installed and ran it (Arabic, the ★ menu and the phone page passed), but <b>screen sharing did not start on it</b> in 0.9.8; 0.9.9 fixes that (checked on the same TV in the lab: 1080p at about 53 frames a second). During 0.9.7 development, in the same lab: a 2022 QB80 (Tizen 6.5) and a 2023 QC80 (Tizen 7), including screen sharing and whole-screen live view, and a 2024 Q80D (Tizen 8) with the app signed with a Samsung certificate for that TV; later, sharing from the Sofa Tube app and Sofa Tube for Windows on a 2022 TV. <b>Not yet tried:</b> 0.9.7 and 0.9.8 on a 2025 Samsung TV, and the setup, Whole TV and updates for 2024 and newer TVs on a real TV at home. Earlier versions: 2025 QN80F, 2020 QT80 and a 2025 Q7F at home.",
+     'تطبيق <bdi>Samsung</bdi> (ملف <code dir="ltr">.wgt</code>)', 'جُرِّبت نسخة <bdi>0.9.8</bdi> النهائية على أجهزة تلفاز حقيقية في مختبر <bdi>Samsung</bdi> للاختبار عن بُعد في 2026-12-12: حُدِّث <bdi>QA80</bdi> من 2021 (<bdi>Tizen 6.0</bdi>) من داخل التطبيق من <bdi>0.9.7</bdi> إلى <bdi>0.9.8</bdi>، ونجح في شاشة البداية وقائمة ★ والإعدادات وصفحة الهاتف وSponsorBlock ومشاركة الشاشة (11 فحصًا من 12؛ بدقة <bdi>1080p</bdi> ونحو 60 إطارًا في الثانية). وثُبّتت على <bdi>QN80H</bdi> من 2026 (<bdi>Tizen 10</bdi>) وعملت (نجحت العربية وقائمة ★ وصفحة الهاتف)، لكن <b>مشاركة الشاشة لم تبدأ عليه</b> في <bdi>0.9.8</bdi>؛ وأصلح <bdi>0.9.9</bdi> ذلك (جُرِّب على التلفاز نفسه في المختبر: دقة <bdi>1080p</bdi> ونحو 53 إطارًا في الثانية). وأثناء تطوير <bdi>0.9.7</bdi>، في المختبر نفسه: <bdi>QB80</bdi> من 2022 (<bdi>Tizen 6.5</bdi>) و<bdi>QC80</bdi> من 2023 (<bdi>Tizen 7</bdi>)، ومنها مشاركة الشاشة والعرض المباشر للشاشة كلها، و<bdi>Q80D</bdi> من 2024 (<bdi>Tizen 8</bdi>) مع تطبيق موقَّع بشهادة <bdi>Samsung</bdi> لذلك التلفاز؛ وبعدها المشاركة من تطبيق صوفا تيوب ومن صوفا تيوب لنظام <bdi>Windows</bdi> على تلفاز من 2022. <b>لم يُجرَّب بعد:</b> <bdi>0.9.7</bdi> و<bdi>0.9.8</bdi> على تلفاز <bdi>Samsung</bdi> من 2025، والإعداد و«التلفاز كله» والتحديثات لأجهزة 2024 وما بعدها على تلفاز حقيقي في المنزل. والإصدارات السابقة: <bdi>QN80F</bdi> من 2025، و<bdi>QT80</bdi> من 2020، و<bdi>Q7F</bdi> من 2025 في المنزل.'),
     ('Samsung (TizenBrew, npm <code>sofatube</code>)', 'Samsung emulator only. <b>Never tried on a real Samsung TV.</b>',
      '<bdi>Samsung</bdi> (TizenBrew، وحدة <code dir="ltr">sofatube</code>)', 'محاكي <bdi>Samsung</bdi> فقط. <b>لم يُجرَّب على تلفاز <bdi>Samsung</bdi> حقيقي.</b>'),
-    ('LG webOS', 'LG emulator (webOS 4), including installing Sofa Tube as one app with one icon; earlier versions on a real LG TV. <b>0.9.7 and later not yet on a real LG TV</b>, so screen sharing stays off on LG.',
-     'LG ‏(webOS)', 'محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب تطبيقًا واحدًا بأيقونة واحدة؛ والإصدارات السابقة على تلفاز LG حقيقي. <b>لم يُجرَّب <bdi>0.9.7</bdi> وما بعده على تلفاز LG حقيقي</b>، ولهذا تبقى مشاركة الشاشة متوقفة على LG.'),
+    ('LG webOS', 'LG emulator (webOS 4), including installing Sofa Tube as one app with one icon; earlier versions on a real LG TV. Screen sharing on the LG emulator end to end, and against the browser engine of every webOS version (3 to 26). <b>0.9.7 and later not yet on a real LG TV</b>, so sharing on LG has not been tried on a real TV yet.',
+     'LG ‏(webOS)', 'محاكي LG ‏(webOS 4)، ومنه تثبيت صوفا تيوب تطبيقًا واحدًا بأيقونة واحدة؛ والإصدارات السابقة على تلفاز LG حقيقي. ومشاركة الشاشة على محاكي LG من أولها إلى آخرها، ومع محرك المتصفح الذي يستخدمه كل إصدار من <bdi>webOS</bdi> (من 3 إلى 26). <b>لم يُجرَّب <bdi>0.9.7</bdi> وما بعده على تلفاز LG حقيقي</b>، فلم تُجرَّب المشاركة على LG بعد على تلفاز حقيقي.'),
     ('Fire TV', '<b>Untested.</b>', 'Fire TV', '<b>لم يُجرَّب.</b>'),
-    ('Sofa Tube for Windows', 'One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer’s sound in a share is not yet checked on a real TV. Sharing to a Samsung TV checked in Samsung’s test lab (a 2022 TV), not yet on a home network; LG TVs can’t receive it yet.',
-     'صوفا تيوب لنظام <bdi>Windows</bdi>', 'كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي. وجُرِّبت المشاركة على تلفاز <bdi>Samsung</bdi> في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم تُجرَّب بعد على شبكة منزلية؛ ولا تستقبله أجهزة <bdi>LG</bdi> بعد.'),
+    ('Sofa Tube for Windows', 'One Windows computer, sharing to the real TCL TV and the Google TV emulator (runs of 2 to 3 hours). The computer’s sound in a share is not yet checked on a real TV. Sharing to a Samsung TV checked in Samsung’s test lab (a 2022 TV), not yet on a home network. LG TVs from 2018 on receive it too (not yet tried on a real LG TV).',
+     'صوفا تيوب لنظام <bdi>Windows</bdi>', 'كمبيوتر <bdi>Windows</bdi> واحد، يشارك على تلفاز TCL الحقيقي وعلى محاكي <bdi>Google TV</bdi> (مرات مدتها من ساعتين إلى 3 ساعات). ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي. وجُرِّبت المشاركة على تلفاز <bdi>Samsung</bdi> في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم تُجرَّب بعد على شبكة منزلية. وتستقبلها أيضًا أجهزة <bdi>LG</bdi> من 2018 وأحدث (لم تُجرَّب بعد على تلفاز <bdi>LG</bdi> حقيقي).'),
     ('Sharing from an iPhone, a Mac or Linux', '<b>Not tried yet.</b>',
      'المشاركة من آيفون أو <bdi>Mac</bdi> أو لينكس', '<b>لم تُجرَّب بعد.</b>'),
     ('Install with webOS Dev Manager on a phone', '<b>Not tried by us yet.</b>',
@@ -1767,11 +1767,11 @@ EN_HELP = f"""<p>Remote help lets someone you trust help from far away, phone to
 
 EN_LIMITS = """<p><b>Screen sharing</b></p>
 <ul>
-<li>Off on LG until it is checked on a real LG TV (it works on the LG emulator).</li>
+<li>On LG TVs from 2018 on (webOS 4 and newer), tried on the LG emulator but not yet on a real LG TV. The TV first checks that it can show a share; if a share shows no picture it says so, and after two such tries in a row it stops offering sharing.</li>
 <li>Sharing from away is for a parent's phone only, over the family's Tailscale or bridge; everyone else shares on the home network.</li>
 <li>An iPhone or iPad can't share its screen from a browser (Safari has no screen capture there); its photos and videos still go to the TV.</li>
 <li>Samsung TVs from 2024 on install only an app signed for that TV. The Sofa Tube app gets that certificate and signs the whole-screen helper too; Apps2Samsung likely re-signs only the app, so whole-screen live view may not work after an Apps2Samsung install (not checked yet).</li>
-<li>The Sofa Tube app on an Android phone and Sofa Tube for Windows share to Samsung TVs too: checked in Samsung's test lab (a 2022 TV), not yet on a home network. On a 2026 Samsung TV (Tizen 10) in the lab, sharing did not start in 0.9.8; the fix comes with the next version. Nothing reaches an LG TV yet, and Chrome on an Android phone and an iPhone can't share a screen.</li>
+<li>The Sofa Tube app on an Android phone and Sofa Tube for Windows share to Samsung TVs too: checked in Samsung's test lab (a 2022 TV), not yet on a home network. Sharing to a 2026 Samsung TV (Tizen 10) was checked in the lab. Chrome on an Android phone and an iPhone can't share a screen.</li>
 <li>Sofa Tube for Windows is not signed, so Windows shows SmartScreen once; the computer's sound in a share is not yet checked on a real TV.</li>
 </ul>
 <p><b>LG</b></p>
@@ -1828,11 +1828,11 @@ AR_HELP = f"""<p>تتيح «المساعدة عن بُعد» لشخص تثق ب�
 
 AR_LIMITS = """<p><b>مشاركة الشاشة</b></p>
 <ul>
-<li>متوقفة على LG إلى أن تُجرَّب على تلفاز LG حقيقي (تعمل على محاكي LG).</li>
+<li>على أجهزة <bdi>LG</bdi> من 2018 وأحدث (<bdi>webOS 4</bdi> وأحدث)، وجُرِّبت على محاكي <bdi>LG</bdi> لا على تلفاز <bdi>LG</bdi> حقيقي بعد. ويتحقق التلفاز أولًا من أنه يستطيع عرض المشاركة؛ وإن لم تظهر صورة قال ذلك، وبعد محاولتين متتاليتين كهذه يتوقف عن عرض المشاركة.</li>
 <li>المشاركة من خارج المنزل لهاتف ولي الأمر فقط، عبر <bdi>Tailscale</bdi> الخاص بالعائلة أو الجسر؛ ويشارك غيره على شبكة المنزل.</li>
 <li>لا يستطيع آيفون أو آيباد مشاركة شاشته من المتصفح (لا يلتقط Safari الشاشة هناك)؛ لكن الصور والفيديوهات منه تصل إلى التلفاز.</li>
 <li>أجهزة <bdi>Samsung</bdi> من 2024 وما بعدها لا تثبّت إلا تطبيقًا موقَّعًا لذلك التلفاز. يحصل تطبيق صوفا تيوب على تلك الشهادة ويوقّع بها أداة التقاط الشاشة أيضًا؛ أما <bdi>Apps2Samsung</bdi> فيعيد على الأرجح توقيع التطبيق وحده، فقد لا يعمل العرض المباشر للشاشة كلها بعد التثبيت به (لم يُجرَّب بعد).</li>
-<li>يشارك تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> وصوفا تيوب لنظام <bdi>Windows</bdi> على أجهزة <bdi>Samsung</bdi> أيضًا: جُرِّب ذلك في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم يُجرَّب بعد على شبكة منزلية. وعلى تلفاز <bdi>Samsung</bdi> من 2026 (<bdi>Tizen 10</bdi>) في المختبر لم تبدأ المشاركة في <bdi>0.9.8</bdi>؛ ويصل الإصلاح مع الإصدار القادم. ولا تصل أي مشاركة إلى تلفاز <bdi>LG</bdi> بعد، ولا يستطيع <bdi>Chrome</bdi> على هاتف <bdi>Android</bdi> ولا الآيفون مشاركة الشاشة.</li>
+<li>يشارك تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> وصوفا تيوب لنظام <bdi>Windows</bdi> على أجهزة <bdi>Samsung</bdi> أيضًا: جُرِّب ذلك في مختبر <bdi>Samsung</bdi> للاختبار (تلفاز من 2022)، ولم يُجرَّب بعد على شبكة منزلية. وجُرِّبت المشاركة على تلفاز <bdi>Samsung</bdi> من 2026 (<bdi>Tizen 10</bdi>) في المختبر. ولا يستطيع <bdi>Chrome</bdi> على هاتف <bdi>Android</bdi> ولا الآيفون مشاركة الشاشة.</li>
 <li>صوفا تيوب لنظام <bdi>Windows</bdi> غير موقَّع، فيعرض Windows تحذير SmartScreen مرة واحدة؛ ولم يُجرَّب صوت الكمبيوتر في المشاركة بعد على تلفاز حقيقي.</li>
 </ul>
 <p><b>LG</b></p>
@@ -1879,7 +1879,7 @@ def faq(lang):
             ('ما الذي يتصل بالإنترنت؟', AR_PRIVACY, 'privacy'),
             ('التحكم من خارج المنزل: من يرى ماذا؟', AR_AWAY + away_shot('ar'), 'away'),
             ('المساعدة عن بُعد: ماذا يمر وأين؟', AR_HELP, 'help'),
-            ('الحدود المعروفة في <bdi>0.9.8</bdi>', AR_LIMITS, 'limits'),
+            ('الحدود المعروفة في <bdi>0.9.9</bdi>', AR_LIMITS, 'limits'),
             ('هل يضر بالتلفاز؟',
              '<p>لا شيء هنا يضر بالتلفاز؛ أسوأ ما قد يحدث أن ميزة ما لا تعمل. في LG احذف تطبيق YouTube الرسمي أولًا (يستخدم صوفا تيوب مُعرّف التطبيق نفسه).</p>'),
             ('حل المشكلات',
@@ -1905,7 +1905,7 @@ def faq(lang):
             ('What goes online?', EN_PRIVACY, 'privacy'),
             ('Control from away: who can see what?', EN_AWAY + away_shot('en'), 'away'),
             ('Remote help: what goes where?', EN_HELP, 'help'),
-            ('Known limits in 0.9.8', EN_LIMITS, 'limits'),
+            ('Known limits in 0.9.9', EN_LIMITS, 'limits'),
             ('Can it harm my TV?',
              '<p>Nothing here can harm your TV; at worst a feature does not work. On LG, uninstall the official YouTube app first (Sofa Tube uses the same app ID).</p>'),
             ('Troubleshooting',
