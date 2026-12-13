@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التثبيت عبر USB · صوفا تيوب</title>
-<meta name="description" content="ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.">
+<title>التثبيت والإعداد عبر USB · صوفا تيوب</title>
+<meta name="description" content="ثبّت صوفا تيوب وأعِدّه كاملًا على جهاز Android TV فيه منفذ USB عبر كابل، من Chrome أو Edge على الكمبيوتر. لا يناسب أجهزة التلفاز التي فيها Android TV مدمجًا.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FF8A00">
 <link rel="canonical" href="https://sofatube.github.io/ar/usb/">
@@ -14,8 +14,8 @@
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:site_name" content="صوفا تيوب">
-<meta property="og:title" content="التثبيت عبر USB · صوفا تيوب">
-<meta property="og:description" content="ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.">
+<meta property="og:title" content="التثبيت والإعداد عبر USB · صوفا تيوب">
+<meta property="og:description" content="ثبّت صوفا تيوب وأعِدّه كاملًا على جهاز Android TV فيه منفذ USB عبر كابل، من Chrome أو Edge على الكمبيوتر. لا يناسب أجهزة التلفاز التي فيها Android TV مدمجًا.">
 <meta property="og:url" content="https://sofatube.github.io/ar/usb/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -26,8 +26,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="صوفا تيوب: كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني. لقطات حقيقية: وقت الصلاة والرمز السري على التلفاز، وجهاز التحكم من الهاتف.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="التثبيت عبر USB · صوفا تيوب">
-<meta name="twitter:description" content="ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.">
+<meta name="twitter:title" content="التثبيت والإعداد عبر USB · صوفا تيوب">
+<meta name="twitter:description" content="ثبّت صوفا تيوب وأعِدّه كاملًا على جهاز Android TV فيه منفذ USB عبر كابل، من Chrome أو Edge على الكمبيوتر. لا يناسب أجهزة التلفاز التي فيها Android TV مدمجًا.">
 <meta name="twitter:image" content="https://sofatube.github.io/assets/share-ar.png">
 <meta name="twitter:image:alt" content="صوفا تيوب: كل ما تريده عائلتك من التلفاز، في تطبيق واحد مجاني. لقطات حقيقية: وقت الصلاة والرمز السري على التلفاز، وجهاز التحكم من الهاتف.">
 <link rel="stylesheet" href="/assets/site.css">
@@ -47,15 +47,16 @@
 #usb-app button.btn:disabled { opacity: .45; cursor: not-allowed; }
 #usb-app input[type=file] { max-width: 100%; }
 #usb-app progress { width: 100%; height: 14px; }
-.usb-msg { margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); overflow-wrap: anywhere; }
+.usb-msg { white-space: pre-line; margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); overflow-wrap: anywhere; }
 .usb-msg.good { border-color: #4CAF50; }
 .usb-msg.warn { border-color: var(--warn-line); background: var(--warn-bg); }
 .usb-msg.bad { border-color: var(--orange-red); background: var(--warn-bg); }
 .usb-boxes { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 20px; }
 </style>
-<h1>التثبيت من هذا الكمبيوتر عبر USB</h1>
-<p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالكمبيوتر، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت Chrome أو Edge صوفا تيوب عبر كابل، دون Downloader ودون مفتاح «تثبيت التطبيقات غير المعروفة».</p>
-<div class="note" role="note"><p><b>لم تُجرَّب بعد على جهاز حقيقي.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Android TV</bdi>، ولم تُجرَّب بعد على جهاز <bdi>Chromecast</bdi> أو <bdi>Shield</bdi> حقيقي. إن لم تنجح، فاستخدم <a href="/ar/setup/">تطبيق صوفا تيوب على الهاتف أو الكمبيوتر</a> أو <a href="/ar/install/">طريقة Downloader</a>، وأخبرنا بما حدث.</p></div>
+<h1>التثبيت والإعداد من هذا الكمبيوتر عبر USB</h1>
+<p class="lead">لأجهزة <bdi>Android TV</bdi> التي يتصل منفذ USB فيها بالكمبيوتر، مثل <bdi>Chromecast with Google TV</bdi> و<bdi>Nvidia Shield TV</bdi>: يثبّت <bdi>Chrome</bdi> أو <bdi>Edge</bdi> صوفا تيوب عبر كابل، ثم يضبط على التلفاز كل ما يحتاج إليه صوفا تيوب. تضغط «<bdi>Allow</bdi>» مرة واحدة على التلفاز، ولا تفتح أي قائمة، ولا حاجة إلى Downloader.</p>
+<div class="note" role="note"><p><b>لأجهزة البث المنفصلة فقط، لا لأجهزة التلفاز.</b> أجهزة التلفاز التي فيها <bdi>Android TV</bdi> مدمجًا (مثل <bdi>TCL</bdi> وسوني وفيليبس وهايسنس) لا تتصل منافذ USB فيها بالكمبيوتر، فلا تعمل معها هذه الصفحة. لها: <a href="/ar/setup/">تطبيق صوفا تيوب على الهاتف أو الكمبيوتر</a> أو <a href="/ar/install/#android">طريقة Downloader</a>.</p>
+<p><b>لم تُجرَّب بعد على جهاز حقيقي عبر كابل.</b> جُرِّبت على جهاز USB محاكى وعلى محاكي <bdi>Google TV</bdi>، وجُرِّب الإعداد نفسه على تلفاز <bdi>Android</bdi> حقيقي (<bdi>TCL</bdi>) عبر الشبكة بدل الكابل. إن لم تنجح، فاستخدم إحدى الطريقتين أعلاه، وأخبرنا بما حدث.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">تحتاج هذه الصفحة إلى JavaScript.</p></noscript>
 
@@ -65,8 +66,8 @@
 <p>منفذ <bdi>USB-C</bdi> الوحيد فيه (منفذ الكهرباء) إلى الكمبيوتر، بكابل ينقل البيانات (<bdi>USB-A</bdi> إلى <bdi>USB-C</bdi>، أو <bdi>USB-C</bdi> إلى <bdi>USB-C</bdi>). يأخذ الجهاز الكهرباء من الكمبيوتر في أثناء ذلك: إن أعاد التشغيل أو لم يعمل، فاستخدم منفذًا آخر في الكمبيوتر أو موزّع USB بكهرباء.</p></div>
 <div class="card"><h3><bdi>Nvidia Shield TV Pro</bdi> ‏(2019) و<bdi>Shield TV</bdi> ‏(2017)</h3>
 <p>كابل <bdi>USB-A</bdi> إلى <bdi>USB-A</bdi> بين الكمبيوتر وأحد منفذي USB في الجهاز (إن لم يظهر، فجرّب المنفذ الآخر). يبقى الجهاز موصولًا بكهربائه. جهاز <bdi>Shield TV</bdi> الأسطواني (2019) لا منفذ USB فيه.</p></div>
-<div class="card"><h3>التلفزيونات وأغلب الأجهزة الأخرى</h3>
-<p>منافذ USB في التلفزيونات (TCL وسوني وهايسنس وغيرها) وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالكمبيوتر بهذه الطريقة. استخدم <a href="/ar/setup/">تطبيق صوفا تيوب على الهاتف أو الكمبيوتر</a> أو <a href="/ar/install/">خطوات التثبيت</a>.</p></div>
+<div class="card"><h3>أجهزة <bdi>Android TV</bdi> أخرى</h3>
+<p>جهاز فيه منفذ <bdi>USB OTG</bdi> أو منفذ مكتوب عليه أنه للكمبيوتر قد يعمل: جرّبه، وإن لم يظهر في قائمة المتصفح فهو لا يقبل الكمبيوتر. منافذ USB في أجهزة التلفاز وفي أغلب أجهزة <bdi>Fire TV</bdi> لا تتصل بالكمبيوتر بهذه الطريقة.</p></div>
 </div>
 
 <h2>الخطوات</h2>
@@ -88,23 +89,34 @@
 </div>
 <p id="usb-file-msg" class="usb-msg" hidden></p></li>
 <li class="usb-step"><b>صِل الجهاز وثبّت.</b> تفتح قائمة في المتصفح: اختر الجهاز ثم «اتصال» (<bdi>Connect</bdi>).
-<div class="row"><button class="btn" id="usb-go" type="button" disabled>الاتصال بالجهاز والتثبيت</button></div>
+<div class="row"><button class="btn" id="usb-go" type="button" disabled>الاتصال بالجهاز والتثبيت والإعداد</button></div>
 <progress id="usb-bar" max="1" value="0" hidden></progress>
 <p id="usb-msg" class="usb-msg" role="status" aria-live="polite" hidden></p></li>
 <li class="usb-step"><b>على التلفاز:</b> يسأل «<bdi>Allow USB debugging?</bdi>» (السماح بتصحيح أخطاء USB). انتقل إلى <b><bdi>Allow</bdi></b> (سماح) بجهاز التحكم واضغط OK. يُطرح هذا السؤال في كل زيارة، لأن الصفحة لا تحفظ مفتاحًا على هذا الكمبيوتر، فلا حاجة إلى تفعيل «<bdi>Always allow from this computer</bdi>».
 <div class="shots free one"><figure><img src="/assets/shots/ar/usb_tv_allow.jpg" alt="على التلفاز: انتقل إلى <bdi>Allow</bdi> ثم اضغط OK" width="720" height="360" loading="lazy" decoding="async"><figcaption>على التلفاز: انتقل إلى <bdi>Allow</bdi> ثم اضغط OK</figcaption></figure></div></li>
-<li class="usb-step">بعد «تم» يفتح صوفا تيوب على التلفاز. يمكنك بعدها إيقاف تصحيح أخطاء USB من خيارات المطوّرين.</li>
+<li class="usb-step">ترسل الصفحة صوفا تيوب وتثبّته، ثم تُعِدّه (انظر أدناه) وتفتحه على التلفاز، وتعرض سطرًا لكل إعداد. إن كان صوفا تيوب بالنسخة نفسها على الجهاز، فلا يُرسل من جديد بل يُعَدّ فقط. بعد «تم» يمكنك نزع الكابل، وإيقاف تصحيح أخطاء USB من خيارات المطوّرين.</li>
 </ol>
 </div>
+
+<h2>ما الذي تضبطه الصفحة على الجهاز</h2>
+<p>هي الإعدادات نفسها التي تفعّلها بنفسك من قوائم التلفاز بعد التثبيت بطرق أخرى:</p>
+<ul>
+<li><b>جهاز التحكم في التلفاز كله</b> (خدمة إمكانية الوصول في صوفا تيوب): ليتحكم الهاتف في التلفاز خارج YouTube أيضًا. تبقى خدمات إمكانية الوصول الأخرى (مثل <bdi>TalkBack</bdi>) كما هي.</li>
+<li><b>يعيد تشغيل جهاز التحكم في التلفاز كله بنفسه</b> إن أوقفه النظام.</li>
+<li><b>يثبّت تحديثاته بنفسه</b> («تثبيت التطبيقات غير المعروفة» لصوفا تيوب).</li>
+<li><b>يعرض الملاحظات فوق التطبيقات الأخرى</b> (العرض فوق التطبيقات الأخرى).</li>
+</ul>
+<p>إن لم ينجح أحدها، تقول الصفحة ذلك، ويمكنك تفعيله لاحقًا من إعدادات صوفا تيوب. ويمكن إيقاف كل منها من إعدادات التلفاز.</p>
 
 <h2>الأمان والخصوصية</h2>
 <ul>
 <li>كل شيء يحدث في هذا المتصفح: لا خادم بين الكمبيوتر والجهاز.</li>
 <li>قبل التثبيت يُتحقَّق من توقيع قائمة الإصدار (<bdi>version.json</bdi>) بمفتاح صوفا تيوب، ومن حجم الملف وبصمته (<bdi>sha256</bdi>).</li>
-<li>يحفظ المتصفح مفتاحًا لهذا الكمبيوتر ليعرفه الجهاز (كما يفعل <bdi>adb</bdi>). لإلغائه: خيارات المطوّرين ← <bdi>Revoke USB debugging authorizations</bdi>.</li>
+<li>لا تغيّر الصفحة على الجهاز إلا صوفا تيوب والإعدادات الأربعة أعلاه.</li>
+<li>لا تحفظ الصفحة مفتاحًا على هذا الكمبيوتر، لذلك يسأل التلفاز في كل زيارة. وإن كنت قد اخترت «<bdi>Always allow from this computer</bdi>»، فلإلغائه: خيارات المطوّرين ← <bdi>Revoke USB debugging authorizations</bdi>.</li>
 <li>تستخدم الصفحة مكتبة <a href="https://github.com/yume-chan/ya-webadb"><bdi>Tango (ya-webadb)</bdi></a> برخصة <a href="/usb/tango-adb-LICENSE.txt"><bdi>MIT</bdi></a>، منسوخة على هذا الموقع.</li>
 </ul>
-<p class="meta">تعمل في Google Chrome وMicrosoft Edge على <bdi>Windows</bdi> و<bdi>Mac</bdi> ولينكس وكروم بوك. لا تعمل في فايرفوكس وسفاري ولا على آيفون (لا يدعم أيٌّ منها WebUSB).</p>
+<p class="meta">تعمل في <bdi>Google Chrome</bdi> و<bdi>Microsoft Edge</bdi> على <bdi>Windows</bdi> و<bdi>Mac</bdi> ولينكس وكروم بوك. لا تعمل في فايرفوكس وسفاري ولا على آيفون (لا يدعم أيٌّ منها WebUSB).</p>
 <script type="module" src="/usb/usb-install.js"></script>
 </div></main>
 <footer class="site-foot"><div class="wrap">

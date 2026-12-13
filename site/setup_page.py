@@ -110,9 +110,9 @@ def setup_page(lang, ver, L, url):
 <div class="card" id="iphone"><h3>آيفون أو آيباد فقط؟ <span class="tag" id="tag-iphone" style="display:none">جهازك</span></h3>
 <p>لا يسمح متجر آبل بتطبيق يثبّت تطبيقات على التلفاز. استخدم جهاز كمبيوتر (<bdi>Windows</bdi> أو <bdi>Mac</bdi>) على شبكة الواي فاي نفسها مرة واحدة، أو هاتف <bdi>Android</bdi>. بعد التثبيت يعمل جهاز التحكم من الآيفون في المتصفح (<a href="/remote/"><bdi>sofatube.github.io/remote</bdi></a>)، ويرسل الصور والفيديوهات إلى التلفاز؛ أما مشاركة شاشة الآيفون فلا تعمل من Safari.</p>
 <p class="meta">أرسل رابط هذه الصفحة إلى الكمبيوتر: <bdi>sofatube.github.io/ar/setup/</bdi></p></div>
-<div class="card" id="usb"><h3>جهاز <bdi>Android TV</bdi> فيه منفذ USB: التثبيت من هذا الكمبيوتر</h3>
-<p><bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>، وكابل USB، وChrome أو Edge: يثبّت المتصفح صوفا تيوب عبر الكابل. مفيد حين لا يعمل Downloader. طريقة جديدة لم تُجرَّب بعد على جهاز حقيقي.</p>
-<div class="row"><a class="btn ghost" href="{usb}">التثبيت عبر USB</a></div></div>
+<div class="card" id="usb"><h3>جهاز <bdi>Android TV</bdi> فيه منفذ USB: التثبيت والإعداد من هذا الكمبيوتر</h3>
+<p>جهاز مثل <bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi>، وكابل USB، و<bdi>Chrome</bdi> أو <bdi>Edge</bdi>: يثبّت المتصفح صوفا تيوب عبر الكابل ويضبط كل إعداداته على التلفاز، وتضغط «<bdi>Allow</bdi>» مرة واحدة على التلفاز. لا يعمل مع أجهزة التلفاز التي فيها <bdi>Android TV</bdi> مدمجًا (مثل TCL وسوني)، فمنافذ USB فيها لا تتصل بالكمبيوتر. لم يُجرَّب بعد على جهاز حقيقي عبر كابل.</p>
+<div class="row"><a class="btn ghost" href="{usb}">التثبيت والإعداد عبر USB</a></div></div>
 </div>
 
 <h2 id="first-open">أول مرة تفتح فيها الملف</h2>
@@ -182,9 +182,9 @@ def setup_page(lang, ver, L, url):
 <div class="card" id="iphone"><h3>Only an iPhone or iPad? <span class="tag" id="tag-iphone" style="display:none">Your device</span></h3>
 <p>Apple's App Store allows no app that installs apps on a TV. Use a Windows or Mac computer on the same Wi-Fi once, or an Android phone. After the install, the phone remote works on the iPhone in the browser (<a href="/remote/">sofatube.github.io/remote</a>) and sends photos and videos to the TV; sharing the iPhone's screen does not work from Safari.</p>
 <p class="meta">Send this page's link to the computer: sofatube.github.io/setup/</p></div>
-<div class="card" id="usb"><h3>Android TV box with a USB port: install from this computer</h3>
-<p>Chromecast with Google TV or Nvidia Shield TV, a USB cable and Chrome or Edge: the browser installs Sofa Tube over the cable. Useful when Downloader does not work. New, not yet tried on a real box.</p>
-<div class="row"><a class="btn ghost" href="{usb}">Install over USB</a></div></div>
+<div class="card" id="usb"><h3>Android TV box with a USB port: install and set up from this computer</h3>
+<p>A box such as Chromecast with Google TV or Nvidia Shield TV, a USB cable and Chrome or Edge: the browser installs Sofa Tube over the cable and sets every setting it needs on the TV; you press "Allow" once on the TV. It does not work with TV sets that have Android TV built in (such as TCL and Sony): their USB ports cannot talk to a computer. Not yet tried on a real box over a cable.</p>
+<div class="row"><a class="btn ghost" href="{usb}">Install and set up over USB</a></div></div>
 </div>
 
 <h2 id="first-open">The first time you open it</h2>

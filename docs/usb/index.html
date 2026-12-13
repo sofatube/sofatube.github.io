@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install over USB · Sofa Tube</title>
-<meta name="description" content="Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.">
+<title>Install and set up over USB · Sofa Tube</title>
+<meta name="description" content="Install and fully set up Sofa Tube on an Android TV box with a USB port over a cable, from Chrome or Edge on a computer. Not for TV sets with Android TV built in.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FF8A00">
 <link rel="canonical" href="https://sofatube.github.io/usb/">
@@ -14,8 +14,8 @@
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:site_name" content="Sofa Tube">
-<meta property="og:title" content="Install over USB · Sofa Tube">
-<meta property="og:description" content="Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.">
+<meta property="og:title" content="Install and set up over USB · Sofa Tube">
+<meta property="og:description" content="Install and fully set up Sofa Tube on an Android TV box with a USB port over a cable, from Chrome or Edge on a computer. Not for TV sets with Android TV built in.">
 <meta property="og:url" content="https://sofatube.github.io/usb/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -26,8 +26,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sofa Tube: everything your family wants from the TV, in one free app. Real screens: Sofa Tube’s ready-made settings on the TV (kids, elderly viewers, music, night) and the phone remote.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Install over USB · Sofa Tube">
-<meta name="twitter:description" content="Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.">
+<meta name="twitter:title" content="Install and set up over USB · Sofa Tube">
+<meta name="twitter:description" content="Install and fully set up Sofa Tube on an Android TV box with a USB port over a cable, from Chrome or Edge on a computer. Not for TV sets with Android TV built in.">
 <meta name="twitter:image" content="https://sofatube.github.io/assets/share-en.png">
 <meta name="twitter:image:alt" content="Sofa Tube: everything your family wants from the TV, in one free app. Real screens: Sofa Tube’s ready-made settings on the TV (kids, elderly viewers, music, night) and the phone remote.">
 <link rel="stylesheet" href="/assets/site.css">
@@ -47,15 +47,16 @@
 #usb-app button.btn:disabled { opacity: .45; cursor: not-allowed; }
 #usb-app input[type=file] { max-width: 100%; }
 #usb-app progress { width: 100%; height: 14px; }
-.usb-msg { margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); overflow-wrap: anywhere; }
+.usb-msg { white-space: pre-line; margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); overflow-wrap: anywhere; }
 .usb-msg.good { border-color: #4CAF50; }
 .usb-msg.warn { border-color: var(--warn-line); background: var(--warn-bg); }
 .usb-msg.bad { border-color: var(--orange-red); background: var(--warn-bg); }
 .usb-boxes { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 20px; }
 </style>
-<h1>Install from this computer over USB</h1>
-<p class="lead">For Android TV boxes whose USB port can talk to a computer, such as Chromecast with Google TV and Nvidia Shield TV: Chrome or Edge installs Sofa Tube over a cable. No Downloader, no "Install unknown apps" switch.</p>
-<div class="note" role="note"><p><b>Not yet tried on a real box.</b> Tested with a simulated USB box and the Android TV emulator, not yet on a real Chromecast or Shield. If it does not work, use <a href="/setup/">the Sofa Tube app on your phone or computer</a> or <a href="/install/">the Downloader way</a>, and tell us what happened.</p></div>
+<h1>Install and set up from this computer over USB</h1>
+<p class="lead">For Android TV boxes whose USB port can talk to a computer, such as Chromecast with Google TV and Nvidia Shield TV: Chrome or Edge installs Sofa Tube over a cable, then sets everything Sofa Tube needs on the TV. You press "Allow" once on the TV; no menus to open, no Downloader.</p>
+<div class="note" role="note"><p><b>For separate boxes only, not TV sets.</b> TV sets with Android TV built in (such as TCL, Sony, Philips and Hisense) have USB ports that cannot talk to a computer, so this page does not work with them. For those: <a href="/setup/">the Sofa Tube app on your phone or computer</a> or <a href="/install/#android">the Downloader way</a>.</p>
+<p><b>Not yet tried on a real box over a cable.</b> Tested with a simulated USB box and the Google TV emulator, and the same setup on a real Android TV (TCL) over the network instead of a cable. If it does not work, use one of the two ways above, and tell us what happened.</p></div>
 <p id="usb-browser" class="usb-msg" hidden></p>
 <noscript><p class="usb-msg bad">This page needs JavaScript.</p></noscript>
 
@@ -65,8 +66,8 @@
 <p>Its only USB-C port (the power port) to the computer, with a cable that carries data (USB-A to USB-C, or USB-C to USB-C). The box runs on the computer's power meanwhile: if it restarts or does not start, use another USB port of the computer or a powered USB hub.</p></div>
 <div class="card"><h3>Nvidia Shield TV Pro (2019) and Shield TV (2017)</h3>
 <p>A USB-A to USB-A cable from the computer to one of the box's USB ports (if the box is not seen, try the other port). The box stays on its own power. The tube-shaped Shield TV (2019) has no USB port.</p></div>
-<div class="card"><h3>TV sets and most other boxes</h3>
-<p>The USB ports of TV sets (TCL, Sony, Hisense and others) and of most Fire TV devices cannot talk to a computer this way. Use <a href="/setup/">the Sofa Tube app on your phone or computer</a> or <a href="/install/">the install steps</a>.</p></div>
+<div class="card"><h3>Other Android TV boxes</h3>
+<p>A box with a USB OTG port, or a port marked for a computer, may work: try it, and if it does not appear in the browser's list, its port does not accept a computer. The USB ports of TV sets and of most Fire TV devices cannot talk to a computer this way.</p></div>
 </div>
 
 <h2>Steps</h2>
@@ -88,20 +89,31 @@
 </div>
 <p id="usb-file-msg" class="usb-msg" hidden></p></li>
 <li class="usb-step"><b>Connect the box and install.</b> The browser opens a list: choose the box, then <b>Connect</b>.
-<div class="row"><button class="btn" id="usb-go" type="button" disabled>Connect the box and install</button></div>
+<div class="row"><button class="btn" id="usb-go" type="button" disabled>Connect, install and set up</button></div>
 <progress id="usb-bar" max="1" value="0" hidden></progress>
 <p id="usb-msg" class="usb-msg" role="status" aria-live="polite" hidden></p></li>
 <li class="usb-step"><b>On the TV:</b> it asks "Allow USB debugging?". Move to <b>Allow</b> with the remote and press OK. It asks again on each visit, because the page keeps no key on this computer, so there is no need to tick "Always allow from this computer".
 <div class="shots free one"><figure><img src="/assets/shots/en/usb_tv_allow.jpg" alt="On the TV: move to Allow, then OK" width="720" height="360" loading="lazy" decoding="async"><figcaption>On the TV: move to Allow, then OK</figcaption></figure></div></li>
-<li class="usb-step">After "Done", Sofa Tube opens on the TV. You can then turn USB debugging off again in Developer options.</li>
+<li class="usb-step">The page sends and installs Sofa Tube, sets it up (below) and opens it on the TV, with one line per setting. If the same Sofa Tube version is already on the box, nothing is sent again; it is only set up. After "Done" you can unplug the cable and turn USB debugging off again in Developer options.</li>
 </ol>
 </div>
+
+<h2>What the page sets on the box</h2>
+<p>The same settings you would turn on yourself in the TV's menus after installing another way:</p>
+<ul>
+<li><b>Whole-TV remote</b> (Sofa Tube's accessibility service): the phone controls the TV outside YouTube too. Other accessibility services (such as TalkBack) stay as they are.</li>
+<li><b>Turns the whole-TV remote back on by itself</b> if the system stops it.</li>
+<li><b>Installs its own updates</b> ("Install unknown apps" for Sofa Tube).</li>
+<li><b>Shows notes over other apps</b> ("Display over other apps").</li>
+</ul>
+<p>If one does not work, the page says so, and you can turn it on later in Sofa Tube's settings. Each can be turned off again in the TV's settings.</p>
 
 <h2>Safety and privacy</h2>
 <ul>
 <li>Everything happens in this browser: no server between the computer and the box.</li>
 <li>Before installing, the page checks the release list's (version.json) signature with Sofa Tube's key, and the file's size and checksum (sha256).</li>
-<li>The browser keeps a key for this computer so the box knows it (as adb does). To remove it: Developer options → Revoke USB debugging authorizations.</li>
+<li>The page changes nothing on the box but Sofa Tube and the four settings above.</li>
+<li>The page keeps no key on this computer, so the TV asks on each visit. If you did tick "Always allow from this computer", to remove it: Developer options → Revoke USB debugging authorizations.</li>
 <li>The page uses <a href="https://github.com/yume-chan/ya-webadb">Tango (ya-webadb)</a>, <a href="/usb/tango-adb-LICENSE.txt">MIT licence</a>, copied onto this site.</li>
 </ul>
 <p class="meta">Works in Google Chrome and Microsoft Edge on Windows, Mac, Linux and Chromebook. Not in Firefox or Safari, and not on an iPhone (none of them has WebUSB).</p>

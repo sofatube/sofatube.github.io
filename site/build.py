@@ -1167,6 +1167,8 @@ def install(lang):
 <p class="meta">لماذا مثبّت؟ صار <bdi>Google Play Protect</bdi> يمنع التطبيقات التي فيها خدمة إمكانية الوصول (وجهاز التحكم في التلفاز كله في صوفا تيوب فيه واحدة) حين يثبّتها Downloader («تم حظر التطبيق لحماية جهازك»). والمثبّت يثبّت التطبيق الكامل نفسه، فلا ينقص شيء.</p>
 <h3>البديل: ذاكرة USB (تحتاج إلى كمبيوتر)</h3>
 <p>نزّل ملف apk من <a href="/tv/">sofatube.github.io/tv</a> وانسخه إلى ذاكرة USB، وافتحه على التلفاز بتطبيق لإدارة الملفات، واسمح له بتثبيت التطبيقات غير المعروفة، ثم تثبيت ففتح.</p>
+<h3>جهاز <bdi>Android TV</bdi> فيه منفذ USB: من الكمبيوتر عبر كابل</h3>
+<p>جهاز مثل <bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield TV</bdi> (لا جهاز تلفاز): <bdi>Chrome</bdi> أو <bdi>Edge</bdi> على الكمبيوتر <a href="/ar/usb/">يثبّت صوفا تيوب ويُعِدّه عبر كابل USB</a>، دون فتح أي قائمة على التلفاز. لم يُجرَّب بعد على جهاز حقيقي.</p>
 <h3>معلومات مفيدة</h3>
 <ul>
 <li>قد يُعاد تحميل YouTube مرة عند أول تشغيل، وهذا طبيعي. أغلب أجهزة التحكم في <bdi>Android</bdi> ليس فيها أزرار ملونة: استخدم <b>★ صوفا تيوب</b> في القائمة الجانبية لـYouTube أو زر ★ بين أزرار التحكم.</li>
@@ -1297,6 +1299,8 @@ def install(lang):
 <p class="meta">Why an installer? Google Play Protect blocks apps with an accessibility service (Sofa Tube's Whole TV remote has one) when Downloader installs them ("App blocked to protect your device"). The installer installs the same full app, so nothing is left out.</p>
 <h3>Fallback: USB stick (needs a computer)</h3>
 <p>Download the .apk from <a href="/tv/">sofatube.github.io/tv</a>, copy it to a USB stick, open it on the TV with a file manager app, allow that app to install unknown apps, then Install, Open.</p>
+<h3>Android TV box with a USB port: from a computer over a cable</h3>
+<p>A box such as Chromecast with Google TV or Nvidia Shield TV (not a TV set): Chrome or Edge on a computer <a href="/usb/">installs and sets up Sofa Tube over a USB cable</a>, with no menus to open on the TV. Not yet tried on a real box.</p>
 <h3>Good to know</h3>
 <ul>
 <li>The first start may reload YouTube once; that is normal. Most Android remotes have <b>no colour buttons</b>: use <b>★ Sofa Tube</b> in YouTube's sidebar or the ★ button in the player bar.</li>
@@ -1983,9 +1987,9 @@ def main():
              L(lang, 'The Sofa Tube app on an Android phone or a Windows computer installs Sofa Tube on Android TV, LG and Samsung TVs, with nothing typed on the TV.',
                'تطبيق صوفا تيوب على هاتف <bdi>Android</bdi> أو كمبيوتر <bdi>Windows</bdi> يثبّت صوفا تيوب على أجهزة <bdi>Android TV</bdi> وLG و<bdi>Samsung</bdi>، دون كتابة شيء على التلفاز.'),
              setup_with_story(lang))
-        page(lang, 'usb/', L(lang, 'Install over USB', 'التثبيت عبر USB'),
-             L(lang, 'Install Sofa Tube on a Chromecast with Google TV or Nvidia Shield TV over a USB cable, from Chrome or Edge on a computer.',
-               'ثبّت صوفا تيوب على Chromecast with Google TV أو Nvidia Shield TV عبر كابل USB، من Chrome أو Edge على كمبيوتر.'),
+        page(lang, 'usb/', L(lang, 'Install and set up over USB', 'التثبيت والإعداد عبر USB'),
+             L(lang, 'Install and fully set up Sofa Tube on an Android TV box with a USB port over a cable, from Chrome or Edge on a computer. Not for TV sets with Android TV built in.',
+               'ثبّت صوفا تيوب وأعِدّه كاملًا على جهاز Android TV فيه منفذ USB عبر كابل، من Chrome أو Edge على الكمبيوتر. لا يناسب أجهزة التلفاز التي فيها Android TV مدمجًا.'),
              usb_page(lang, VER, L, url))
         page(lang, 'faq/', L(lang, 'FAQ', 'الأسئلة الشائعة'),
              L(lang, 'Sofa Tube questions: which TVs, cost, updates, privacy, troubleshooting.', 'أسئلة شائعة عن صوفا تيوب: الأجهزة المدعومة، والتكلفة، والتحديث، والخصوصية، وحل المشكلات.'), faq(lang) + trust(lang))

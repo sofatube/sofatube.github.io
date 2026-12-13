@@ -52,8 +52,8 @@ def _routes(lang, L, inst, setup):
                f'<p class="code"><code dir="ltr">sofatube.github.io/tv</code></p><p>يثبّت <bdi>Sofa Tube Installer</bdi>، وهو ينزّل صوفا تيوب الكامل. '
                f'<a href="{inst}#android">الخطوات مع فيديو</a>.</p>')
     usb = L(lang,
-            '<p class="alt"><b>A box with a USB port</b> (Chromecast with Google TV, Nvidia Shield)? From Chrome or Edge on this computer: <a href="/usb/">install over a USB cable</a>, no app needed.</p>',
-            '<p class="alt"><b>جهاز فيه منفذ USB</b> (Chromecast with Google TV أو Nvidia Shield)؟ من Chrome أو Edge على هذا الكمبيوتر: <a href="/ar/usb/">ثبّته عبر كابل USB</a>، دون أي تطبيق.</p>')
+            '<p class="alt"><b>A box with a USB port</b> (Chromecast with Google TV, Nvidia Shield; not a TV set)? From Chrome or Edge on this computer: <a href="/usb/">install and set up over a USB cable</a>, no app needed.</p>',
+            '<p class="alt"><b>جهاز فيه منفذ USB</b> (<bdi>Chromecast with Google TV</bdi> أو <bdi>Nvidia Shield</bdi>، لا جهاز تلفاز)؟ من <bdi>Chrome</bdi> أو <bdi>Edge</bdi> على هذا الكمبيوتر: <a href="/ar/usb/">ثبّته وأعِدّه عبر كابل USB</a>، دون أي تطبيق.</p>')
     app_atv = L(lang,
                 f'<p class="alt">Or with <a href="{setup}">the Sofa Tube app</a> on this device: it finds the TV on your Wi-Fi and installs Sofa Tube.</p>',
                 f'<p class="alt">أو بـ<a href="{setup}">تطبيق صوفا تيوب</a> على هذا الجهاز: يجد التلفاز على الواي فاي ويثبّت صوفا تيوب.</p>')

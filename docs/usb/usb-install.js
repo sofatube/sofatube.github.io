@@ -19,6 +19,8 @@
  * the site's site/usb_page.py; only the changing messages are here.
  */
 
+import { FT, finishSetup, partsText, versionFrom } from './finish-setup.js';
+
 export const TANGO_FILE = './tango-adb-2.6.4.js';
 export const PACKAGE = 'io.github.sofatube.tv';
 const PREFIX = 'sofatube-version-json-v1\n';
@@ -257,26 +259,9 @@ export function memoryCredentialStore(subtle = crypto.subtle, host) {
   };
 }
 
-/**
- * Forgets this computer's key: the one in memory and the one Tango's own
- * store kept in IndexedDB "Tango" (an earlier test build of this page).
- * @returns {Promise<boolean>} true when nothing is kept any more
- */
-export function forgetKeys(idb = globalThis.indexedDB) {
+/** Forgets this computer's key (kept in memory only). */
+export function forgetKeys() {
   sessionKey = null;
-  if (!idb) return Promise.resolve(true);
-  return new Promise((ok) => {
-    let r;
-    try {
-      r = idb.deleteDatabase('Tango');
-    } catch {
-      return ok(false);
-    }
-    r.onsuccess = () => ok(true);
-    r.onerror = () => ok(false);
-    // another tab still has it open: deleted once that tab closes
-    r.onblocked = () => ok(false);
-  });
 }
 
 /**
@@ -288,8 +273,12 @@ export function forgetKeys(idb = globalThis.indexedDB) {
  * @param {object} [o.credentialStore] default: memoryCredentialStore()
  * @param {(step: string, x?: any) => void} [o.onStep]
  *   'choose' → 'connect' → 'allow' (the TV asks) → 'sending' (x = 0..1)
- *   → 'installing' → 'done' (x = the box's name)
+ *   → 'installing' (or 'same', x = the version already there) →
+ *   ['finishing' → 'finished' (x = parts)] → 'done' (x = the box's name)
  * @param {boolean} [o.open] start Sofa Tube on the box afterwards
+ * @param {boolean} [o.finish] set the TV up too (finish-setup.js)
+ * @param {string} [o.version] the file's version: with o.finish, the same
+ *   version already on the box is not sent again
  */
 export async function installOverUsb(o) {
   const t = o.tango;
@@ -360,25 +349,46 @@ export async function installOverUsb(o) {
     (adb.banner && (adb.banner.model || adb.banner.product)) ||
     device.name ||
     '';
+  const sh = (cmd) => adb.subprocess.noneProtocol.spawnWaitText(cmd);
+  let setup = null;
   try {
-    step('sending', 0);
-    await streamInstall(
-      adb,
-      o.bytes,
-      byteStream(o.bytes, (x) => step('sending', x)),
-      () => step('installing')
-    );
-    if (o.open) {
+    // the same version already there (installed another way): only set up
+    const have =
+      o.finish && o.version
+        ? versionFrom(await sh(`dumpsys package ${PACKAGE}`))
+        : '';
+    if (have && have === o.version) step('same', have);
+    else {
+      step('sending', 0);
+      await streamInstall(
+        adb,
+        o.bytes,
+        byteStream(o.bytes, (x) => step('sending', x)),
+        () => step('installing')
+      );
+    }
+    const open = async () => {
       try {
-        await adb.subprocess.noneProtocol.spawnWaitText(
+        await sh(
           `monkey -p ${PACKAGE} -c android.intent.category.LEANBACK_LAUNCHER 1`
         );
       } catch {
         /* opening is a courtesy; the install worked */
       }
-    }
+    };
+    if (o.finish) {
+      // the setup opens Sofa Tube at the right moment (finish-setup.js)
+      step('finishing');
+      setup = await finishSetup(sh, o.open ? { open } : {});
+      step('finished', setup.parts);
+    } else if (o.open) await open();
     step('done', name);
-    return { name };
+    // before: the TV as it was (the real-TV test puts it back)
+    return {
+      name,
+      parts: setup && setup.parts,
+      before: setup && setup.before
+    };
   } finally {
     try {
       await adb.close();
@@ -434,8 +444,6 @@ export const T = {
     forget: 'Forget this computer’s key',
     forgot:
       'Done: this page keeps no key on this computer. If the TV still lets this computer in without asking, remove it on the TV: Settings → Developer options → “Revoke USB debugging authorizations”.',
-    forgotBusy:
-      'The old key is removed once the other tabs of this site are closed.',
     sending: (p) => `Sending Sofa Tube to the box… ${p}%`,
     installing: 'Installing on the box… (up to a minute)',
     done: (n) =>
@@ -487,7 +495,7 @@ export const T = {
     insecure: `افتح هذه الصفحة من ${I('https://sofatube.github.io/ar/usb/')}.`,
     android:
       'يدعم Chrome على هاتف Android WebUSB، لكن التثبيت من الهاتف عبر الكابل لم يُجرَّب بعد. الطريقة المجرَّبة هي الكمبيوتر.',
-    list: 'جارٍ فحص قائمة إصدار صوفا تيوب…',
+    list: 'جارٍ فحص قائمة إصدارات صوفا تيوب…',
     listOk: (v, mb) =>
       `صوفا تيوب ${I(v)} لـ${I('Android TV')} (${I(mb + ' MB')}): قائمة الإصدار موقّعة من صوفا تيوب.`,
     getting: (p) => `جارٍ تنزيل صوفا تيوب… ${p}%`,
@@ -498,9 +506,8 @@ export const T = {
     choose: `اختر الجهاز من قائمة المتصفح، ثم «اتصال» (${I('Connect')}).`,
     connect: (n) => `جارٍ الاتصال بـ${n ? I(n) : 'الجهاز'}…`,
     allow: `انظر إلى التلفاز: يسأل «${I('Allow USB debugging?')}» (السماح بتصحيح أخطاء USB). انتقل إلى ${I('Allow')} (سماح) بجهاز التحكم واضغط OK. لا تحفظ هذه الصفحة مفتاحًا على هذا الكمبيوتر، لذلك يسأل التلفاز في كل مرة: اترك «${I('Always allow from this computer')}» غير مفعّل.`,
-    forget: 'نسيان مفتاح هذا الكمبيوتر',
-    forgot: `تم: لا تحفظ هذه الصفحة أي مفتاح على هذا الكمبيوتر. وإن ظل التلفاز يسمح لهذا الكمبيوتر دون أن يسأل، فأزل الإذن من التلفاز: الإعدادات ← خيارات المطوّر ← «${I('Revoke USB debugging authorizations')}» (إلغاء تفويضات تصحيح أخطاء USB).`,
-    forgotBusy: 'يُحذف المفتاح القديم بعد إغلاق تبويبات هذا الموقع الأخرى.',
+    forget: 'حذف مفتاح هذا الكمبيوتر',
+    forgot: `تم: لا تحفظ هذه الصفحة أي مفتاح على هذا الكمبيوتر. وإن ظل التلفاز يسمح لهذا الكمبيوتر دون أن يسأل، فأزل الإذن من التلفاز: الإعدادات ← خيارات المطوّرين ← «${I('Revoke USB debugging authorizations')}» (إلغاء تفويضات تصحيح أخطاء USB).`,
     sending: (p) => `جارٍ إرسال صوفا تيوب إلى الجهاز… ${p}%`,
     installing: 'جارٍ التثبيت على الجهاز… (حتى دقيقة)',
     done: (n) =>
@@ -532,7 +539,7 @@ export const T = {
         'المساحة الفارغة على الجهاز قليلة. احذف تطبيقًا لا تستخدمه، ثم حاول مرة أخرى.',
       'install-box':
         'لا يستطيع هذا الجهاز تشغيل هذه النسخة من صوفا تيوب (المعالج أو إصدار Android).',
-      'install-blocked': `رفض الجهاز التثبيت. في بعض الأجهزة مفتاح إضافي في خيارات المطوّر («${I('Install via USB')}»): فعّله وحاول مرة أخرى.`,
+      'install-blocked': `رفض الجهاز التثبيت. في بعض الأجهزة مفتاح إضافي في خيارات المطوّرين («${I('Install via USB')}»): فعّله وحاول مرة أخرى.`,
       'install-failed': 'لم ينجح التثبيت.'
     }
   }
@@ -574,18 +581,15 @@ function init(doc, win) {
   let list = null;
   let bytes = null;
   const go = $('usb-go');
-  // an adb key an earlier build kept in IndexedDB "Tango": gone (this page
-  // keeps its key in memory only, memoryCredentialStore)
-  forgetKeys(win.indexedDB);
   if (go && doc.createElement) {
     const forget = doc.createElement('button');
     forget.type = 'button';
     forget.id = 'usb-forget';
     forget.className = go.className;
     forget.textContent = t.forget;
-    forget.addEventListener('click', async () => {
-      const ok = await forgetKeys(win.indexedDB);
-      say('usb-msg', ok ? t.forgot : t.forgotBusy, ok ? 'good' : 'warn');
+    forget.addEventListener('click', () => {
+      forgetKeys();
+      say('usb-msg', t.forgot, 'good');
     });
     go.insertAdjacentElement('afterend', forget);
   }
@@ -658,20 +662,27 @@ function init(doc, win) {
   go.addEventListener('click', async () => {
     go.disabled = true;
     const bar = $('usb-bar');
+    let parts = '';
     try {
       const tango = await import(TANGO_FILE);
       await installOverUsb({
         tango,
         bytes,
         open: true,
+        finish: true,
+        version: list.android.version,
         onStep: (s, x) => {
-          if (s === 'sending') {
+          if (s === 'finished') say('usb-msg', (parts = partsText(x, lang)));
+          else if (s === 'same' || s === 'finishing') {
+            bar.hidden = true;
+            say('usb-msg', s === 'same' ? FT[lang].same(x) : FT[lang][s]);
+          } else if (s === 'sending') {
             bar.hidden = false;
             bar.value = x || 0;
             say('usb-msg', t.sending(Math.floor((x || 0) * 100)));
           } else if (s === 'done') {
             bar.hidden = true;
-            say('usb-msg', t.done(x), 'good');
+            say('usb-msg', t.done(x) + (parts ? '\n' + parts : ''), 'good');
           } else if (s === 'allow') say('usb-msg', t.allow, 'warn');
           else if (s === 'connect') say('usb-msg', t.connect(x));
           else if (t[s]) say('usb-msg', t[s]);
