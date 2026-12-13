@@ -157,11 +157,12 @@ jobs:
           else
             npm publish "$NPM_TGZ" --access public
           fi
-          # npm's registry can take a moment to show a new version
-          for i in 1 2 3 4 5 6; do
+          # npm "processes" a new version first: 0.9.9 took about 4 minutes
+          got=""
+          for i in $(seq 1 40); do
             got=$(npm view "sofatube@$NPM_VER" version 2>/dev/null || true)
             [ "$got" = "$NPM_VER" ] && { echo "npm has sofatube@$got"; break; }
-            sleep 10
+            sleep 15
           done
           test "$got" = "$NPM_VER"
           curl -fsS "https://purge.jsdelivr.net/npm/sofatube" >/dev/null && echo "jsDelivr purged" || echo "jsDelivr purge failed (not fatal)"
